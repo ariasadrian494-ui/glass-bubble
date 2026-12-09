@@ -82,6 +82,188 @@
       overflow-x: hidden;
     }
 
+    /* PANTALLA DE PRESENTACIÓN */
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 25% 18%, rgba(139, 92, 246, 0.34), transparent 48%),
+        radial-gradient(circle at 80% 78%, rgba(14, 165, 233, 0.24), transparent 50%),
+        rgba(6, 8, 18, 0.88);
+      backdrop-filter: blur(16px);
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .start-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .start-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 24px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .studio-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .hero-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+      text-shadow: 0 6px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    .hero-subtitle {
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+      max-width: 340px;
+    }
+
+    .mat-showcase {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mat-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .mat-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .mat-tile.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: #7dd3fc;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.24);
+    }
+
+    .sample-ball {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .sample-ball.glass-sample {
+      background: linear-gradient(155deg, rgba(224,242,254,.52), rgba(14,165,233,.28) 55%, rgba(3,105,161,.52));
+      border: 1px solid rgba(255,255,255,.65);
+      box-shadow: inset 0 1px 4px rgba(255,255,255,.55), inset 0 -6px 10px rgba(2,132,199,.55), 0 6px 14px rgba(0,0,0,.4);
+    }
+    .sample-ball.glass-sample::before {
+      content: "";
+      position: absolute;
+      top: 16%;
+      left: 20%;
+      width: 28%;
+      height: 12%;
+      border-radius: 999px;
+      transform: rotate(-32deg);
+      background: rgba(255,255,255,.78);
+    }
+
+    .sample-ball.rubber-sample {
+      background: radial-gradient(circle at 38% 34%, #fb923c, #9a3412 85%);
+      border: 1.5px solid rgba(255,255,255,.26);
+      box-shadow: inset 0 -5px 8px rgba(67,20,7,.72), 0 6px 14px rgba(0,0,0,.45);
+    }
+    .sample-ball.rubber-sample::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,.24);
+    }
+
+    .sample-ball.jelly-sample {
+      background: radial-gradient(circle at 50% 52%, rgba(110,231,183,.86), rgba(16,185,129,.48) 72%, rgba(4,120,87,.72) 100%);
+      border: 1px solid rgba(255,255,255,.5);
+      box-shadow: inset 0 -6px 10px rgba(6,95,70,.55), 0 6px 16px rgba(16,185,129,.35);
+    }
+    .sample-ball.jelly-sample::before {
+      content: "";
+      position: absolute;
+      top: 14%;
+      left: 22%;
+      width: 34%;
+      height: 18%;
+      border-radius: 50%;
+      transform: rotate(-18deg);
+      background: radial-gradient(circle, rgba(255,255,255,.88) 0%, rgba(255,255,255,.08) 100%);
+    }
+
+    .mat-tile span {
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .start-options {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .play-cta {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.55), rgba(2, 132, 199, 0.78));
+      border: 1px solid rgba(186, 230, 253, 0.9);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .start-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* INTERFAZ DEL JUEGO */
     .app {
       width: 100%;
       max-width: 620px;
@@ -148,13 +330,13 @@
 
     .controls {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 6px;
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 600px) {
       .controls {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
@@ -702,6 +884,44 @@
   </style>
 </head>
 <body data-mat="glass">
+  <!-- PANTALLA DE PRESENTACIÓN -->
+  <section id="startScreen" class="start-screen" aria-label="Pantalla de inicio">
+    <div class="start-card">
+      <div class="studio-badge">GASTER STUDIO BY AEAT</div>
+      <h1 class="hero-title">🔮 Glass Ball Sort</h1>
+      <p class="hero-subtitle">
+        Clasifica cada color por tubo con físicas y sonidos distintos según el material. 150 niveles con jefes cada 10 etapas.
+      </p>
+
+      <div class="mat-showcase" role="group" aria-label="Elegir material">
+        <button type="button" class="mat-tile active" data-mat-choice="glass">
+          <div class="sample-ball glass-sample"></div>
+          <span>Vidrio</span>
+        </button>
+        <button type="button" class="mat-tile" data-mat-choice="rubber">
+          <div class="sample-ball rubber-sample"></div>
+          <span>Goma</span>
+        </button>
+        <button type="button" class="mat-tile" data-mat-choice="jelly">
+          <div class="sample-ball jelly-sample"></div>
+          <span>Gelatina</span>
+        </button>
+      </div>
+
+      <div class="start-options">
+        <select id="startLevelSelect" aria-label="Nivel inicial"></select>
+        <select id="startModeSelect" aria-label="Modo de juego inicial">
+          <option value="normal" selected>🧘 Modo Normal</option>
+          <option value="timed">⏱ Modo Reloj</option>
+        </select>
+      </div>
+
+      <button id="playStartBtn" type="button" class="play-cta">▶ Jugar</button>
+      <div id="startMetaText" class="start-meta">150 niveles · Jefes en 10, 20... 150</div>
+    </div>
+  </section>
+
+  <!-- INTERFAZ DEL JUEGO -->
   <div class="app">
     <div id="topBar" class="top-bar">
       <div class="brand">
@@ -718,6 +938,7 @@
     </div>
 
     <div class="controls">
+      <button id="homeBtn" type="button">🏠 Inicio</button>
       <select id="levelSelect" aria-label="Seleccionar nivel"></select>
       <select id="modeSelect" aria-label="Modo de juego">
         <option value="normal" selected>🧘 Normal</option>
@@ -728,13 +949,13 @@
         <option value="rubber">🏀 Goma</option>
         <option value="jelly">🍮 Gelatina</option>
       </select>
-      <button id="undoBtn">↩ Atrás</button>
-      <button id="resetBtn">↻ Reiniciar</button>
-      <button id="soundBtn">🔊 Audio</button>
+      <button id="undoBtn" type="button">↩ Atrás</button>
+      <button id="resetBtn" type="button">↻ Reiniciar</button>
+      <button id="soundBtn" type="button">🔊 Audio</button>
     </div>
 
     <div style="display:flex; justify-content:flex-end;">
-      <button id="helpBtn" style="padding:5px 10px; font-size:0.72rem;">❔ Reglas y atajos</button>
+      <button id="helpBtn" type="button" style="padding:5px 10px; font-size:0.72rem;">❔ Reglas y atajos</button>
     </div>
 
     <div id="helpBox" class="help-box">
@@ -745,8 +966,8 @@
     <div id="deadlockBanner" class="deadlock-banner">
       <div id="deadlockText" class="deadlock-text">⚠️ Sin movimientos válidos disponibles.</div>
       <div class="deadlock-actions">
-        <button id="deadlockUndoBtn" class="deadlock-btn">↩ Atrás</button>
-        <button id="deadlockNewBtn" class="deadlock-btn">↻ Nuevo</button>
+        <button id="deadlockUndoBtn" type="button" class="deadlock-btn">↩ Atrás</button>
+        <button id="deadlockNewBtn" type="button" class="deadlock-btn">↻ Nuevo</button>
       </div>
     </div>
 
@@ -755,7 +976,7 @@
         <span id="winTitle">✨ ¡Nivel completado!</span>
         <span id="winDetail" class="win-sub"></span>
       </div>
-      <button id="nextBtn" class="win-btn">Siguiente →</button>
+      <button id="nextBtn" type="button" class="win-btn">Siguiente →</button>
     </div>
 
     <div id="tubesArea" class="tubes-area"></div>
@@ -813,20 +1034,17 @@
       return (levelIdx + 1) % 10 === 0;
     }
 
-    // Cada 10 niveles (10..150) aumenta el techo para que los jefes sigan sumando tubos tras el nivel 80
     function getLevelSpec(levelIdx) {
-      const n = levelIdx + 1; // 1..150
+      const n = levelIdx + 1;
       const boss = n % 10 === 0;
-      const bossIndex = Math.floor(n / 10); // 1..15 en jefes
-      const tier = Math.floor((n - 1) / 10); // 0..14
+      const bossIndex = Math.floor(n / 10);
+      const tier = Math.floor((n - 1) / 10);
 
-      // Colores base para niveles normales: sube de 5 hasta 12 a lo largo de los 150 niveles
       let colors = 5 + Math.floor(tier * 0.45) + Math.floor((n % 10) / 5);
       colors = Math.max(5, Math.min(12, colors));
 
-      // Jefes (10, 20, ..., 150): escalan de 8 hasta MAX_COLORS (18) sin estancarse tras el 80
       if (boss) {
-        const bossScale = 7 + bossIndex; // Nv 10 -> 8, Nv 80 -> 15, Nv 90 -> 16, Nv 100 -> 17, Nv 110+ -> 18
+        const bossScale = 7 + bossIndex;
         colors = Math.max(colors + 2, Math.min(MAX_COLORS, bossScale));
       }
 
@@ -1108,6 +1326,13 @@
     let hiddenDestinationSlot = null;
     let lastLandedSlot = null;
 
+    const startScreen = document.getElementById('startScreen');
+    const startLevelSelect = document.getElementById('startLevelSelect');
+    const startModeSelect = document.getElementById('startModeSelect');
+    const playStartBtn = document.getElementById('playStartBtn');
+    const startMetaText = document.getElementById('startMetaText');
+    const homeBtn = document.getElementById('homeBtn');
+
     const topBar = document.getElementById('topBar');
     const bossTag = document.getElementById('bossTag');
     const tubesArea = document.getElementById('tubesArea');
@@ -1128,18 +1353,43 @@
     const soundBtn = document.getElementById('soundBtn');
     const helpBox = document.getElementById('helpBox');
 
+    function syncMaterial(mat) {
+      sound.material = mat;
+      document.body.setAttribute('data-mat', mat);
+      materialSelect.value = mat;
+      document.querySelectorAll('.mat-tile').forEach(tile => {
+        tile.classList.toggle('active', tile.dataset.matChoice === mat);
+      });
+    }
+
+    function updateStartSummary() {
+      const completedCount = Object.values(records).filter(r => r && typeof r.bestMoves === 'number').length;
+      const totalStars = Object.values(records).reduce((acc, r) => acc + (r?.stars || 0), 0);
+      startMetaText.textContent =
+        `Completados: ${completedCount}/150 · Estrellas: ${totalStars} · Jefes cada 10 niveles`;
+    }
+
     function populateLevelSelect() {
       levelSelect.innerHTML = '';
+      startLevelSelect.innerHTML = '';
       for (let idx = 0; idx < TOTAL_LEVELS; idx++) {
-        const opt = document.createElement('option');
-        opt.value = String(idx);
         const rec = records[idx];
         const starsText = rec?.stars ? ` ${formatStars(rec.stars)}` : '';
         const bossPrefix = isBossLevel(idx) ? '👑 ' : '';
-        opt.textContent = `${bossPrefix}Nv ${idx + 1}${starsText}`;
-        levelSelect.appendChild(opt);
+        const label = `${bossPrefix}Nv ${idx + 1}${starsText}`;
+
+        const opt1 = document.createElement('option');
+        opt1.value = String(idx);
+        opt1.textContent = label;
+        levelSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = String(idx);
+        opt2.textContent = label;
+        startLevelSelect.appendChild(opt2);
       }
       levelSelect.value = String(levelIndex);
+      startLevelSelect.value = String(levelIndex);
     }
 
     function updateBestBadge() {
@@ -1150,6 +1400,7 @@
         bestLabel.textContent = '—';
       }
       populateLevelSelect();
+      updateStartSummary();
     }
 
     function applyDensityAndBossTheme(spec) {
@@ -1185,7 +1436,7 @@
       timedOut = false;
       renderTimerDisplay();
 
-      if (gameMode !== 'timed') return;
+      if (gameMode !== 'timed' || !startScreen.classList.contains('hidden')) return;
 
       timerId = setInterval(() => {
         if (won || timedOut) {
@@ -1601,19 +1852,57 @@
       loadLevel(levelIndex + 1);
     }
 
+    // Eventos de portada
+    document.querySelectorAll('.mat-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        const chosen = tile.dataset.matChoice;
+        syncMaterial(chosen);
+        sound.select();
+      });
+    });
+
+    startModeSelect.addEventListener('change', () => {
+      gameMode = startModeSelect.value;
+      modeSelect.value = gameMode;
+      renderTimerDisplay();
+      sound.select();
+    });
+
+    playStartBtn.addEventListener('click', () => {
+      const chosenLevel = Number(startLevelSelect.value);
+      gameMode = startModeSelect.value;
+      modeSelect.value = gameMode;
+      startScreen.classList.add('hidden');
+      sound.select();
+      if (chosenLevel !== levelIndex || moves > 0 || won || timedOut) {
+        loadLevel(chosenLevel);
+      } else {
+        startTimerForLevel();
+        refreshStatusBanners();
+      }
+    });
+
+    homeBtn.addEventListener('click', () => {
+      stopTimer();
+      startLevelSelect.value = String(levelIndex);
+      startModeSelect.value = gameMode;
+      updateStartSummary();
+      startScreen.classList.remove('hidden');
+      sound.deselect();
+    });
+
     levelSelect.addEventListener('change', () => loadLevel(Number(levelSelect.value)));
 
     modeSelect.addEventListener('change', () => {
       gameMode = modeSelect.value;
+      startModeSelect.value = gameMode;
       sound.select();
       startTimerForLevel();
       refreshStatusBanners();
     });
 
     materialSelect.addEventListener('change', () => {
-      const mat = materialSelect.value;
-      sound.material = mat;
-      document.body.setAttribute('data-mat', mat);
+      syncMaterial(materialSelect.value);
       sound.select();
       render();
     });
@@ -1639,18 +1928,24 @@
     document.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
       const key = e.key.toLowerCase();
+      if (key === 'enter' && !startScreen.classList.contains('hidden')) {
+        playStartBtn.click();
+        return;
+      }
       if (key === 'z') undoLastMove();
       else if (key === 'r') restartCurrentLevel();
       else if (key === 'n' && won) goNextLevel();
       else if (key === 'm') {
         gameMode = gameMode === 'normal' ? 'timed' : 'normal';
         modeSelect.value = gameMode;
+        startModeSelect.value = gameMode;
         sound.select();
         startTimerForLevel();
         refreshStatusBanners();
       }
     });
 
+    syncMaterial('glass');
     loadLevel(0);
   </script>
 </body>
