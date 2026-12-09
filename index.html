@@ -220,7 +220,7 @@
       position: relative;
       flex-shrink: 0;
       z-index: 3;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.12s ease;
+      transition: transform 0.2s ease, opacity 0.1s ease;
     }
 
     .ball.hidden-slot {
@@ -254,23 +254,26 @@
     }
 
     .tube-slot.selected .ball.top-ball {
-      transform: translateY(-38px) scale(1.06);
+      transform: translateY(-28px);
       z-index: 10;
     }
 
-    /* Pelota desplazándose entre tubos */
-    .flying-ball {
+    /* Desplazamiento visible de la pelota entre tubos */
+    .moving-ball {
       position: fixed;
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      z-index: 50;
+      z-index: 60;
       pointer-events: none;
-      transform: translate3d(var(--from-x), var(--from-y), 0) scale(1.06);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      left: 0;
+      top: 0;
+      transform: translate3d(var(--x0), var(--y0), 0);
+      transition: transform 0.34s cubic-bezier(0.25, 0.85, 0.35, 1);
+      outline: 2px solid rgba(255, 255, 255, 0.55);
     }
 
-    .flying-ball::before {
+    .moving-ball::before {
       content: "";
       position: absolute;
       top: 5px;
@@ -282,18 +285,8 @@
       background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 80%);
     }
 
-    .flying-ball.go {
-      transform: translate3d(var(--to-x), var(--to-y), 0) scale(1);
-    }
-
-    .ball.land {
-      animation: glassBounce 0.22s cubic-bezier(0.25, 1, 0.4, 1.2);
-    }
-
-    @keyframes glassBounce {
-      0%   { transform: translateY(-18px) scaleY(1.08) scaleX(0.94); }
-      65%  { transform: translateY(2px) scaleY(0.92) scaleX(1.06); }
-      100% { transform: translateY(0) scale(1); }
+    .moving-ball.active {
+      transform: translate3d(var(--x1), var(--y1), 0);
     }
 
     .tube.shake {
@@ -523,8 +516,7 @@
     let moves = 0;
     let won = false;
     let isAnimating = false;
-    let lastLandedTube = null;
-    let hiddenDestinationSlot = null; // { tubeIdx, slotIdx } durante el vuelo
+    let hiddenDestinationSlot = null;
 
     const tubesArea = document.getElementById('tubesArea');
     const levelSelect = document.getElementById('levelSelect');
@@ -547,7 +539,6 @@
       moves = 0;
       won = false;
       isAnimating = false;
-      lastLandedTube = null;
       hiddenDestinationSlot = null;
       movesLabel.textContent = '0';
       winBanner.classList.remove('active');
@@ -584,8 +575,8 @@
       return topColor(dst) === movingColor;
     }
 
-    // Calcula la posición en pantalla donde caerá una bola dentro de un tubo
-    function getTargetSlotCoords(toIdx, targetStackIndex) {
+    // Obtiene coordenadas exactas en pantalla del slot destino dentro del tubo
+    function getTargetCoords(toIdx, slotIndex) {
       const tubeEl = tubesArea.children[toIdx]?.querySelector('.tube');
       if (!tubeEl) return { x: 0, y: 0 };
       const rect = tubeEl.getBoundingClientRect();
@@ -593,33 +584,31 @@
       const gap = 3;
       const bottomPad = 7;
       const x = rect.left + (rect.width - ballSize) / 2;
-      const y = rect.bottom - bottomPad - ballSize - targetStackIndex * (ballSize + gap);
+      const y = rect.bottom - bottomPad - ballSize - slotIndex * (ballSize + gap);
       return { x, y };
     }
 
-    function animateSingleBall(color, fromRect, toIdx, targetStackIndex, onDone) {
-      const target = getTargetSlotCoords(toIdx, targetStackIndex);
-      const fromX = fromRect.left;
-      const fromY = fromRect.top - 38;
+    function slideBall(color, startX, startY, toIdx, targetSlotIndex, onArrive) {
+      const end = getTargetCoords(toIdx, targetSlotIndex);
 
-      const fly = document.createElement('div');
-      fly.className = `flying-ball c-${color}`;
-      fly.style.setProperty('--from-x', `${fromX}px`);
-      fly.style.setProperty('--from-y', `${fromY}px`);
-      fly.style.setProperty('--to-x', `${target.x}px`);
-      fly.style.setProperty('--to-y', `${target.y}px`);
-      document.body.appendChild(fly);
+      const mover = document.createElement('div');
+      mover.className = `moving-ball c-${color}`;
+      mover.style.setProperty('--x0', `${startX}px`);
+      mover.style.setProperty('--y0', `${startY}px`);
+      mover.style.setProperty('--x1', `${end.x}px`);
+      mover.style.setProperty('--y1', `${end.y}px`);
+      document.body.appendChild(mover);
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          fly.classList.add('go');
+          mover.classList.add('active');
         });
       });
 
       setTimeout(() => {
-        fly.remove();
-        onDone();
-      }, 265);
+        mover.remove();
+        onArrive();
+      }, 345);
     }
 
     function performMove(fromIdx, toIdx) {
@@ -630,53 +619,50 @@
       const dst = tubes[toIdx];
       const movingColor = topColor(src);
 
-      // Recolectar las pelotas a mover
       const batch = [];
       while (src.length > 0 && dst.length + batch.length < CAPACITY && topColor(src) === movingColor) {
         batch.push(src.pop());
       }
 
-      const srcTopBallEl = tubesArea.children[fromIdx]?.querySelector('.ball.top-ball');
-      const fallbackRect = tubesArea.children[fromIdx]?.querySelector('.tube')?.getBoundingClientRect();
-      const startRect = srcTopBallEl
-        ? srcTopBallEl.getBoundingClientRect()
-        : { left: (fallbackRect?.left || 0) + 7, top: (fallbackRect?.top || 0) + 20 };
+      const srcTubeEl = tubesArea.children[fromIdx]?.querySelector('.tube');
+      const tubeRect = srcTubeEl ? srcTubeEl.getBoundingClientRect() : { left: 0, bottom: 0, width: 54 };
+      const startX = tubeRect.left + (tubeRect.width - 40) / 2;
+      const startY = tubeRect.top - 24;
 
       selectedTube = null;
 
       let step = 0;
-      const moveNextInBatch = () => {
+      const nextBall = () => {
         if (step >= batch.length) {
           moves += 1;
           movesLabel.textContent = String(moves);
           hiddenDestinationSlot = null;
-          lastLandedTube = toIdx;
           isAnimating = false;
           render();
           checkWin();
           return;
         }
 
-        const ballColor = batch[step];
+        const color = batch[step];
         const destIndex = dst.length;
-        dst.push(ballColor);
+        dst.push(color);
         hiddenDestinationSlot = { tubeIdx: toIdx, slotIdx: destIndex };
         render();
 
-        animateSingleBall(ballColor, startRect, toIdx, destIndex, () => {
+        slideBall(color, startX, startY, toIdx, destIndex, () => {
           hiddenDestinationSlot = null;
-          lastLandedTube = toIdx;
           const pitch = 1350 + dst.length * 220 + step * 90;
           glassSound.clink(pitch, 1.05);
           if (isTubeCompleted(dst)) {
             setTimeout(() => glassSound.completeTube(), 90);
           }
+          render();
           step += 1;
-          moveNextInBatch();
+          nextBall();
         });
       };
 
-      moveNextInBatch();
+      nextBall();
     }
 
     function shakeTube(idx) {
@@ -739,7 +725,6 @@
         tube.forEach((color, bIdx) => {
           const ball = document.createElement('div');
           const isTop = bIdx === tube.length - 1;
-          const shouldBounce = lastLandedTube === tIdx && isTop;
           const isHidden = hiddenDestinationSlot &&
             hiddenDestinationSlot.tubeIdx === tIdx &&
             hiddenDestinationSlot.slotIdx === bIdx;
@@ -747,7 +732,6 @@
           ball.className =
             `ball c-${color}` +
             (isTop ? ' top-ball' : '') +
-            (shouldBounce ? ' land' : '') +
             (isHidden ? ' hidden-slot' : '');
           tubeEl.appendChild(ball);
         });
@@ -756,8 +740,6 @@
         slot.addEventListener('click', () => handleTubeClick(tIdx));
         tubesArea.appendChild(slot);
       });
-
-      lastLandedTube = null;
     }
 
     levelSelect.addEventListener('change', () => loadLevel(Number(levelSelect.value)));
