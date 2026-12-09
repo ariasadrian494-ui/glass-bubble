@@ -116,7 +116,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 16px;
+      gap: 14px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
@@ -144,7 +144,30 @@
       font-size: 0.84rem;
       line-height: 1.45;
       color: #cbd5e1;
-      max-width: 340px;
+      max-width: 350px;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .feature-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .feature-pill.boss-pill {
+      color: #fef08a;
+      background: rgba(220, 38, 38, 0.24);
+      border-color: rgba(251, 191, 36, 0.65);
     }
 
     .mat-showcase {
@@ -358,6 +381,10 @@
     select option {
       background: #0f172a;
       color: #f8fafc;
+    }
+
+    select option:disabled {
+      color: #64748b;
     }
 
     button:hover, select:hover {
@@ -890,8 +917,14 @@
       <div class="studio-badge">GASTER STUDIO BY AEAT</div>
       <h1 class="hero-title">🔮 Glass Ball Sort</h1>
       <p class="hero-subtitle">
-        Clasifica cada color por tubo con físicas y sonidos distintos según el material. 150 niveles con jefes cada 10 etapas.
+        Ordena cada color por tubo desbloqueando etapa tras etapa. Supera el nivel actual para abrir el siguiente.
       </p>
+
+      <div class="feature-pills">
+        <span class="feature-pill">🎯 150 Niveles</span>
+        <span class="feature-pill boss-pill">👑 Jefe cada 10 niveles</span>
+        <span class="feature-pill">🔒 Progresión por etapas</span>
+      </div>
 
       <div class="mat-showcase" role="group" aria-label="Elegir material">
         <button type="button" class="mat-tile active" data-mat-choice="glass">
@@ -909,7 +942,7 @@
       </div>
 
       <div class="start-options">
-        <select id="startLevelSelect" aria-label="Nivel inicial"></select>
+        <select id="startLevelSelect" aria-label="Nivel desbloqueado"></select>
         <select id="startModeSelect" aria-label="Modo de juego inicial">
           <option value="normal" selected>🧘 Modo Normal</option>
           <option value="timed">⏱ Modo Reloj</option>
@@ -917,7 +950,7 @@
       </div>
 
       <button id="playStartBtn" type="button" class="play-cta">▶ Jugar</button>
-      <div id="startMetaText" class="start-meta">150 niveles · Jefes en 10, 20... 150</div>
+      <div id="startMetaText" class="start-meta">Desbloqueados: 1/150 · Jefes: 10, 20... 150</div>
     </div>
   </section>
 
@@ -959,7 +992,7 @@
     </div>
 
     <div id="helpBox" class="help-box">
-      <strong>Progresión real y Jefes:</strong> Cada nivel sube la presión sumando tubos/colores o mezclando más a fondo. Cada 10 niveles (<strong>10, 20, 30... 150</strong>) aparece un <strong>👑 JEFE</strong> con todavía más tubos que los niveles anteriores y posteriores.<br />
+      <strong>150 Niveles, Jefes y Bloqueo:</strong> El juego consta de <strong>150 niveles</strong>. Los niveles posteriores están <strong>bloqueados (🔒)</strong> hasta que completes el anterior. Cada 10 niveles (<strong>10, 20, 30... 150</strong>) aparece un <strong>👑 JEFE</strong> con más tubos y mayor reto.<br />
       <strong>Atajos:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar · <strong>N</strong> siguiente al ganar · <strong>M</strong> modo reloj.
     </div>
 
@@ -989,7 +1022,7 @@
     const EMPTY_TUBES = 2;
     const TOTAL_LEVELS = 150;
     const MAX_COLORS = 18;
-    const STORAGE_KEY = 'glass_ball_sort_records_v5_boss_cap';
+    const STORAGE_KEY = 'glass_ball_sort_records_v7_locked_progression';
 
     const ALL_COLORS = [
       'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
@@ -1100,17 +1133,24 @@
       return pool;
     }
 
-    function loadRecords() {
+    function loadProgressState() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-      } catch {
-        return {};
-      }
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (parsed && typeof parsed === 'object') {
+          const unlocked = Math.max(0, Math.min(TOTAL_LEVELS - 1, Number(parsed.unlockedIndex) || 0));
+          const recs = parsed.records && typeof parsed.records === 'object' ? parsed.records : {};
+          return { unlockedIndex: unlocked, records: recs };
+        }
+      } catch {}
+      return { unlockedIndex: 0, records: {} };
     }
 
-    function saveRecords(records) {
+    function saveProgressState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          unlockedIndex,
+          records
+        }));
       } catch {}
     }
 
@@ -1310,10 +1350,12 @@
 
     const sound = new MaterialAudio();
 
-    let records = loadRecords();
-    let levelIndex = 0;
+    const initialState = loadProgressState();
+    let unlockedIndex = initialState.unlockedIndex;
+    let records = initialState.records;
+    let levelIndex = Math.min(unlockedIndex, TOTAL_LEVELS - 1);
     let gameMode = 'normal';
-    let remainingSeconds = getLevelSpec(0).seconds;
+    let remainingSeconds = getLevelSpec(levelIndex).seconds;
     let timerId = null;
     let timedOut = false;
 
@@ -1352,6 +1394,7 @@
     const deadlockText = document.getElementById('deadlockText');
     const soundBtn = document.getElementById('soundBtn');
     const helpBox = document.getElementById('helpBox');
+    const nextBtn = document.getElementById('nextBtn');
 
     function syncMaterial(mat) {
       sound.material = mat;
@@ -1364,28 +1407,33 @@
 
     function updateStartSummary() {
       const completedCount = Object.values(records).filter(r => r && typeof r.bestMoves === 'number').length;
-      const totalStars = Object.values(records).reduce((acc, r) => acc + (r?.stars || 0), 0);
+      const unlockedCount = unlockedIndex + 1;
       startMetaText.textContent =
-        `Completados: ${completedCount}/150 · Estrellas: ${totalStars} · Jefes cada 10 niveles`;
+        `Desbloqueados: ${unlockedCount}/150 · Completados: ${completedCount} · Jefes cada 10 niveles`;
     }
 
     function populateLevelSelect() {
       levelSelect.innerHTML = '';
       startLevelSelect.innerHTML = '';
       for (let idx = 0; idx < TOTAL_LEVELS; idx++) {
+        const isLocked = idx > unlockedIndex;
         const rec = records[idx];
         const starsText = rec?.stars ? ` ${formatStars(rec.stars)}` : '';
         const bossPrefix = isBossLevel(idx) ? '👑 ' : '';
-        const label = `${bossPrefix}Nv ${idx + 1}${starsText}`;
+        const label = isLocked
+          ? `🔒 ${bossPrefix}Nv ${idx + 1}`
+          : `${bossPrefix}Nv ${idx + 1}${starsText}`;
 
         const opt1 = document.createElement('option');
         opt1.value = String(idx);
         opt1.textContent = label;
+        opt1.disabled = isLocked;
         levelSelect.appendChild(opt1);
 
         const opt2 = document.createElement('option');
         opt2.value = String(idx);
         opt2.textContent = label;
+        opt2.disabled = isLocked;
         startLevelSelect.appendChild(opt2);
       }
       levelSelect.value = String(levelIndex);
@@ -1510,7 +1558,8 @@
     }
 
     function loadLevel(idx) {
-      levelIndex = ((idx % TOTAL_LEVELS) + TOTAL_LEVELS) % TOTAL_LEVELS;
+      const safeIdx = Math.max(0, Math.min(unlockedIndex, Number(idx) || 0));
+      levelIndex = safeIdx;
       const spec = getLevelSpec(levelIndex);
       levelLabel.textContent = String(levelIndex + 1);
       applyDensityAndBossTheme(spec);
@@ -1623,14 +1672,22 @@
         const bestStars = Math.max(stars, prevRec?.stars || 0);
 
         records[levelIndex] = { bestMoves, stars: bestStars };
-        saveRecords(records);
+        const hasNextLevel = levelIndex + 1 < TOTAL_LEVELS;
+        if (hasNextLevel && levelIndex + 1 > unlockedIndex) {
+          unlockedIndex = levelIndex + 1;
+        }
+        saveProgressState();
         updateBestBadge();
+
+        nextBtn.disabled = !hasNextLevel;
+        nextBtn.textContent = hasNextLevel ? `Siguiente (Nv ${levelIndex + 2}) →` : '🏆 ¡150/150!';
 
         const modeExtra = gameMode === 'timed' ? ` · Tiempo restante: ${formatClock(remainingSeconds)}` : '';
         const bossPrefix = spec.boss ? '👑 JEFE ' : '';
+        const unlockNote = hasNextLevel ? ` · ¡Nivel ${levelIndex + 2} desbloqueado!` : ' · ¡Campaña completa!';
         winTitle.textContent = `✨ ¡${bossPrefix}Nivel ${levelIndex + 1} completado! ${formatStars(stars)}`;
         winDetail.textContent =
-          `Movs: ${moves} (Meta ★★★: ${spec.targetMoves}) · Récord: ${bestMoves}${modeExtra}` +
+          `Movs: ${moves} (Meta ★★★: ${spec.targetMoves}) · Récord: ${bestMoves}${modeExtra}${unlockNote}` +
           (isNewBest ? ' · ¡Nuevo récord!' : '');
         winBanner.classList.add('active');
         triggerWinParticles();
@@ -1848,17 +1905,25 @@
     }
 
     function goNextLevel() {
-      if (isAnimating) return;
+      if (isAnimating || levelIndex + 1 > unlockedIndex) return;
       loadLevel(levelIndex + 1);
     }
 
-    // Eventos de portada
     document.querySelectorAll('.mat-tile').forEach(tile => {
       tile.addEventListener('click', () => {
-        const chosen = tile.dataset.matChoice;
-        syncMaterial(chosen);
+        syncMaterial(tile.dataset.matChoice);
         sound.select();
       });
+    });
+
+    startLevelSelect.addEventListener('change', () => {
+      const requested = Number(startLevelSelect.value);
+      if (requested > unlockedIndex) {
+        startLevelSelect.value = String(levelIndex);
+        sound.deny();
+        return;
+      }
+      sound.select();
     });
 
     startModeSelect.addEventListener('change', () => {
@@ -1869,7 +1934,7 @@
     });
 
     playStartBtn.addEventListener('click', () => {
-      const chosenLevel = Number(startLevelSelect.value);
+      const chosenLevel = Math.min(unlockedIndex, Number(startLevelSelect.value) || 0);
       gameMode = startModeSelect.value;
       modeSelect.value = gameMode;
       startScreen.classList.add('hidden');
@@ -1884,14 +1949,22 @@
 
     homeBtn.addEventListener('click', () => {
       stopTimer();
-      startLevelSelect.value = String(levelIndex);
+      populateLevelSelect();
       startModeSelect.value = gameMode;
       updateStartSummary();
       startScreen.classList.remove('hidden');
       sound.deselect();
     });
 
-    levelSelect.addEventListener('change', () => loadLevel(Number(levelSelect.value)));
+    levelSelect.addEventListener('change', () => {
+      const requested = Number(levelSelect.value);
+      if (requested > unlockedIndex) {
+        levelSelect.value = String(levelIndex);
+        sound.deny();
+        return;
+      }
+      loadLevel(requested);
+    });
 
     modeSelect.addEventListener('change', () => {
       gameMode = modeSelect.value;
@@ -1911,7 +1984,7 @@
     document.getElementById('resetBtn').addEventListener('click', restartCurrentLevel);
     document.getElementById('deadlockUndoBtn').addEventListener('click', undoLastMove);
     document.getElementById('deadlockNewBtn').addEventListener('click', restartCurrentLevel);
-    document.getElementById('nextBtn').addEventListener('click', goNextLevel);
+    nextBtn.addEventListener('click', goNextLevel);
 
     document.getElementById('helpBtn').addEventListener('click', () => {
       helpBox.classList.toggle('active');
@@ -1934,7 +2007,7 @@
       }
       if (key === 'z') undoLastMove();
       else if (key === 'r') restartCurrentLevel();
-      else if (key === 'n' && won) goNextLevel();
+      else if (key === 'n' && won && levelIndex + 1 <= unlockedIndex) goNextLevel();
       else if (key === 'm') {
         gameMode = gameMode === 'normal' ? 'timed' : 'normal';
         modeSelect.value = gameMode;
@@ -1946,7 +2019,7 @@
     });
 
     syncMaterial('glass');
-    loadLevel(0);
+    loadLevel(levelIndex);
   </script>
 </body>
 </html>
