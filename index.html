@@ -56,7 +56,6 @@
       --muted: #a7f3d0;
     }
 
-    /* Fondos desbloqueables al armar rompecabezas */
     body[data-theme="cosmos"] {
       --bg-1: #1e1b4b;
       --bg-2: #090616;
@@ -111,7 +110,6 @@
       overflow-x: hidden;
     }
 
-    /* PANTALLA DE PRESENTACIÓN */
     .start-screen {
       position: fixed;
       inset: 0;
@@ -279,7 +277,6 @@
       box-shadow: 0 12px 28px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
-    /* INTERFAZ DEL JUEGO */
     .app {
       width: 100%;
       max-width: 640px;
@@ -341,6 +338,16 @@
 
     .combo-tag.active {
       display: inline-block;
+    }
+
+    .money-pill {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #fde047;
+      background: rgba(202, 138, 4, 0.22);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      border-radius: 999px;
+      padding: 2px 9px;
     }
 
     .stats {
@@ -732,7 +739,6 @@
       75%      { transform: translateX(5px); }
     }
 
-    /* Estilos de materiales */
     body[data-mat="glass"] .ball,
     body[data-mat="glass"] .moving-ball {
       backdrop-filter: blur(3px);
@@ -825,7 +831,6 @@
       pointer-events: none;
     }
 
-    /* 20 colores en 3 materiales */
     body[data-mat="glass"] .c-cyan    { background: linear-gradient(155deg, rgba(224,242,254,.42), rgba(14,165,233,.24) 55%, rgba(3,105,161,.45)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(2,132,199,.52), 0 4px 10px rgba(0,0,0,.35); }
     body[data-mat="glass"] .c-red     { background: linear-gradient(155deg, rgba(254,226,226,.42), rgba(239,68,68,.26) 55%, rgba(153,27,27,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(153,27,27,.55), 0 4px 10px rgba(0,0,0,.35); }
     body[data-mat="glass"] .c-green   { background: linear-gradient(155deg, rgba(209,250,229,.42), rgba(16,185,129,.25) 55%, rgba(6,95,70,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(6,95,70,.52), 0 4px 10px rgba(0,0,0,.35); }
@@ -889,7 +894,7 @@
     body[data-mat="jelly"] .c-ice     { background: radial-gradient(circle at 50% 52%, rgba(186,230,253,.84), rgba(56,189,248,.46) 72%, rgba(3,105,161,.68) 100%); box-shadow: inset 0 -6px 10px rgba(12,74,110,.52), 0 4px 12px rgba(56,189,248,.32); }
     body[data-mat="jelly"] .c-crimson { background: radial-gradient(circle at 50% 52%, rgba(254,205,211,.82), rgba(225,29,72,.48) 72%, rgba(159,18,57,.7) 100%); box-shadow: inset 0 -6px 10px rgba(136,19,55,.55), 0 4px 12px rgba(225,29,72,.32); }
 
-    .deadlock-banner, .win-banner, .toast-banner {
+    .deadlock-banner, .win-banner {
       display: none;
       border-radius: 14px;
       padding: 10px 14px;
@@ -950,7 +955,6 @@
       flex-shrink: 0;
     }
 
-    /* MODALES: ÁLBUM / ROMPECABEZAS Y LOGROS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1166,6 +1170,7 @@
         <span>🔮</span> Glass Ball Sort
         <span id="bossTag" class="boss-tag" style="display:none;">👑 JEFE</span>
         <span id="comboTag" class="combo-tag">🔥 x2</span>
+        <span id="moneyPill" class="money-pill">🪙 $<span id="moneyLabel">60</span></span>
       </div>
       <div class="stats">
         <span>Nivel <strong id="levelLabel">1</strong>/150</span>
@@ -1194,20 +1199,20 @@
     </div>
 
     <div class="sub-controls">
-      <button id="extraTubeBtn" type="button">🧪 +1 Tubo (<span id="extraTubeCharges">2</span>)</button>
+      <button id="buyExtraTubeBtn" type="button">🧪 +1 Tubo ($60)</button>
+      <button id="buyHintBtn" type="button">💡 Pista ($20)</button>
       <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/30)</button>
       <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/6)</button>
-      <button id="hintBtn" type="button">💡 Pista</button>
     </div>
 
     <div id="bossObjective" class="boss-objective"></div>
 
     <div style="display:flex; justify-content:flex-end;">
-      <button id="helpBtn" type="button" style="padding:5px 10px; font-size:0.72rem;">❔ Reglas y atajos</button>
+      <button id="helpBtn" type="button" style="padding:5px 10px; font-size:0.72rem;">❔ Reglas y economía</button>
     </div>
 
     <div id="helpBox" class="help-box">
-      <strong>Progresión, Jefes y Rompecabezas:</strong> 150 niveles progresivos. Cada <strong>5 niveles</strong> desbloqueas una lámina para armar en el <strong>🧩 Álbum</strong> (ganas +1 tubo extra y temas de fondo). Cada <strong>10 niveles</strong> hay un <strong>👑 JEFE</strong> con tubos sellados (<code>⛓️</code>) que se abren al completar otros tubos.<br />
+      <strong>Economía y Comodines:</strong> Gana dinero (<code>🪙 $</code>) al completar niveles, vencer <strong>👑 JEFES</strong>, sacar 3 estrellas o armar rompecabezas en el <strong>🧩 Álbum</strong> (cada 5 niveles). Úsalo para comprar <strong>🧪 +1 Tubo ($60)</strong> (1 por nivel) o <strong>💡 Pista ($20)</strong>.<br />
       <strong>Atajos:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar · <strong>N</strong> siguiente al ganar · <strong>M</strong> modo reloj.
     </div>
 
@@ -1247,7 +1252,7 @@
         <div id="puzzleGrid" class="puzzle-grid"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
           <button id="shufflePuzzleBtn" type="button" style="padding:7px 12px;">🔀 Mezclar</button>
-          <button id="claimPuzzleRewardBtn" type="button" style="padding:7px 12px;" disabled>🎁 Reclamar recompensa</button>
+          <button id="claimPuzzleRewardBtn" type="button" style="padding:7px 12px;" disabled>🎁 Reclamar (+$100)</button>
         </div>
       </div>
 
@@ -1275,7 +1280,10 @@
     const TOTAL_LEVELS = 150;
     const TOTAL_PUZZLES = 30;
     const MAX_COLORS = 18;
-    const STORAGE_KEY = 'glass_ball_sort_records_v8_full_interactive';
+    const COST_EXTRA_TUBE = 60;
+    const COST_HINT = 20;
+    const PUZZLE_CASH_REWARD = 100;
+    const STORAGE_KEY = 'glass_ball_sort_records_v9_economy';
 
     const ALL_COLORS = [
       'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
@@ -1342,10 +1350,11 @@
       const seconds = Math.round(colors * (boss ? 17 : 13) + 15);
       const sealedTubesCount = boss ? Math.min(2, 1 + Math.floor(bossIndex / 6)) : 0;
       const requiredCompletedToUnseal = boss ? 1 : 0;
+      const baseReward = boss ? 75 : 25;
 
       return {
         colors, totalTubes, boss, scrambleIntensity,
-        targetMoves, seconds, sealedTubesCount, requiredCompletedToUnseal
+        targetMoves, seconds, sealedTubesCount, requiredCompletedToUnseal, baseReward
       };
     }
 
@@ -1399,7 +1408,7 @@
           return {
             unlockedIndex: Math.max(0, Math.min(TOTAL_LEVELS - 1, Number(parsed.unlockedIndex) || 0)),
             records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
-            extraTubeCharges: typeof parsed.extraTubeCharges === 'number' ? parsed.extraTubeCharges : 2,
+            money: typeof parsed.money === 'number' ? Math.max(0, parsed.money) : 60,
             puzzles: parsed.puzzles && typeof parsed.puzzles === 'object' ? parsed.puzzles : {},
             theme: typeof parsed.theme === 'string' ? parsed.theme : 'default',
             badges: Array.isArray(parsed.badges) ? parsed.badges : []
@@ -1409,7 +1418,7 @@
       return {
         unlockedIndex: 0,
         records: {},
-        extraTubeCharges: 2,
+        money: 60,
         puzzles: {},
         theme: 'default',
         badges: []
@@ -1421,7 +1430,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           unlockedIndex,
           records,
-          extraTubeCharges,
+          money,
           puzzles,
           theme: activeTheme,
           badges: unlockedBadges
@@ -1485,7 +1494,6 @@
       return tubes;
     }
 
-    /* Generador de láminas artísticas en Canvas (cada 5 niveles -> 30 láminas) */
     function renderArtToCanvas(canvas, puzzleIndex) {
       const w = canvas.width;
       const h = canvas.height;
@@ -1508,7 +1516,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Orbes geométricos y destellos estilo cristal/neón
       for (let i = 0; i < 14; i++) {
         const cx = rng() * w;
         const cy = rng() * h;
@@ -1526,7 +1533,6 @@
         ctx.stroke();
       }
 
-      // Líneas cristalinas
       for (let i = 0; i < 6; i++) {
         ctx.beginPath();
         ctx.moveTo(rng() * w, rng() * h);
@@ -1690,7 +1696,7 @@
     const initialState = loadProgressState();
     let unlockedIndex = initialState.unlockedIndex;
     let records = initialState.records;
-    let extraTubeCharges = initialState.extraTubeCharges;
+    let money = initialState.money;
     let puzzles = initialState.puzzles;
     let activeTheme = initialState.theme;
     let unlockedBadges = initialState.badges;
@@ -1708,7 +1714,7 @@
     let moves = 0;
     let streak = 0;
     let maxStreakInRun = 0;
-    let extraTubeUsedThisLevel = false;
+    let extraTubeBoughtThisLevel = false;
     let hintPair = null;
     let won = false;
     let isAnimating = false;
@@ -1726,6 +1732,7 @@
     const topBar = document.getElementById('topBar');
     const bossTag = document.getElementById('bossTag');
     const comboTag = document.getElementById('comboTag');
+    const moneyLabel = document.getElementById('moneyLabel');
     const bossObjective = document.getElementById('bossObjective');
     const tubesArea = document.getElementById('tubesArea');
     const levelSelect = document.getElementById('levelSelect');
@@ -1745,8 +1752,8 @@
     const soundBtn = document.getElementById('soundBtn');
     const helpBox = document.getElementById('helpBox');
     const nextBtn = document.getElementById('nextBtn');
-    const extraTubeBtn = document.getElementById('extraTubeBtn');
-    const extraTubeChargesEl = document.getElementById('extraTubeCharges');
+    const buyExtraTubeBtn = document.getElementById('buyExtraTubeBtn');
+    const buyHintBtn = document.getElementById('buyHintBtn');
     const albumCountLabel = document.getElementById('albumCountLabel');
     const badgesCountLabel = document.getElementById('badgesCountLabel');
 
@@ -1768,8 +1775,9 @@
     }
 
     function updateHudCounters() {
-      extraTubeChargesEl.textContent = String(extraTubeCharges);
-      extraTubeBtn.disabled = won || timedOut || isAnimating || extraTubeUsedThisLevel || extraTubeCharges <= 0;
+      moneyLabel.textContent = String(money);
+      buyExtraTubeBtn.disabled = won || timedOut || isAnimating || extraTubeBoughtThisLevel || money < COST_EXTRA_TUBE;
+      buyHintBtn.disabled = won || timedOut || isAnimating || money < COST_HINT;
       albumCountLabel.textContent = String(getUnlockedPuzzleCount());
       badgesCountLabel.textContent = String(unlockedBadges.length);
     }
@@ -2009,7 +2017,7 @@
       moves = 0;
       streak = 0;
       maxStreakInRun = 0;
-      extraTubeUsedThisLevel = false;
+      extraTubeBoughtThisLevel = false;
       won = false;
       timedOut = false;
       isAnimating = false;
@@ -2114,17 +2122,22 @@
         const spec = getLevelSpec(levelIndex);
         const stars = calculateStars(moves, spec.targetMoves);
         const prevRec = records[levelIndex];
+        const firstClear = !prevRec;
         const isNewBest = !prevRec || moves < prevRec.bestMoves;
         const bestMoves = isNewBest ? moves : prevRec.bestMoves;
         const bestStars = Math.max(stars, prevRec?.stars || 0);
 
+        const starBonus = stars === 3 ? 15 : (stars === 2 ? 5 : 0);
+        const streakBonus = maxStreakInRun * 5;
+        const earnedCash = firstClear
+          ? (spec.baseReward + starBonus + streakBonus)
+          : 10;
+
+        money += earnedCash;
         records[levelIndex] = { bestMoves, stars: bestStars };
         const hasNextLevel = levelIndex + 1 < TOTAL_LEVELS;
         if (hasNextLevel && levelIndex + 1 > unlockedIndex) {
           unlockedIndex = levelIndex + 1;
-        }
-        if (spec.boss) {
-          extraTubeCharges += 1;
         }
 
         evaluateBadges();
@@ -2138,14 +2151,12 @@
         const modeExtra = gameMode === 'timed' ? ` · Tiempo restante: ${formatClock(remainingSeconds)}` : '';
         const bossPrefix = spec.boss ? '👑 JEFE ' : '';
         const puzzleUnlockedNow = (levelIndex + 1) % 5 === 0;
-        const bonusNote =
-          (puzzleUnlockedNow ? ' · 🧩 ¡Nueva lámina en Álbum!' : '') +
-          (spec.boss ? ' · +1 🧪 Tubo extra!' : '');
+        const bonusNote = puzzleUnlockedNow ? ' · 🧩 ¡Nueva lámina en Álbum!' : '';
         const unlockNote = hasNextLevel ? ` · ¡Nv ${levelIndex + 2} listo!` : ' · ¡Campaña completa!';
 
         winTitle.textContent = `✨ ¡${bossPrefix}Nivel ${levelIndex + 1} completado! ${formatStars(stars)}`;
         winDetail.textContent =
-          `Movs: ${moves} (Meta ★★★: ${spec.targetMoves}) · Récord: ${bestMoves}${modeExtra}${unlockNote}${bonusNote}` +
+          `Ganaste +$${earnedCash} 🪙 · Movs: ${moves} (Meta ★★★: ${spec.targetMoves})${modeExtra}${unlockNote}${bonusNote}` +
           (isNewBest ? ' · ¡Nuevo récord!' : '');
         winBanner.classList.add('active');
         triggerWinParticles();
@@ -2418,13 +2429,13 @@
       loadLevel(levelIndex + 1);
     }
 
-    function useExtraTube() {
-      if (won || timedOut || isAnimating || extraTubeUsedThisLevel || extraTubeCharges <= 0) {
+    function buyExtraTube() {
+      if (won || timedOut || isAnimating || extraTubeBoughtThisLevel || money < COST_EXTRA_TUBE) {
         sound.deny();
         return;
       }
-      extraTubeCharges -= 1;
-      extraTubeUsedThisLevel = true;
+      money -= COST_EXTRA_TUBE;
+      extraTubeBoughtThisLevel = true;
       tubes.push([]);
       tubesCountLabel.textContent = String(tubes.length);
       document.body.classList.toggle('dense-tubes', tubes.length >= 10);
@@ -2435,7 +2446,24 @@
       refreshStatusBanners();
     }
 
-    /* UI ÁLBUM Y ROMPECABEZAS */
+    function buyHint() {
+      if (won || timedOut || isAnimating || money < COST_HINT) {
+        sound.deny();
+        return;
+      }
+      const pair = findHintMove();
+      if (!pair) {
+        sound.deny();
+        return;
+      }
+      money -= COST_HINT;
+      hintPair = pair;
+      saveProgressState();
+      updateHudCounters();
+      sound.select();
+      render();
+    }
+
     const albumModal = document.getElementById('albumModal');
     const albumStrip = document.getElementById('albumStrip');
     const puzzleGrid = document.getElementById('puzzleGrid');
@@ -2490,7 +2518,7 @@
         : `Toca dos piezas de la Lámina #${currentPuzzleIdx + 1} para intercambiarlas.`;
 
       claimPuzzleRewardBtn.disabled = !entry.solved || entry.claimed;
-      claimPuzzleRewardBtn.textContent = entry.claimed ? '✅ Reclamado' : '🎁 Reclamar (+1 Tubo)';
+      claimPuzzleRewardBtn.textContent = entry.claimed ? '✅ Reclamado' : `🎁 Reclamar (+$${PUZZLE_CASH_REWARD})`;
 
       const fullCanvas = document.createElement('canvas');
       fullCanvas.width = 240;
@@ -2573,7 +2601,7 @@
       const entry = ensurePuzzleEntry(currentPuzzleIdx);
       if (!entry.solved || entry.claimed) return;
       entry.claimed = true;
-      extraTubeCharges += 1;
+      money += PUZZLE_CASH_REWARD;
       evaluateBadges();
       saveProgressState();
       updateHudCounters();
@@ -2593,7 +2621,6 @@
       sound.deselect();
     });
 
-    /* UI LOGROS */
     const badgesModal = document.getElementById('badgesModal');
     const badgesList = document.getElementById('badgesList');
 
@@ -2623,18 +2650,8 @@
       sound.deselect();
     });
 
-    document.getElementById('hintBtn').addEventListener('click', () => {
-      if (won || timedOut || isAnimating) return;
-      hintPair = findHintMove();
-      if (hintPair) {
-        sound.select();
-        render();
-      } else {
-        sound.deny();
-      }
-    });
-
-    extraTubeBtn.addEventListener('click', useExtraTube);
+    buyHintBtn.addEventListener('click', buyHint);
+    buyExtraTubeBtn.addEventListener('click', buyExtraTube);
 
     document.querySelectorAll('.mat-tile').forEach(tile => {
       tile.addEventListener('click', () => {
