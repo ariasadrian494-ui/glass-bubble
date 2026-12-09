@@ -255,7 +255,6 @@
       opacity: 0;
     }
 
-    /* Base de bola */
     .ball {
       width: 40px;
       height: 40px;
@@ -275,7 +274,6 @@
       z-index: 10;
     }
 
-    /* Reacciones al aterrizar según material */
     .ball.land-glass {
       animation: glassLand 0.22s ease-out;
     }
@@ -333,7 +331,7 @@
       75%      { transform: translateX(5px); }
     }
 
-    /* ================= MATERIAL 1: VIDRIO TRANSPARENTE ================= */
+    /* VIDRIO TRANSPARENTE */
     body[data-mat="glass"] .ball,
     body[data-mat="glass"] .moving-ball {
       backdrop-filter: blur(3px);
@@ -366,7 +364,7 @@
       pointer-events: none;
     }
 
-    /* ================= MATERIAL 2: GOMA / LIGA ================= */
+    /* GOMA / LIGA */
     body[data-mat="rubber"] .ball,
     body[data-mat="rubber"] .moving-ball {
       backdrop-filter: none;
@@ -395,7 +393,7 @@
       pointer-events: none;
     }
 
-    /* ================= MATERIAL 3: GELATINA ================= */
+    /* GELATINA */
     body[data-mat="jelly"] .ball,
     body[data-mat="jelly"] .moving-ball {
       backdrop-filter: blur(1px);
@@ -428,7 +426,6 @@
       pointer-events: none;
     }
 
-    /* Colores base por material */
     body[data-mat="glass"] .c-cyan   { background: linear-gradient(155deg, rgba(224,242,254,.42), rgba(14,165,233,.24) 55%, rgba(3,105,161,.45)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(2,132,199,.52), 0 4px 10px rgba(0,0,0,.35); }
     body[data-mat="glass"] .c-red    { background: linear-gradient(155deg, rgba(254,226,226,.42), rgba(239,68,68,.26) 55%, rgba(153,27,27,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(153,27,27,.55), 0 4px 10px rgba(0,0,0,.35); }
     body[data-mat="glass"] .c-green  { background: linear-gradient(155deg, rgba(209,250,229,.42), rgba(16,185,129,.25) 55%, rgba(6,95,70,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(6,95,70,.52), 0 4px 10px rgba(0,0,0,.35); }
@@ -526,7 +523,7 @@
 
   <script>
     const CAPACITY = 4;
-    const ALLOWED_COUNTS = new Set([4, 8]);
+    const ALL_COLORS = ['cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue', 'silver'];
 
     const COLOR_GLOW = {
       cyan: '#7dd3fc',
@@ -539,146 +536,65 @@
       silver: '#e2e8f0'
     };
 
-    // Niveles más mezclados y estratégicos (cada color suma 4 u 8 bolas)
-    const LEVELS = [
-      [
-        ['red', 'cyan', 'green', 'yellow'],
-        ['yellow', 'orange', 'red', 'cyan'],
-        ['green', 'pink', 'blue', 'orange'],
-        ['cyan', 'green', 'yellow', 'pink'],
-        ['blue', 'red', 'orange', 'green'],
-        ['pink', 'cyan', 'blue', 'yellow'],
-        ['orange', 'blue', 'pink', 'red'],
-        [],
-        []
-      ],
-      [
-        ['blue', 'yellow', 'red', 'green'],
-        ['orange', 'cyan', 'pink', 'blue'],
-        ['green', 'red', 'yellow', 'orange'],
-        ['pink', 'blue', 'cyan', 'red'],
-        ['cyan', 'green', 'orange', 'pink'],
-        ['yellow', 'pink', 'blue', 'cyan'],
-        ['red', 'orange', 'green', 'yellow'],
-        [],
-        []
-      ],
-      [
-        ['silver', 'pink', 'orange', 'cyan'],
-        ['red', 'green', 'blue', 'yellow'],
-        ['cyan', 'silver', 'yellow', 'pink'],
-        ['blue', 'orange', 'red', 'green'],
-        ['yellow', 'cyan', 'silver', 'blue'],
-        ['green', 'pink', 'orange', 'red'],
-        ['pink', 'blue', 'green', 'silver'],
-        ['orange', 'yellow', 'cyan', 'red'],
-        [],
-        []
-      ],
-      [
-        ['red', 'blue', 'silver', 'yellow'],
-        ['green', 'orange', 'pink', 'cyan'],
-        ['silver', 'yellow', 'cyan', 'blue'],
-        ['pink', 'red', 'green', 'orange'],
-        ['cyan', 'silver', 'orange', 'red'],
-        ['blue', 'green', 'yellow', 'pink'],
-        ['orange', 'pink', 'blue', 'silver'],
-        ['yellow', 'cyan', 'red', 'green'],
-        [],
-        []
-      ],
-      [
-        ['pink', 'silver', 'cyan', 'orange'],
-        ['blue', 'yellow', 'red', 'green'],
-        ['orange', 'blue', 'silver', 'yellow'],
-        ['green', 'cyan', 'pink', 'red'],
-        ['yellow', 'orange', 'green', 'silver'],
-        ['red', 'pink', 'blue', 'cyan'],
-        ['silver', 'green', 'yellow', 'orange'],
-        ['cyan', 'red', 'pink', 'blue'],
-        [],
-        []
-      ],
-      [
-        ['cyan', 'red', 'blue', 'silver'],
-        ['yellow', 'green', 'orange', 'pink'],
-        ['silver', 'orange', 'yellow', 'red'],
-        ['pink', 'blue', 'cyan', 'green'],
-        ['green', 'silver', 'pink', 'yellow'],
-        ['orange', 'cyan', 'red', 'blue'],
-        ['blue', 'yellow', 'green', 'silver'],
-        ['red', 'pink', 'orange', 'cyan'],
-        [],
-        []
-      ],
-      [
-        ['orange', 'silver', 'green', 'blue'],
-        ['pink', 'yellow', 'cyan', 'red'],
-        ['blue', 'orange', 'red', 'silver'],
-        ['cyan', 'green', 'pink', 'yellow'],
-        ['silver', 'cyan', 'yellow', 'orange'],
-        ['red', 'blue', 'silver', 'green'],
-        ['yellow', 'pink', 'orange', 'cyan'],
-        ['green', 'red', 'blue', 'pink'],
-        [],
-        []
-      ],
-      [
-        ['silver', 'yellow', 'pink', 'cyan'],
-        ['orange', 'blue', 'green', 'red'],
-        ['cyan', 'orange', 'red', 'silver'],
-        ['green', 'pink', 'yellow', 'blue'],
-        ['blue', 'cyan', 'silver', 'orange'],
-        ['red', 'yellow', 'blue', 'green'],
-        ['pink', 'green', 'orange', 'yellow'],
-        ['yellow', 'red', 'cyan', 'pink'],
-        [],
-        []
-      ]
-    ];
+    // Cantidad de colores distintos por nivel (cada color tiene exactamente 4 bolas)
+    const LEVEL_COLOR_COUNTS = [5, 5, 6, 6, 7, 7, 8, 8];
 
-    function enforceFourOrEightRule(rawLevel) {
-      const cleaned = rawLevel.map(t => t.filter(Boolean).slice(0, CAPACITY));
-      const counts = {};
-      for (const tube of cleaned) {
-        for (const color of tube) {
-          counts[color] = (counts[color] || 0) + 1;
-        }
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
       }
+      return arr;
+    }
+
+    // Genera un nivel con 4 bolas exactas por color y siempre revuelto (nunca resuelto de entrada)
+    function buildScrambledLevel(levelIdx) {
+      const numColors = LEVEL_COLOR_COUNTS[levelIdx % LEVEL_COLOR_COUNTS.length];
+      const chosenColors = ALL_COLORS.slice(0, numColors);
 
       const pool = [];
-      for (const [color, count] of Object.entries(counts)) {
-        if (ALLOWED_COUNTS.has(count)) {
-          for (let i = 0; i < count; i++) pool.push(color);
-        } else {
-          const target = count > 6 ? 8 : 4;
-          for (let i = 0; i < target; i++) pool.push(color);
+      for (const color of chosenColors) {
+        for (let i = 0; i < CAPACITY; i++) {
+          pool.push(color);
         }
       }
 
-      const remainder = pool.length % CAPACITY;
-      if (remainder !== 0) {
-        pool.splice(pool.length - remainder, remainder);
-      }
+      let tubes = [];
+      let attempts = 0;
 
-      const result = [];
-      let p = 0;
-      for (const tube of cleaned) {
-        if (tube.length === 0) {
-          result.push([]);
-        } else {
-          const nextTube = [];
-          for (let i = 0; i < tube.length && p < pool.length; i++) {
-            nextTube.push(pool[p++]);
+      while (attempts < 40) {
+        attempts++;
+        const shuffled = shuffleArray(pool);
+        tubes = [];
+
+        for (let t = 0; t < numColors; t++) {
+          tubes.push(shuffled.slice(t * CAPACITY, (t + 1) * CAPACITY));
+        }
+        // 2 tubos vacíos de apoyo
+        tubes.push([]);
+        tubes.push([]);
+
+        // Evitar que algún tubo arranque ya resuelto de 4 colores iguales
+        const hasCompletedTube = tubes.some(tube => {
+          if (tube.length !== CAPACITY) return false;
+          return tube.every(c => c === tube[0]);
+        });
+
+        // Evitar que algún tubo arranque con 3 o 4 colores iguales seguidos
+        const hasBigCluster = tubes.some(tube => {
+          let streak = 1;
+          for (let i = 1; i < tube.length; i++) {
+            streak = tube[i] === tube[i - 1] ? streak + 1 : 1;
+            if (streak >= 3) return true;
           }
-          result.push(nextTube);
-        }
+          return false;
+        });
+
+        if (!hasCompletedTube && !hasBigCluster) break;
       }
-      while (p < pool.length) {
-        result.push(pool.slice(p, p + CAPACITY));
-        p += CAPACITY;
-      }
-      return result;
+
+      return tubes;
     }
 
     class MaterialAudio {
@@ -700,7 +616,6 @@
         return this.ctx;
       }
 
-      // 1) Vidrio cristalino
       playGlass(baseFreq = 1850, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
@@ -729,7 +644,6 @@
         });
       }
 
-      // 2) Goma / liga con rebote elástico (boing / estirón)
       playRubber(baseFreq = 260, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
@@ -756,7 +670,6 @@
         osc.stop(now + 0.24);
       }
 
-      // 3) Gelatina blanda (bloop / temblor gelatinoso)
       playJelly(baseFreq = 320, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
@@ -787,13 +700,9 @@
       }
 
       hit(slotOrStep = 1, intensity = 1) {
-        if (this.material === 'rubber') {
-          this.playRubber(210 + slotOrStep * 48, intensity);
-        } else if (this.material === 'jelly') {
-          this.playJelly(260 + slotOrStep * 65, intensity);
-        } else {
-          this.playGlass(1520 + slotOrStep * 230, intensity);
-        }
+        if (this.material === 'rubber') this.playRubber(210 + slotOrStep * 48, intensity);
+        else if (this.material === 'jelly') this.playJelly(260 + slotOrStep * 65, intensity);
+        else this.playGlass(1520 + slotOrStep * 230, intensity);
       }
 
       select() {
@@ -847,14 +756,14 @@
     const soundBtn = document.getElementById('soundBtn');
 
     function cloneTubes(arr) {
-      return arr.map(t => t.filter(Boolean));
+      return arr.map(t => [...t]);
     }
 
     function loadLevel(idx) {
-      levelIndex = ((idx % LEVELS.length) + LEVELS.length) % LEVELS.length;
+      levelIndex = ((idx % LEVEL_COLOR_COUNTS.length) + LEVEL_COLOR_COUNTS.length) % LEVEL_COLOR_COUNTS.length;
       levelSelect.value = String(levelIndex);
       levelLabel.textContent = String(levelIndex + 1);
-      tubes = enforceFourOrEightRule(LEVELS[levelIndex]);
+      tubes = buildScrambledLevel(levelIndex);
       history = [];
       selectedTube = null;
       moves = 0;
