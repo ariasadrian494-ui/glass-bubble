@@ -69,7 +69,7 @@
 
     .app {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -188,7 +188,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 30px 18px;
+      gap: 28px 14px;
       min-height: 360px;
       align-items: flex-end;
       position: relative;
@@ -222,9 +222,9 @@
     }
 
     .tube {
-      width: 54px;
-      height: 196px;
-      border-radius: 8px 8px 27px 27px;
+      width: 52px;
+      height: 192px;
+      border-radius: 8px 8px 26px 26px;
       position: relative;
       display: flex;
       flex-direction: column-reverse;
@@ -350,8 +350,8 @@
     }
 
     .ball {
-      width: 40px;
-      height: 40px;
+      width: 39px;
+      height: 39px;
       border-radius: 50%;
       position: relative;
       flex-shrink: 0;
@@ -400,8 +400,8 @@
 
     .moving-ball {
       position: fixed;
-      width: 40px;
-      height: 40px;
+      width: 39px;
+      height: 39px;
       border-radius: 50%;
       z-index: 60;
       pointer-events: none;
@@ -450,7 +450,7 @@
       position: absolute;
       bottom: 5px;
       left: 50%;
-      width: 16px;
+      width: 15px;
       height: 3px;
       transform: translateX(-50%);
       border-radius: 999px;
@@ -470,7 +470,7 @@
       position: absolute;
       top: 5px;
       left: 7px;
-      width: 12px;
+      width: 11px;
       height: 5px;
       border-radius: 999px;
       transform: rotate(-28deg);
@@ -499,7 +499,7 @@
       position: absolute;
       top: 5px;
       left: 9px;
-      width: 14px;
+      width: 13px;
       height: 7px;
       border-radius: 50%;
       transform: rotate(-18deg);
@@ -512,7 +512,7 @@
       position: absolute;
       bottom: 4px;
       left: 50%;
-      width: 20px;
+      width: 19px;
       height: 6px;
       transform: translateX(-50%);
       border-radius: 50%;
@@ -520,32 +520,51 @@
       pointer-events: none;
     }
 
-    body[data-mat="glass"] .c-cyan   { background: linear-gradient(155deg, rgba(224,242,254,.42), rgba(14,165,233,.24) 55%, rgba(3,105,161,.45)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(2,132,199,.52), 0 4px 10px rgba(0,0,0,.35); }
-    body[data-mat="glass"] .c-red    { background: linear-gradient(155deg, rgba(254,226,226,.42), rgba(239,68,68,.26) 55%, rgba(153,27,27,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(153,27,27,.55), 0 4px 10px rgba(0,0,0,.35); }
-    body[data-mat="glass"] .c-green  { background: linear-gradient(155deg, rgba(209,250,229,.42), rgba(16,185,129,.25) 55%, rgba(6,95,70,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(6,95,70,.52), 0 4px 10px rgba(0,0,0,.35); }
-    body[data-mat="glass"] .c-orange { background: linear-gradient(155deg, rgba(255,237,213,.42), rgba(249,115,22,.26) 55%, rgba(154,52,18,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(154,52,18,.52), 0 4px 10px rgba(0,0,0,.35); }
-    body[data-mat="glass"] .c-pink   { background: linear-gradient(155deg, rgba(250,232,255,.42), rgba(217,70,239,.25) 55%, rgba(112,26,117,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(112,26,117,.52), 0 4px 10px rgba(0,0,0,.35); }
-    body[data-mat="glass"] .c-yellow { background: linear-gradient(155deg, rgba(254,249,195,.44), rgba(234,179,8,.25) 55%, rgba(133,77,14,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.48), inset 0 -6px 10px rgba(133,77,14,.5), 0 4px 10px rgba(0,0,0,.35); }
-    body[data-mat="glass"] .c-blue   { background: linear-gradient(155deg, rgba(219,234,254,.42), rgba(59,130,246,.26) 55%, rgba(30,58,138,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(30,58,138,.52), 0 4px 10px rgba(0,0,0,.35); }
-    body[data-mat="glass"] .c-silver { background: linear-gradient(155deg, rgba(248,250,252,.45), rgba(148,163,184,.24) 55%, rgba(51,65,85,.44)); box-shadow: inset 0 1px 4px rgba(255,255,255,.5), inset 0 -6px 10px rgba(51,65,85,.48), 0 4px 10px rgba(0,0,0,.35); }
+    /* 14 colores en 3 materiales */
+    body[data-mat="glass"] .c-cyan    { background: linear-gradient(155deg, rgba(224,242,254,.42), rgba(14,165,233,.24) 55%, rgba(3,105,161,.45)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(2,132,199,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-red     { background: linear-gradient(155deg, rgba(254,226,226,.42), rgba(239,68,68,.26) 55%, rgba(153,27,27,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(153,27,27,.55), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-green   { background: linear-gradient(155deg, rgba(209,250,229,.42), rgba(16,185,129,.25) 55%, rgba(6,95,70,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(6,95,70,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-orange  { background: linear-gradient(155deg, rgba(255,237,213,.42), rgba(249,115,22,.26) 55%, rgba(154,52,18,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(154,52,18,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-pink    { background: linear-gradient(155deg, rgba(250,232,255,.42), rgba(217,70,239,.25) 55%, rgba(112,26,117,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(112,26,117,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-yellow  { background: linear-gradient(155deg, rgba(254,249,195,.44), rgba(234,179,8,.25) 55%, rgba(133,77,14,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.48), inset 0 -6px 10px rgba(133,77,14,.5), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-blue    { background: linear-gradient(155deg, rgba(219,234,254,.42), rgba(59,130,246,.26) 55%, rgba(30,58,138,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(30,58,138,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-silver  { background: linear-gradient(155deg, rgba(248,250,252,.45), rgba(148,163,184,.24) 55%, rgba(51,65,85,.44)); box-shadow: inset 0 1px 4px rgba(255,255,255,.5), inset 0 -6px 10px rgba(51,65,85,.48), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-violet  { background: linear-gradient(155deg, rgba(237,233,254,.42), rgba(139,92,246,.26) 55%, rgba(76,29,149,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(76,29,149,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-lime    { background: linear-gradient(155deg, rgba(236,252,203,.42), rgba(132,204,22,.25) 55%, rgba(63,98,18,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(63,98,18,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-rose    { background: linear-gradient(155deg, rgba(255,228,230,.42), rgba(244,63,94,.26) 55%, rgba(159,18,57,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(159,18,57,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-teal    { background: linear-gradient(155deg, rgba(204,251,241,.42), rgba(20,184,166,.25) 55%, rgba(17,94,89,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(17,94,89,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-amber   { background: linear-gradient(155deg, rgba(254,243,199,.42), rgba(245,158,11,.26) 55%, rgba(146,64,14,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(146,64,14,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-indigo  { background: linear-gradient(155deg, rgba(224,231,255,.42), rgba(99,102,241,.26) 55%, rgba(55,48,163,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(55,48,163,.52), 0 4px 10px rgba(0,0,0,.35); }
 
-    body[data-mat="rubber"] .c-cyan   { background: radial-gradient(circle at 38% 34%, #38bdf8, #0369a1 85%); box-shadow: inset 0 -5px 8px rgba(8,47,73,.7), 0 4px 9px rgba(0,0,0,.45); }
-    body[data-mat="rubber"] .c-red    { background: radial-gradient(circle at 38% 34%, #f87171, #991b1b 85%); box-shadow: inset 0 -5px 8px rgba(69,10,10,.72), 0 4px 9px rgba(0,0,0,.45); }
-    body[data-mat="rubber"] .c-green  { background: radial-gradient(circle at 38% 34%, #34d399, #065f46 85%); box-shadow: inset 0 -5px 8px rgba(6,78,59,.72), 0 4px 9px rgba(0,0,0,.45); }
-    body[data-mat="rubber"] .c-orange { background: radial-gradient(circle at 38% 34%, #fb923c, #9a3412 85%); box-shadow: inset 0 -5px 8px rgba(67,20,7,.72), 0 4px 9px rgba(0,0,0,.45); }
-    body[data-mat="rubber"] .c-pink   { background: radial-gradient(circle at 38% 34%, #e879f9, #86198f 85%); box-shadow: inset 0 -5px 8px rgba(74,4,78,.72), 0 4px 9px rgba(0,0,0,.45); }
-    body[data-mat="rubber"] .c-yellow { background: radial-gradient(circle at 38% 34%, #facc15, #a16207 85%); box-shadow: inset 0 -5px 8px rgba(66,32,6,.72), 0 4px 9px rgba(0,0,0,.45); }
-    body[data-mat="rubber"] .c-blue   { background: radial-gradient(circle at 38% 34%, #60a5fa, #1e40af 85%); box-shadow: inset 0 -5px 8px rgba(23,37,84,.72), 0 4px 9px rgba(0,0,0,.45); }
-    body[data-mat="rubber"] .c-silver { background: radial-gradient(circle at 38% 34%, #cbd5e1, #475569 85%); box-shadow: inset 0 -5px 8px rgba(15,23,42,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-cyan    { background: radial-gradient(circle at 38% 34%, #38bdf8, #0369a1 85%); box-shadow: inset 0 -5px 8px rgba(8,47,73,.7), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-red     { background: radial-gradient(circle at 38% 34%, #f87171, #991b1b 85%); box-shadow: inset 0 -5px 8px rgba(69,10,10,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-green   { background: radial-gradient(circle at 38% 34%, #34d399, #065f46 85%); box-shadow: inset 0 -5px 8px rgba(6,78,59,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-orange  { background: radial-gradient(circle at 38% 34%, #fb923c, #9a3412 85%); box-shadow: inset 0 -5px 8px rgba(67,20,7,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-pink    { background: radial-gradient(circle at 38% 34%, #e879f9, #86198f 85%); box-shadow: inset 0 -5px 8px rgba(74,4,78,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-yellow  { background: radial-gradient(circle at 38% 34%, #facc15, #a16207 85%); box-shadow: inset 0 -5px 8px rgba(66,32,6,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-blue    { background: radial-gradient(circle at 38% 34%, #60a5fa, #1e40af 85%); box-shadow: inset 0 -5px 8px rgba(23,37,84,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-silver  { background: radial-gradient(circle at 38% 34%, #cbd5e1, #475569 85%); box-shadow: inset 0 -5px 8px rgba(15,23,42,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-violet  { background: radial-gradient(circle at 38% 34%, #a78bfa, #5b21b6 85%); box-shadow: inset 0 -5px 8px rgba(46,16,101,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-lime    { background: radial-gradient(circle at 38% 34%, #a3e635, #4d7c0f 85%); box-shadow: inset 0 -5px 8px rgba(26,46,5,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-rose    { background: radial-gradient(circle at 38% 34%, #fb7185, #9f1239 85%); box-shadow: inset 0 -5px 8px rgba(76,5,25,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-teal    { background: radial-gradient(circle at 38% 34%, #2dd4bf, #115e59 85%); box-shadow: inset 0 -5px 8px rgba(4,47,46,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-amber   { background: radial-gradient(circle at 38% 34%, #fbbf24, #b45309 85%); box-shadow: inset 0 -5px 8px rgba(69,26,3,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-indigo  { background: radial-gradient(circle at 38% 34%, #818cf8, #3730a3 85%); box-shadow: inset 0 -5px 8px rgba(30,27,75,.72), 0 4px 9px rgba(0,0,0,.45); }
 
-    body[data-mat="jelly"] .c-cyan   { background: radial-gradient(circle at 50% 52%, rgba(125,211,252,.82), rgba(14,165,233,.46) 72%, rgba(2,132,199,.68) 100%); box-shadow: inset 0 -6px 10px rgba(3,105,161,.55), 0 4px 12px rgba(14,165,233,.32); }
-    body[data-mat="jelly"] .c-red    { background: radial-gradient(circle at 50% 52%, rgba(252,165,165,.82), rgba(239,68,68,.48) 72%, rgba(185,28,28,.7) 100%); box-shadow: inset 0 -6px 10px rgba(153,27,27,.55), 0 4px 12px rgba(239,68,68,.32); }
-    body[data-mat="jelly"] .c-green  { background: radial-gradient(circle at 50% 52%, rgba(110,231,183,.82), rgba(16,185,129,.46) 72%, rgba(4,120,87,.68) 100%); box-shadow: inset 0 -6px 10px rgba(6,95,70,.55), 0 4px 12px rgba(16,185,129,.32); }
-    body[data-mat="jelly"] .c-orange { background: radial-gradient(circle at 50% 52%, rgba(253,186,116,.82), rgba(249,115,22,.48) 72%, rgba(194,65,12,.7) 100%); box-shadow: inset 0 -6px 10px rgba(154,52,18,.55), 0 4px 12px rgba(249,115,22,.32); }
-    body[data-mat="jelly"] .c-pink   { background: radial-gradient(circle at 50% 52%, rgba(240,171,252,.82), rgba(217,70,239,.46) 72%, rgba(162,28,175,.68) 100%); box-shadow: inset 0 -6px 10px rgba(112,26,117,.55), 0 4px 12px rgba(217,70,239,.32); }
-    body[data-mat="jelly"] .c-yellow { background: radial-gradient(circle at 50% 52%, rgba(253,224,71,.84), rgba(234,179,8,.46) 72%, rgba(161,98,7,.68) 100%); box-shadow: inset 0 -6px 10px rgba(133,77,14,.52), 0 4px 12px rgba(234,179,8,.32); }
-    body[data-mat="jelly"] .c-blue   { background: radial-gradient(circle at 50% 52%, rgba(147,197,253,.82), rgba(59,130,246,.48) 72%, rgba(29,78,216,.7) 100%); box-shadow: inset 0 -6px 10px rgba(30,58,138,.55), 0 4px 12px rgba(59,130,246,.32); }
-    body[data-mat="jelly"] .c-silver { background: radial-gradient(circle at 50% 52%, rgba(226,232,240,.84), rgba(148,163,184,.44) 72%, rgba(71,85,105,.64) 100%); box-shadow: inset 0 -6px 10px rgba(51,65,85,.5), 0 4px 12px rgba(148,163,184,.28); }
+    body[data-mat="jelly"] .c-cyan    { background: radial-gradient(circle at 50% 52%, rgba(125,211,252,.82), rgba(14,165,233,.46) 72%, rgba(2,132,199,.68) 100%); box-shadow: inset 0 -6px 10px rgba(3,105,161,.55), 0 4px 12px rgba(14,165,233,.32); }
+    body[data-mat="jelly"] .c-red     { background: radial-gradient(circle at 50% 52%, rgba(252,165,165,.82), rgba(239,68,68,.48) 72%, rgba(185,28,28,.7) 100%); box-shadow: inset 0 -6px 10px rgba(153,27,27,.55), 0 4px 12px rgba(239,68,68,.32); }
+    body[data-mat="jelly"] .c-green   { background: radial-gradient(circle at 50% 52%, rgba(110,231,183,.82), rgba(16,185,129,.46) 72%, rgba(4,120,87,.68) 100%); box-shadow: inset 0 -6px 10px rgba(6,95,70,.55), 0 4px 12px rgba(16,185,129,.32); }
+    body[data-mat="jelly"] .c-orange  { background: radial-gradient(circle at 50% 52%, rgba(253,186,116,.82), rgba(249,115,22,.48) 72%, rgba(194,65,12,.7) 100%); box-shadow: inset 0 -6px 10px rgba(154,52,18,.55), 0 4px 12px rgba(249,115,22,.32); }
+    body[data-mat="jelly"] .c-pink    { background: radial-gradient(circle at 50% 52%, rgba(240,171,252,.82), rgba(217,70,239,.46) 72%, rgba(162,28,175,.68) 100%); box-shadow: inset 0 -6px 10px rgba(112,26,117,.55), 0 4px 12px rgba(217,70,239,.32); }
+    body[data-mat="jelly"] .c-yellow  { background: radial-gradient(circle at 50% 52%, rgba(253,224,71,.84), rgba(234,179,8,.46) 72%, rgba(161,98,7,.68) 100%); box-shadow: inset 0 -6px 10px rgba(133,77,14,.52), 0 4px 12px rgba(234,179,8,.32); }
+    body[data-mat="jelly"] .c-blue    { background: radial-gradient(circle at 50% 52%, rgba(147,197,253,.82), rgba(59,130,246,.48) 72%, rgba(29,78,216,.7) 100%); box-shadow: inset 0 -6px 10px rgba(30,58,138,.55), 0 4px 12px rgba(59,130,246,.32); }
+    body[data-mat="jelly"] .c-silver  { background: radial-gradient(circle at 50% 52%, rgba(226,232,240,.84), rgba(148,163,184,.44) 72%, rgba(71,85,105,.64) 100%); box-shadow: inset 0 -6px 10px rgba(51,65,85,.5), 0 4px 12px rgba(148,163,184,.28); }
+    body[data-mat="jelly"] .c-violet  { background: radial-gradient(circle at 50% 52%, rgba(196,181,253,.82), rgba(139,92,246,.48) 72%, rgba(91,33,182,.7) 100%); box-shadow: inset 0 -6px 10px rgba(76,29,149,.55), 0 4px 12px rgba(139,92,246,.32); }
+    body[data-mat="jelly"] .c-lime    { background: radial-gradient(circle at 50% 52%, rgba(190,242,100,.82), rgba(132,204,22,.46) 72%, rgba(77,124,15,.68) 100%); box-shadow: inset 0 -6px 10px rgba(63,98,18,.52), 0 4px 12px rgba(132,204,22,.32); }
+    body[data-mat="jelly"] .c-rose    { background: radial-gradient(circle at 50% 52%, rgba(253,164,175,.82), rgba(244,63,94,.48) 72%, rgba(190,18,60,.7) 100%); box-shadow: inset 0 -6px 10px rgba(159,18,57,.55), 0 4px 12px rgba(244,63,94,.32); }
+    body[data-mat="jelly"] .c-teal    { background: radial-gradient(circle at 50% 52%, rgba(94,234,212,.82), rgba(20,184,166,.46) 72%, rgba(15,118,110,.68) 100%); box-shadow: inset 0 -6px 10px rgba(17,94,89,.52), 0 4px 12px rgba(20,184,166,.32); }
+    body[data-mat="jelly"] .c-amber   { background: radial-gradient(circle at 50% 52%, rgba(252,211,77,.82), rgba(245,158,11,.48) 72%, rgba(180,83,9,.7) 100%); box-shadow: inset 0 -6px 10px rgba(146,64,14,.52), 0 4px 12px rgba(245,158,11,.32); }
+    body[data-mat="jelly"] .c-indigo  { background: radial-gradient(circle at 50% 52%, rgba(165,180,252,.82), rgba(99,102,241,.48) 72%, rgba(67,56,202,.7) 100%); box-shadow: inset 0 -6px 10px rgba(55,48,163,.55), 0 4px 12px rgba(99,102,241,.32); }
 
     .deadlock-banner {
       display: none;
@@ -633,7 +652,7 @@
     <div class="top-bar">
       <div class="brand"><span>🔮</span> Glass Ball Sort</div>
       <div class="stats">
-        <span>Nivel <strong id="levelLabel">1</strong></span>
+        <span>Nivel <strong id="levelLabel">1</strong>/150</span>
         <span>Movs <strong id="movesLabel">0</strong></span>
         <span>Récord <strong id="bestLabel">—</strong></span>
         <span id="timerPill" class="timer-pill" style="display:none;">⏱ <strong id="timerLabel">01:00</strong></span>
@@ -661,7 +680,7 @@
     </div>
 
     <div id="helpBox" class="help-box">
-      <strong>Cómo jugar:</strong> Agrupa 4 bolas del mismo color en cada tubo. Solo puedes mover una bola sobre otra del mismo color o a un tubo vacío.<br />
+      <strong>Cómo jugar:</strong> Agrupa 4 bolas del mismo color en cada tubo. Los 150 niveles aumentan la cantidad de colores y rotan la paleta para variar cada partida.<br />
       <strong>Atajos de teclado:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar nivel · <strong>N</strong> siguiente nivel al ganar · <strong>M</strong> alternar modo reloj.
     </div>
 
@@ -688,8 +707,13 @@
 
   <script>
     const CAPACITY = 4;
-    const STORAGE_KEY = 'glass_ball_sort_records_v2';
-    const ALL_COLORS = ['cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue', 'silver'];
+    const TOTAL_LEVELS = 150;
+    const STORAGE_KEY = 'glass_ball_sort_records_v3_150';
+
+    const ALL_COLORS = [
+      'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
+      'silver', 'violet', 'lime', 'rose', 'teal', 'amber', 'indigo'
+    ];
 
     const COLOR_GLOW = {
       cyan: '#7dd3fc',
@@ -699,21 +723,54 @@
       pink: '#f0abfc',
       yellow: '#fde047',
       blue: '#93c5fd',
-      silver: '#e2e8f0'
+      silver: '#e2e8f0',
+      violet: '#c4b5fd',
+      lime: '#bef264',
+      rose: '#fda4af',
+      teal: '#5eead4',
+      amber: '#fcd34d',
+      indigo: '#a5b4fc'
     };
 
     const CELEBRATION_PALETTE = ['#86efac', '#7dd3fc', '#fde047', '#f0abfc', '#fdba74', '#ffffff'];
 
-    const LEVEL_CONFIG = [
-      { colors: 5, targetMoves: 16, seconds: 60 },
-      { colors: 5, targetMoves: 18, seconds: 65 },
-      { colors: 6, targetMoves: 22, seconds: 75 },
-      { colors: 6, targetMoves: 24, seconds: 80 },
-      { colors: 7, targetMoves: 28, seconds: 95 },
-      { colors: 7, targetMoves: 30, seconds: 100 },
-      { colors: 8, targetMoves: 34, seconds: 115 },
-      { colors: 8, targetMoves: 36, seconds: 125 }
-    ];
+    // PRNG determinista por nivel para que cada nivel del 1 al 150 sea estable al reiniciar
+    function createSeededRng(seed) {
+      let state = seed >>> 0;
+      return function () {
+        state = (1664525 * state + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+    }
+
+    function getLevelSpec(levelIdx) {
+      const n = levelIdx + 1; // 1..150
+      let colors = 5;
+      if (n <= 12) colors = 5;
+      else if (n <= 28) colors = 6;
+      else if (n <= 50) colors = 7;
+      else if (n <= 80) colors = 8;
+      else if (n <= 115) colors = 9;
+      else colors = 10;
+
+      const targetMoves = Math.round(colors * 3.8 + (n % 5) * 1.5);
+      const seconds = Math.round(colors * 13 + 12);
+      return { colors, targetMoves, seconds };
+    }
+
+    function pickRotatedColors(levelIdx, numColors, rng) {
+      const startOffset = (levelIdx * 5) % ALL_COLORS.length;
+      const rotated = [];
+      for (let i = 0; i < ALL_COLORS.length; i++) {
+        rotated.push(ALL_COLORS[(startOffset + i) % ALL_COLORS.length]);
+      }
+      const slice = rotated.slice(0, Math.min(ALL_COLORS.length, numColors + 2));
+      for (let i = slice.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [slice[i], slice[j]] = [slice[j], slice[i]];
+      }
+      return slice.slice(0, numColors);
+    }
 
     function loadRecords() {
       try {
@@ -746,32 +803,33 @@
       return `${mins}:${rem}`;
     }
 
-    function shuffleArray(list) {
+    function seededShuffle(list, rng) {
       const arr = [...list];
       for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(rng() * (i + 1));
         [arr[i], arr[j]] = [arr[j], arr[i]];
       }
       return arr;
     }
 
     function buildScrambledLevel(levelIdx) {
-      const { colors: numColors } = LEVEL_CONFIG[levelIdx % LEVEL_CONFIG.length];
-      const chosenColors = ALL_COLORS.slice(0, numColors);
-
-      const pool = [];
-      for (const color of chosenColors) {
-        for (let i = 0; i < CAPACITY; i++) {
-          pool.push(color);
-        }
-      }
-
+      const { colors: numColors } = getLevelSpec(levelIdx);
       let tubes = [];
       let attempts = 0;
 
-      while (attempts < 40) {
+      while (attempts < 45) {
         attempts++;
-        const shuffled = shuffleArray(pool);
+        const rng = createSeededRng((levelIdx + 1) * 9973 + attempts * 7919);
+        const chosenColors = pickRotatedColors(levelIdx, numColors, rng);
+
+        const pool = [];
+        for (const color of chosenColors) {
+          for (let i = 0; i < CAPACITY; i++) {
+            pool.push(color);
+          }
+        }
+
+        const shuffled = seededShuffle(pool, rng);
         tubes = [];
 
         for (let t = 0; t < numColors; t++) {
@@ -943,7 +1001,7 @@
     let records = loadRecords();
     let levelIndex = 0;
     let gameMode = 'normal';
-    let remainingSeconds = LEVEL_CONFIG[0].seconds;
+    let remainingSeconds = getLevelSpec(0).seconds;
     let timerId = null;
     let timedOut = false;
 
@@ -975,14 +1033,14 @@
 
     function populateLevelSelect() {
       levelSelect.innerHTML = '';
-      LEVEL_CONFIG.forEach((_, idx) => {
+      for (let idx = 0; idx < TOTAL_LEVELS; idx++) {
         const opt = document.createElement('option');
         opt.value = String(idx);
         const rec = records[idx];
         const starsText = rec?.stars ? ` ${formatStars(rec.stars)}` : '';
-        opt.textContent = `Nivel ${idx + 1}${starsText}`;
+        opt.textContent = `Nv ${idx + 1}${starsText}`;
         levelSelect.appendChild(opt);
-      });
+      }
       levelSelect.value = String(levelIndex);
     }
 
@@ -1016,8 +1074,8 @@
 
     function startTimerForLevel() {
       stopTimer();
-      const cfg = LEVEL_CONFIG[levelIndex % LEVEL_CONFIG.length];
-      remainingSeconds = cfg.seconds;
+      const spec = getLevelSpec(levelIndex);
+      remainingSeconds = spec.seconds;
       timedOut = false;
       renderTimerDisplay();
 
@@ -1095,7 +1153,7 @@
     }
 
     function loadLevel(idx) {
-      levelIndex = ((idx % LEVEL_CONFIG.length) + LEVEL_CONFIG.length) % LEVEL_CONFIG.length;
+      levelIndex = ((idx % TOTAL_LEVELS) + TOTAL_LEVELS) % TOTAL_LEVELS;
       levelLabel.textContent = String(levelIndex + 1);
       tubes = buildScrambledLevel(levelIndex);
       history = [];
@@ -1198,7 +1256,7 @@
         selectedTube = null;
         deadlockBanner.classList.remove('active');
 
-        const { targetMoves } = LEVEL_CONFIG[levelIndex];
+        const { targetMoves } = getLevelSpec(levelIndex);
         const stars = calculateStars(moves, targetMoves);
         const prevRec = records[levelIndex];
         const isNewBest = !prevRec || moves < prevRec.bestMoves;
@@ -1224,7 +1282,7 @@
       const tubeEl = tubesArea.children[toIdx]?.querySelector('.tube');
       if (!tubeEl) return { x: 0, y: 0 };
       const rect = tubeEl.getBoundingClientRect();
-      const ballSize = 40;
+      const ballSize = 39;
       const gap = 3;
       const bottomPad = 7;
       const x = rect.left + (rect.width - ballSize) / 2;
@@ -1269,8 +1327,8 @@
       }
 
       const srcTubeEl = tubesArea.children[fromIdx]?.querySelector('.tube');
-      const tubeRect = srcTubeEl ? srcTubeEl.getBoundingClientRect() : { left: 0, bottom: 0, width: 54 };
-      const startX = tubeRect.left + (tubeRect.width - 40) / 2;
+      const tubeRect = srcTubeEl ? srcTubeEl.getBoundingClientRect() : { left: 0, bottom: 0, width: 52 };
+      const startX = tubeRect.left + (tubeRect.width - 39) / 2;
       const startY = tubeRect.top - 24;
 
       selectedTube = null;
