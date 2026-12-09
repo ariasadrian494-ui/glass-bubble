@@ -15,21 +15,21 @@
       --text: #f8fafc;
       --muted: #a5b4fc;
       --accent: #38bdf8;
-      --tube-w: 52px;
-      --tube-h: 192px;
-      --ball-sz: 39px;
+      --tube-w: 50px;
+      --tube-h: 184px;
+      --ball-sz: 37px;
       --ball-gap: 3px;
       --pad-bottom: 7px;
-      --lift-y: -28px;
+      --lift-y: -26px;
     }
 
     body.dense-tubes {
-      --tube-w: 42px;
-      --tube-h: 158px;
-      --ball-sz: 31px;
+      --tube-w: 40px;
+      --tube-h: 150px;
+      --ball-sz: 29px;
       --ball-gap: 2px;
       --pad-bottom: 6px;
-      --lift-y: -20px;
+      --lift-y: -19px;
     }
 
     body[data-mat="glass"] {
@@ -56,6 +56,35 @@
       --muted: #a7f3d0;
     }
 
+    /* Fondos desbloqueables al armar rompecabezas */
+    body[data-theme="cosmos"] {
+      --bg-1: #1e1b4b;
+      --bg-2: #090616;
+      --amb-1: rgba(192, 132, 252, 0.32);
+      --amb-2: rgba(56, 189, 248, 0.26);
+    }
+
+    body[data-theme="neon"] {
+      --bg-1: #082f49;
+      --bg-2: #040b14;
+      --amb-1: rgba(34, 211, 238, 0.3);
+      --amb-2: rgba(244, 114, 182, 0.22);
+    }
+
+    body[data-theme="sunset"] {
+      --bg-1: #3b0d29;
+      --bg-2: #12060e;
+      --amb-1: rgba(251, 146, 60, 0.28);
+      --amb-2: rgba(244, 63, 94, 0.24);
+    }
+
+    body[data-theme="aurora"] {
+      --bg-1: #062c24;
+      --bg-2: #040d10;
+      --amb-1: rgba(52, 211, 153, 0.28);
+      --amb-2: rgba(129, 140, 248, 0.22);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -77,8 +106,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      gap: 10px;
+      padding: 10px;
+      gap: 8px;
       overflow-x: hidden;
     }
 
@@ -90,11 +119,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       background:
         radial-gradient(circle at 25% 18%, rgba(139, 92, 246, 0.34), transparent 48%),
         radial-gradient(circle at 80% 78%, rgba(14, 165, 233, 0.24), transparent 50%),
-        rgba(6, 8, 18, 0.88);
+        rgba(6, 8, 18, 0.9);
       backdrop-filter: blur(16px);
       transition: opacity 0.28s ease, visibility 0.28s ease;
     }
@@ -111,12 +140,12 @@
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 24px;
-      padding: 26px 20px;
+      padding: 24px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 18px;
+      gap: 16px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
@@ -133,7 +162,7 @@
     }
 
     .hero-title {
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 900;
       letter-spacing: 0.3px;
       line-height: 1.1;
@@ -253,17 +282,17 @@
     /* INTERFAZ DEL JUEGO */
     .app {
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .top-bar {
       background: var(--glass-panel);
       border: 1px solid var(--glass-border);
       border-radius: 14px;
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -280,28 +309,44 @@
 
     .brand {
       font-weight: 800;
-      font-size: 0.98rem;
-      letter-spacing: 0.4px;
+      font-size: 0.94rem;
+      letter-spacing: 0.3px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .boss-tag {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: #fef08a;
       background: rgba(220, 38, 38, 0.38);
       border: 1px solid rgba(251, 191, 36, 0.85);
       border-radius: 999px;
       padding: 2px 8px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+    }
+
+    .combo-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #fed7aa;
+      background: rgba(234, 88, 12, 0.32);
+      border: 1px solid rgba(251, 146, 60, 0.75);
+      border-radius: 999px;
+      padding: 2px 7px;
+      display: none;
+    }
+
+    .combo-tag.active {
+      display: inline-block;
     }
 
     .stats {
       display: flex;
-      gap: 10px;
-      font-size: 0.8rem;
+      gap: 9px;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--muted);
       flex-wrap: wrap;
@@ -318,12 +363,21 @@
     .controls {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
+      gap: 5px;
+    }
+
+    .sub-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
     }
 
     @media (max-width: 600px) {
       .controls {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .sub-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -333,13 +387,18 @@
       border: 1px solid var(--glass-border);
       border-radius: 11px;
       padding: 8px 6px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
       backdrop-filter: blur(8px);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transition: transform 0.12s ease, border-color 0.2s ease, filter 0.2s ease;
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
     }
 
     select option {
@@ -351,12 +410,12 @@
       color: #64748b;
     }
 
-    button:hover, select:hover {
+    button:hover:not(:disabled), select:hover {
       border-color: rgba(255, 255, 255, 0.5);
       filter: brightness(1.08);
     }
 
-    button:active {
+    button:active:not(:disabled) {
       transform: scale(0.96);
     }
 
@@ -364,13 +423,29 @@
       opacity: 0.65;
     }
 
+    .boss-objective {
+      display: none;
+      background: rgba(120, 53, 15, 0.35);
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fef08a;
+      text-align: center;
+    }
+
+    .boss-objective.active {
+      display: block;
+    }
+
     .help-box {
       display: none;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(125, 211, 252, 0.45);
       border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 0.8rem;
+      padding: 10px 13px;
+      font-size: 0.78rem;
       line-height: 1.45;
       color: #e2e8f0;
       backdrop-filter: blur(10px);
@@ -388,12 +463,12 @@
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 18px;
-      padding: 36px 12px 20px;
+      padding: 34px 10px 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 26px 11px;
-      min-height: 360px;
+      gap: 24px 10px;
+      min-height: 330px;
       align-items: flex-end;
       position: relative;
       box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
@@ -413,12 +488,18 @@
       position: relative;
     }
 
+    .tube-slot.hint-from .tube,
+    .tube-slot.hint-to .tube {
+      border-color: #fde047;
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.65);
+    }
+
     .seal-badge {
       position: absolute;
       top: -22px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       color: #bbf7d0;
       background: rgba(22, 163, 74, 0.24);
@@ -427,7 +508,25 @@
       padding: 1px 7px;
       line-height: 1.25;
       pointer-events: none;
+      white-space: nowrap;
       box-shadow: 0 0 10px rgba(74, 222, 128, 0.25);
+    }
+
+    .lock-badge {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #fde68a;
+      background: rgba(185, 28, 28, 0.36);
+      border: 1px solid rgba(251, 191, 36, 0.8);
+      border-radius: 999px;
+      padding: 1px 7px;
+      line-height: 1.25;
+      pointer-events: none;
+      white-space: nowrap;
     }
 
     .tube {
@@ -456,6 +555,11 @@
         inset 0 0 10px rgba(255, 255, 255, 0.14),
         inset 3px 0 6px rgba(255, 255, 255, 0.2);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tube.boss-sealed {
+      border-color: rgba(251, 191, 36, 0.85);
+      filter: saturate(0.75);
     }
 
     .tube::before {
@@ -577,18 +681,14 @@
       z-index: 10;
     }
 
-    .ball.land-glass {
-      animation: glassLand 0.22s ease-out;
-    }
+    .ball.land-glass { animation: glassLand 0.22s ease-out; }
     @keyframes glassLand {
       0%   { transform: translateY(-7px) scale(1.03); }
       60%  { transform: translateY(1px) scale(0.98); }
       100% { transform: translateY(0) scale(1); }
     }
 
-    .ball.land-rubber {
-      animation: rubberBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+    .ball.land-rubber { animation: rubberBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
     @keyframes rubberBounce {
       0%   { transform: translateY(-10px) scaleX(0.92) scaleY(1.08); }
       35%  { transform: translateY(2px) scaleX(1.14) scaleY(0.84); }
@@ -596,9 +696,7 @@
       100% { transform: translateY(0) scaleX(1) scaleY(1); }
     }
 
-    .ball.land-jelly {
-      animation: jellyWobble 0.52s cubic-bezier(0.22, 1.35, 0.36, 1);
-    }
+    .ball.land-jelly { animation: jellyWobble 0.52s cubic-bezier(0.22, 1.35, 0.36, 1); }
     @keyframes jellyWobble {
       0%   { transform: translateY(-8px) scaleX(0.9) scaleY(1.12); border-radius: 48% 52% 50% 50%; }
       28%  { transform: translateY(3px) scaleX(1.18) scaleY(0.8); border-radius: 44% 44% 56% 56%; }
@@ -634,7 +732,7 @@
       75%      { transform: translateX(5px); }
     }
 
-    /* VIDRIO TRANSPARENTE */
+    /* Estilos de materiales */
     body[data-mat="glass"] .ball,
     body[data-mat="glass"] .moving-ball {
       backdrop-filter: blur(3px);
@@ -667,7 +765,6 @@
       pointer-events: none;
     }
 
-    /* GOMA / LIGA */
     body[data-mat="rubber"] .ball,
     body[data-mat="rubber"] .moving-ball {
       backdrop-filter: none;
@@ -696,7 +793,6 @@
       pointer-events: none;
     }
 
-    /* GELATINA */
     body[data-mat="jelly"] .ball,
     body[data-mat="jelly"] .moving-ball {
       backdrop-filter: blur(1px);
@@ -793,24 +889,24 @@
     body[data-mat="jelly"] .c-ice     { background: radial-gradient(circle at 50% 52%, rgba(186,230,253,.84), rgba(56,189,248,.46) 72%, rgba(3,105,161,.68) 100%); box-shadow: inset 0 -6px 10px rgba(12,74,110,.52), 0 4px 12px rgba(56,189,248,.32); }
     body[data-mat="jelly"] .c-crimson { background: radial-gradient(circle at 50% 52%, rgba(254,205,211,.82), rgba(225,29,72,.48) 72%, rgba(159,18,57,.7) 100%); box-shadow: inset 0 -6px 10px rgba(136,19,55,.55), 0 4px 12px rgba(225,29,72,.32); }
 
-    .deadlock-banner {
+    .deadlock-banner, .win-banner, .toast-banner {
       display: none;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(239, 68, 68, 0.2));
-      border: 1px solid rgba(251, 191, 36, 0.72);
       border-radius: 14px;
       padding: 10px 14px;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       backdrop-filter: blur(10px);
     }
 
-    .deadlock-banner.active {
-      display: flex;
+    .deadlock-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(239, 68, 68, 0.2));
+      border: 1px solid rgba(251, 191, 36, 0.72);
     }
+    .deadlock-banner.active { display: flex; }
 
     .deadlock-text {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #fef3c7;
     }
@@ -823,27 +919,17 @@
 
     .deadlock-btn {
       padding: 6px 10px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
 
     .win-banner {
-      display: none;
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.22));
       border: 1px solid rgba(134, 239, 172, 0.65);
-      border-radius: 14px;
-      padding: 12px 16px;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      backdrop-filter: blur(10px);
     }
-
-    .win-banner.active {
-      display: flex;
-    }
+    .win-banner.active { display: flex; }
 
     .win-text {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #dcfce7;
       display: flex;
@@ -852,7 +938,7 @@
     }
 
     .win-sub {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: #bbf7d0;
       font-weight: 600;
     }
@@ -860,8 +946,173 @@
     .win-btn {
       background: linear-gradient(180deg, rgba(74, 222, 128, 0.45), rgba(22, 163, 74, 0.65));
       border-color: rgba(187, 247, 208, 0.85);
-      padding: 8px 14px;
+      padding: 8px 12px;
       flex-shrink: 0;
+    }
+
+    /* MODALES: ÁLBUM / ROMPECABEZAS Y LOGROS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(5, 7, 15, 0.86);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 470px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 20px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .album-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .album-tab {
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .album-tab.active {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #7dd3fc;
+    }
+
+    .puzzle-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .puzzle-grid {
+      width: 240px;
+      height: 240px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 4px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .puzzle-piece {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .puzzle-piece.selected {
+      border-color: #fde047;
+      transform: scale(0.96);
+      z-index: 2;
+    }
+
+    .puzzle-piece canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .theme-selector {
+      width: 100%;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .theme-chip {
+      padding: 6px 9px;
+      font-size: 0.7rem;
+    }
+
+    .theme-chip.active {
+      border-color: #86efac;
+      background: rgba(34, 197, 94, 0.22);
+    }
+
+    .badges-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 460px) {
+      .badges-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .badge-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .badge-item.unlocked {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(134, 239, 172, 0.55);
+    }
+
+    .badge-item.locked {
+      opacity: 0.52;
+    }
+
+    .badge-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .badge-desc {
+      font-size: 0.7rem;
+      color: #cbd5e1;
     }
 
     .studio-footer {
@@ -874,7 +1125,7 @@
     }
   </style>
 </head>
-<body data-mat="glass">
+<body data-mat="glass" data-theme="default">
   <!-- PANTALLA DE PRESENTACIÓN -->
   <section id="startScreen" class="start-screen" aria-label="Pantalla de inicio">
     <div class="start-card">
@@ -914,6 +1165,7 @@
       <div class="brand">
         <span>🔮</span> Glass Ball Sort
         <span id="bossTag" class="boss-tag" style="display:none;">👑 JEFE</span>
+        <span id="comboTag" class="combo-tag">🔥 x2</span>
       </div>
       <div class="stats">
         <span>Nivel <strong id="levelLabel">1</strong>/150</span>
@@ -941,12 +1193,21 @@
       <button id="soundBtn" type="button">🔊 Audio</button>
     </div>
 
+    <div class="sub-controls">
+      <button id="extraTubeBtn" type="button">🧪 +1 Tubo (<span id="extraTubeCharges">2</span>)</button>
+      <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/30)</button>
+      <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/6)</button>
+      <button id="hintBtn" type="button">💡 Pista</button>
+    </div>
+
+    <div id="bossObjective" class="boss-objective"></div>
+
     <div style="display:flex; justify-content:flex-end;">
       <button id="helpBtn" type="button" style="padding:5px 10px; font-size:0.72rem;">❔ Reglas y atajos</button>
     </div>
 
     <div id="helpBox" class="help-box">
-      <strong>150 Niveles, Jefes y Bloqueo:</strong> El juego consta de <strong>150 niveles</strong>. Los niveles posteriores están <strong>bloqueados (🔒)</strong> hasta que completes el anterior. Cada 10 niveles (<strong>10, 20, 30... 150</strong>) aparece un <strong>👑 JEFE</strong> con más tubos y mayor reto.<br />
+      <strong>Progresión, Jefes y Rompecabezas:</strong> 150 niveles progresivos. Cada <strong>5 niveles</strong> desbloqueas una lámina para armar en el <strong>🧩 Álbum</strong> (ganas +1 tubo extra y temas de fondo). Cada <strong>10 niveles</strong> hay un <strong>👑 JEFE</strong> con tubos sellados (<code>⛓️</code>) que se abren al completar otros tubos.<br />
       <strong>Atajos:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar · <strong>N</strong> siguiente al ganar · <strong>M</strong> modo reloj.
     </div>
 
@@ -971,12 +1232,50 @@
     <div class="studio-footer">GASTER STUDIO BY AEAT</div>
   </div>
 
+  <!-- MODAL ÁLBUM Y ROMPECABEZAS -->
+  <div id="albumModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Álbum y rompecabezas">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🧩 Álbum de Láminas (cada 5 niveles)</div>
+        <button id="closeAlbumBtn" type="button" style="padding:6px 10px;">✕</button>
+      </div>
+
+      <div id="albumStrip" class="album-strip"></div>
+
+      <div id="puzzleStage" class="puzzle-stage">
+        <div id="puzzleStatus" style="font-size:0.8rem; font-weight:700; color:#bae6fd;"></div>
+        <div id="puzzleGrid" class="puzzle-grid"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <button id="shufflePuzzleBtn" type="button" style="padding:7px 12px;">🔀 Mezclar</button>
+          <button id="claimPuzzleRewardBtn" type="button" style="padding:7px 12px;" disabled>🎁 Reclamar recompensa</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:6px; align-items:center;">
+        <div style="font-size:0.75rem; font-weight:800; color:#cbd5e1;">Fondos desbloqueables</div>
+        <div id="themeSelector" class="theme-selector"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGROS -->
+  <div id="badgesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Logros">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🏅 Logros del Jugador</div>
+        <button id="closeBadgesBtn" type="button" style="padding:6px 10px;">✕</button>
+      </div>
+      <div id="badgesList" class="badges-list"></div>
+    </div>
+  </div>
+
   <script>
     const CAPACITY = 4;
     const EMPTY_TUBES = 2;
     const TOTAL_LEVELS = 150;
+    const TOTAL_PUZZLES = 30;
     const MAX_COLORS = 18;
-    const STORAGE_KEY = 'glass_ball_sort_records_v7_locked_progression';
+    const STORAGE_KEY = 'glass_ball_sort_records_v8_full_interactive';
 
     const ALL_COLORS = [
       'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
@@ -985,29 +1284,31 @@
     ];
 
     const COLOR_GLOW = {
-      cyan: '#7dd3fc',
-      red: '#fca5a5',
-      green: '#6ee7b7',
-      orange: '#fdba74',
-      pink: '#f0abfc',
-      yellow: '#fde047',
-      blue: '#93c5fd',
-      silver: '#e2e8f0',
-      violet: '#c4b5fd',
-      lime: '#bef264',
-      rose: '#fda4af',
-      teal: '#5eead4',
-      amber: '#fcd34d',
-      indigo: '#a5b4fc',
-      coral: '#f9a8d4',
-      mint: '#99f6e4',
-      plum: '#d8b4fe',
-      gold: '#fef08a',
-      ice: '#bae6fd',
-      crimson: '#fecdd3'
+      cyan: '#7dd3fc', red: '#fca5a5', green: '#6ee7b7', orange: '#fdba74',
+      pink: '#f0abfc', yellow: '#fde047', blue: '#93c5fd', silver: '#e2e8f0',
+      violet: '#c4b5fd', lime: '#bef264', rose: '#fda4af', teal: '#5eead4',
+      amber: '#fcd34d', indigo: '#a5b4fc', coral: '#f9a8d4', mint: '#99f6e4',
+      plum: '#d8b4fe', gold: '#fef08a', ice: '#bae6fd', crimson: '#fecdd3'
     };
 
     const CELEBRATION_PALETTE = ['#86efac', '#7dd3fc', '#fde047', '#f0abfc', '#fdba74', '#ffffff'];
+
+    const THEMES = [
+      { id: 'default', label: '✨ Clásico', unlockCount: 0 },
+      { id: 'cosmos',  label: '🌌 Cosmos',  unlockCount: 1 },
+      { id: 'neon',    label: '💎 Neón',    unlockCount: 2 },
+      { id: 'sunset',  label: '🌅 Ocaso',   unlockCount: 3 },
+      { id: 'aurora',  label: '🌿 Aurora',  unlockCount: 4 }
+    ];
+
+    const BADGES_DEF = [
+      { id: 'first_win',    name: '🌟 Primer Paso',      desc: 'Completa tu primer nivel.' },
+      { id: 'boss_slayer',  name: '👑 Cazajefes',        desc: 'Derrota un nivel de JEFE (cada 10 niveles).' },
+      { id: 'combo_master', name: '🔥 Racha Encendida',  desc: 'Alcanza una racha de x4 o mayor.' },
+      { id: 'puzzle_maker', name: '🧩 Arquitecto',       desc: 'Arma por completo tu primer rompecabezas.' },
+      { id: 'three_stars',  name: '★★★ Precisión',       desc: 'Consigue 3 estrellas en cualquier nivel.' },
+      { id: 'veteran_15', name: '🚀 Camino Avanzado',  desc: 'Desbloquea el nivel 15 o superior.' }
+    ];
 
     function createSeededRng(seed) {
       let state = seed >>> 0;
@@ -1039,8 +1340,13 @@
       const totalTubes = colors + EMPTY_TUBES;
       const targetMoves = Math.round(colors * (boss ? 4.6 : 3.9) + (n % 5) * 1.5);
       const seconds = Math.round(colors * (boss ? 17 : 13) + 15);
+      const sealedTubesCount = boss ? Math.min(2, 1 + Math.floor(bossIndex / 6)) : 0;
+      const requiredCompletedToUnseal = boss ? 1 : 0;
 
-      return { colors, totalTubes, boss, scrambleIntensity, targetMoves, seconds };
+      return {
+        colors, totalTubes, boss, scrambleIntensity,
+        targetMoves, seconds, sealedTubesCount, requiredCompletedToUnseal
+      };
     }
 
     function pickLevelColors(levelIdx, numColors, rng) {
@@ -1083,7 +1389,6 @@
           }
         }
       }
-
       return pool;
     }
 
@@ -1091,19 +1396,35 @@
       try {
         const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (parsed && typeof parsed === 'object') {
-          const unlocked = Math.max(0, Math.min(TOTAL_LEVELS - 1, Number(parsed.unlockedIndex) || 0));
-          const recs = parsed.records && typeof parsed.records === 'object' ? parsed.records : {};
-          return { unlockedIndex: unlocked, records: recs };
+          return {
+            unlockedIndex: Math.max(0, Math.min(TOTAL_LEVELS - 1, Number(parsed.unlockedIndex) || 0)),
+            records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
+            extraTubeCharges: typeof parsed.extraTubeCharges === 'number' ? parsed.extraTubeCharges : 2,
+            puzzles: parsed.puzzles && typeof parsed.puzzles === 'object' ? parsed.puzzles : {},
+            theme: typeof parsed.theme === 'string' ? parsed.theme : 'default',
+            badges: Array.isArray(parsed.badges) ? parsed.badges : []
+          };
         }
       } catch {}
-      return { unlockedIndex: 0, records: {} };
+      return {
+        unlockedIndex: 0,
+        records: {},
+        extraTubeCharges: 2,
+        puzzles: {},
+        theme: 'default',
+        badges: []
+      };
     }
 
     function saveProgressState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           unlockedIndex,
-          records
+          records,
+          extraTubeCharges,
+          puzzles,
+          theme: activeTheme,
+          badges: unlockedBadges
         }));
       } catch {}
     }
@@ -1164,6 +1485,82 @@
       return tubes;
     }
 
+    /* Generador de láminas artísticas en Canvas (cada 5 niveles -> 30 láminas) */
+    function renderArtToCanvas(canvas, puzzleIndex) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const ctx = canvas.getContext('2d');
+      const rng = createSeededRng((puzzleIndex + 1) * 99991);
+
+      const palettes = [
+        ['#0f172a', '#38bdf8', '#c084fc', '#f472b6'],
+        ['#111827', '#34d399', '#22d3ee', '#fde047'],
+        ['#1e1b4b', '#fb7185', '#fbbf24', '#818cf8'],
+        ['#042f2e', '#2dd4bf', '#a3e635', '#38bdf8'],
+        ['#27091b', '#f43f5e', '#f97316', '#e879f9']
+      ];
+      const pal = palettes[puzzleIndex % palettes.length];
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, pal[0]);
+      grad.addColorStop(0.55, pal[1] + '44');
+      grad.addColorStop(1, pal[2] + '55');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Orbes geométricos y destellos estilo cristal/neón
+      for (let i = 0; i < 14; i++) {
+        const cx = rng() * w;
+        const cy = rng() * h;
+        const r = 12 + rng() * 34;
+        const c = pal[1 + (i % (pal.length - 1))];
+        const orb = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.1, cx, cy, r);
+        orb.addColorStop(0, c + 'cc');
+        orb.addColorStop(1, c + '11');
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = orb;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+
+      // Líneas cristalinas
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(rng() * w, rng() * h);
+        ctx.lineTo(rng() * w, rng() * h);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+
+    function getUnlockedPuzzleCount() {
+      const completedLevels = Object.keys(records).length;
+      return Math.min(TOTAL_PUZZLES, Math.floor(completedLevels / 5));
+    }
+
+    function ensurePuzzleEntry(pIdx) {
+      if (!puzzles[pIdx]) {
+        const order = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        if (order.every((v, idx) => v === idx)) {
+          [order[0], order[1]] = [order[1], order[0]];
+        }
+        puzzles[pIdx] = { pieces: order, solved: false, claimed: false };
+      }
+      return puzzles[pIdx];
+    }
+
+    function isPuzzleSolved(pieces) {
+      return pieces.every((val, idx) => val === idx);
+    }
+
     class MaterialAudio {
       constructor() {
         this.ctx = null;
@@ -1186,11 +1583,9 @@
       playGlass(baseFreq = 1850, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
-
         const now = ctx.currentTime;
         const ratios = [1, 1.58, 2.42, 3.35];
         const gains = [0.18, 0.1, 0.055, 0.03];
-
         ratios.forEach((ratio, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -1198,12 +1593,10 @@
           const jitter = 0.97 + Math.random() * 0.06;
           osc.frequency.setValueAtTime(baseFreq * ratio * jitter, now);
           osc.frequency.exponentialRampToValueAtTime(baseFreq * ratio * 0.99, now + 0.13);
-
           const peak = gains[idx] * intensity;
           gain.gain.setValueAtTime(0.0001, now);
           gain.gain.linearRampToValueAtTime(peak, now + 0.003);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13 + idx * 0.015);
-
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now);
@@ -1214,23 +1607,17 @@
       playRubber(baseFreq = 260, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
-
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'triangle';
-
-        const startF = baseFreq * 0.65;
-        const peakF = baseFreq * 1.65;
-        osc.frequency.setValueAtTime(startF, now);
-        osc.frequency.exponentialRampToValueAtTime(peakF, now + 0.055);
+        osc.frequency.setValueAtTime(baseFreq * 0.65, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.65, now + 0.055);
         osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.88, now + 0.14);
         osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.15, now + 0.21);
-
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.linearRampToValueAtTime(0.24 * intensity, now + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
-
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(now);
@@ -1240,25 +1627,20 @@
       playJelly(baseFreq = 320, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
-
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const filter = ctx.createBiquadFilter();
         const gain = ctx.createGain();
-
         osc.type = 'sine';
         osc.frequency.setValueAtTime(baseFreq * 0.58, now);
         osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.07);
         osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.75, now + 0.19);
-
         filter.type = 'lowpass';
         filter.frequency.setValueAtTime(baseFreq * 3.2, now);
         filter.Q.setValueAtTime(4.5, now);
-
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.linearRampToValueAtTime(0.26 * intensity, now + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-
         osc.connect(filter);
         filter.connect(gain);
         gain.connect(ctx.destination);
@@ -1266,10 +1648,11 @@
         osc.stop(now + 0.24);
       }
 
-      hit(slotOrStep = 1, intensity = 1) {
-        if (this.material === 'rubber') this.playRubber(210 + slotOrStep * 48, intensity);
-        else if (this.material === 'jelly') this.playJelly(260 + slotOrStep * 65, intensity);
-        else this.playGlass(1520 + slotOrStep * 230, intensity);
+      hit(slotOrStep = 1, intensity = 1, comboBoost = 0) {
+        const pitchStep = slotOrStep + Math.min(4, comboBoost);
+        if (this.material === 'rubber') this.playRubber(210 + pitchStep * 48, intensity);
+        else if (this.material === 'jelly') this.playJelly(260 + pitchStep * 65, intensity);
+        else this.playGlass(1520 + pitchStep * 220, intensity);
       }
 
       select() {
@@ -1291,13 +1674,13 @@
       }
 
       completeTube() {
-        this.hit(4, 1.05);
-        setTimeout(() => this.hit(6, 1.0), 85);
+        this.hit(4, 1.05, 1);
+        setTimeout(() => this.hit(6, 1.0, 2), 85);
       }
 
       win() {
         [2, 4, 6, 8].forEach((n, i) => {
-          setTimeout(() => this.hit(n, 0.95), i * 85);
+          setTimeout(() => this.hit(n, 0.95, 2), i * 85);
         });
       }
     }
@@ -1307,6 +1690,11 @@
     const initialState = loadProgressState();
     let unlockedIndex = initialState.unlockedIndex;
     let records = initialState.records;
+    let extraTubeCharges = initialState.extraTubeCharges;
+    let puzzles = initialState.puzzles;
+    let activeTheme = initialState.theme;
+    let unlockedBadges = initialState.badges;
+
     let levelIndex = Math.min(unlockedIndex, TOTAL_LEVELS - 1);
     let gameMode = 'normal';
     let remainingSeconds = getLevelSpec(levelIndex).seconds;
@@ -1314,13 +1702,20 @@
     let timedOut = false;
 
     let tubes = [];
+    let sealedTubes = new Set();
     let history = [];
     let selectedTube = null;
     let moves = 0;
+    let streak = 0;
+    let maxStreakInRun = 0;
+    let extraTubeUsedThisLevel = false;
+    let hintPair = null;
     let won = false;
     let isAnimating = false;
     let hiddenDestinationSlot = null;
     let lastLandedSlot = null;
+    let currentPuzzleIdx = 0;
+    let selectedPuzzlePiece = null;
 
     const startScreen = document.getElementById('startScreen');
     const startLevelSelect = document.getElementById('startLevelSelect');
@@ -1330,6 +1725,8 @@
 
     const topBar = document.getElementById('topBar');
     const bossTag = document.getElementById('bossTag');
+    const comboTag = document.getElementById('comboTag');
+    const bossObjective = document.getElementById('bossObjective');
     const tubesArea = document.getElementById('tubesArea');
     const levelSelect = document.getElementById('levelSelect');
     const modeSelect = document.getElementById('modeSelect');
@@ -1348,6 +1745,50 @@
     const soundBtn = document.getElementById('soundBtn');
     const helpBox = document.getElementById('helpBox');
     const nextBtn = document.getElementById('nextBtn');
+    const extraTubeBtn = document.getElementById('extraTubeBtn');
+    const extraTubeChargesEl = document.getElementById('extraTubeCharges');
+    const albumCountLabel = document.getElementById('albumCountLabel');
+    const badgesCountLabel = document.getElementById('badgesCountLabel');
+
+    function unlockBadge(id) {
+      if (!unlockedBadges.includes(id)) {
+        unlockedBadges.push(id);
+        saveProgressState();
+        updateHudCounters();
+      }
+    }
+
+    function evaluateBadges() {
+      if (Object.keys(records).length >= 1) unlockBadge('first_win');
+      if (maxStreakInRun >= 4) unlockBadge('combo_master');
+      if (unlockedIndex >= 14) unlockBadge('veteran_15');
+      if (Object.values(records).some(r => r && r.stars === 3)) unlockBadge('three_stars');
+      if (Object.keys(records).some(k => isBossLevel(Number(k)))) unlockBadge('boss_slayer');
+      if (Object.values(puzzles).some(p => p && p.solved)) unlockBadge('puzzle_maker');
+    }
+
+    function updateHudCounters() {
+      extraTubeChargesEl.textContent = String(extraTubeCharges);
+      extraTubeBtn.disabled = won || timedOut || isAnimating || extraTubeUsedThisLevel || extraTubeCharges <= 0;
+      albumCountLabel.textContent = String(getUnlockedPuzzleCount());
+      badgesCountLabel.textContent = String(unlockedBadges.length);
+    }
+
+    function updateStreakUi() {
+      if (streak >= 2) {
+        comboTag.textContent = `🔥 x${streak}`;
+        comboTag.classList.add('active');
+      } else {
+        comboTag.classList.remove('active');
+      }
+    }
+
+    function applyTheme(themeId) {
+      activeTheme = themeId;
+      document.body.setAttribute('data-theme', themeId);
+      saveProgressState();
+      renderThemeSelector();
+    }
 
     function syncMaterial(mat) {
       sound.material = mat;
@@ -1397,11 +1838,35 @@
     }
 
     function applyDensityAndBossTheme(spec) {
-      document.body.classList.toggle('dense-tubes', spec.totalTubes >= 10);
+      document.body.classList.toggle('dense-tubes', tubes.length >= 10);
       topBar.classList.toggle('boss-bar', spec.boss);
       tubesArea.classList.toggle('boss-arena', spec.boss);
       bossTag.style.display = spec.boss ? 'inline-block' : 'none';
-      tubesCountLabel.textContent = String(spec.totalTubes);
+      tubesCountLabel.textContent = String(tubes.length);
+      updateBossObjective(spec);
+    }
+
+    function updateBossObjective(spec) {
+      if (!spec.boss || sealedTubes.size === 0) {
+        bossObjective.classList.remove('active');
+        return;
+      }
+      const completedCount = tubes.filter(t => isTubeCompleted(t)).length;
+      const needed = spec.requiredCompletedToUnseal;
+      if (completedCount >= needed) {
+        unsealAllBossTubes();
+        bossObjective.textContent = '🔓 ¡Sello del JEFE roto! Todos los tubos están libres.';
+      } else {
+        bossObjective.textContent = `👑 Reto de JEFE: completa ${needed} tubo para romper el sello (⛓️) en ${sealedTubes.size} tubo(s).`;
+      }
+      bossObjective.classList.add('active');
+    }
+
+    function unsealAllBossTubes() {
+      if (sealedTubes.size > 0) {
+        sealedTubes.clear();
+        sound.completeTube();
+      }
     }
 
     function stopTimer() {
@@ -1467,6 +1932,7 @@
 
     function canMove(fromIdx, toIdx) {
       if (fromIdx === toIdx) return false;
+      if (sealedTubes.has(fromIdx) || sealedTubes.has(toIdx)) return false;
       const src = tubes[fromIdx];
       const dst = tubes[toIdx];
       if (src.length === 0 || isTubeCompleted(src)) return false;
@@ -1474,6 +1940,23 @@
       const movingColor = topColor(src);
       if (dst.length === 0) return true;
       return topColor(dst) === movingColor;
+    }
+
+    function findHintMove() {
+      for (let i = 0; i < tubes.length; i++) {
+        if (sealedTubes.has(i) || tubes[i].length === 0 || isTubeCompleted(tubes[i])) continue;
+        for (let j = 0; j < tubes.length; j++) {
+          if (i === j || sealedTubes.has(j) || tubes[j].length === 0) continue;
+          if (canMove(i, j)) return [i, j];
+        }
+      }
+      for (let i = 0; i < tubes.length; i++) {
+        if (sealedTubes.has(i) || tubes[i].length === 0 || isTubeCompleted(tubes[i])) continue;
+        for (let j = 0; j < tubes.length; j++) {
+          if (canMove(i, j)) return [i, j];
+        }
+      }
+      return null;
     }
 
     function hasAnyValidMove() {
@@ -1507,20 +1990,38 @@
       levelIndex = safeIdx;
       const spec = getLevelSpec(levelIndex);
       levelLabel.textContent = String(levelIndex + 1);
-      applyDensityAndBossTheme(spec);
       tubes = buildScrambledLevel(levelIndex);
+      sealedTubes = new Set();
+
+      if (spec.boss && spec.sealedTubesCount > 0) {
+        const candidates = [];
+        for (let i = 0; i < spec.colors; i++) candidates.push(i);
+        for (let s = 0; s < spec.sealedTubesCount && candidates.length > 0; s++) {
+          const pickPos = Math.floor(Math.random() * candidates.length);
+          sealedTubes.add(candidates[pickPos]);
+          candidates.splice(pickPos, 1);
+        }
+      }
+
       history = [];
       selectedTube = null;
+      hintPair = null;
       moves = 0;
+      streak = 0;
+      maxStreakInRun = 0;
+      extraTubeUsedThisLevel = false;
       won = false;
       timedOut = false;
       isAnimating = false;
       hiddenDestinationSlot = null;
       lastLandedSlot = null;
       movesLabel.textContent = '0';
+      updateStreakUi();
       winBanner.classList.remove('active');
       deadlockBanner.classList.remove('active');
+      applyDensityAndBossTheme(spec);
       updateBestBadge();
+      updateHudCounters();
       startTimerForLevel();
       render();
       refreshStatusBanners();
@@ -1607,6 +2108,7 @@
         stopTimer();
         renderTimerDisplay();
         selectedTube = null;
+        hintPair = null;
         deadlockBanner.classList.remove('active');
 
         const spec = getLevelSpec(levelIndex);
@@ -1621,18 +2123,29 @@
         if (hasNextLevel && levelIndex + 1 > unlockedIndex) {
           unlockedIndex = levelIndex + 1;
         }
+        if (spec.boss) {
+          extraTubeCharges += 1;
+        }
+
+        evaluateBadges();
         saveProgressState();
         updateBestBadge();
+        updateHudCounters();
 
         nextBtn.disabled = !hasNextLevel;
         nextBtn.textContent = hasNextLevel ? `Siguiente (Nv ${levelIndex + 2}) →` : '🏆 ¡150/150!';
 
         const modeExtra = gameMode === 'timed' ? ` · Tiempo restante: ${formatClock(remainingSeconds)}` : '';
         const bossPrefix = spec.boss ? '👑 JEFE ' : '';
-        const unlockNote = hasNextLevel ? ` · ¡Nivel ${levelIndex + 2} desbloqueado!` : ' · ¡Campaña completa!';
+        const puzzleUnlockedNow = (levelIndex + 1) % 5 === 0;
+        const bonusNote =
+          (puzzleUnlockedNow ? ' · 🧩 ¡Nueva lámina en Álbum!' : '') +
+          (spec.boss ? ' · +1 🧪 Tubo extra!' : '');
+        const unlockNote = hasNextLevel ? ` · ¡Nv ${levelIndex + 2} listo!` : ' · ¡Campaña completa!';
+
         winTitle.textContent = `✨ ¡${bossPrefix}Nivel ${levelIndex + 1} completado! ${formatStars(stars)}`;
         winDetail.textContent =
-          `Movs: ${moves} (Meta ★★★: ${spec.targetMoves}) · Récord: ${bestMoves}${modeExtra}${unlockNote}` +
+          `Movs: ${moves} (Meta ★★★: ${spec.targetMoves}) · Récord: ${bestMoves}${modeExtra}${unlockNote}${bonusNote}` +
           (isNewBest ? ' · ¡Nuevo récord!' : '');
         winBanner.classList.add('active');
         triggerWinParticles();
@@ -1643,10 +2156,10 @@
     function getMetrics() {
       const dense = document.body.classList.contains('dense-tubes');
       return {
-        ballSize: dense ? 31 : 39,
+        ballSize: dense ? 29 : 37,
         gap: dense ? 2 : 3,
         bottomPad: dense ? 6 : 7,
-        liftOffset: dense ? -20 : -24
+        liftOffset: dense ? -19 : -24
       };
     }
 
@@ -1685,11 +2198,18 @@
 
     function performMove(fromIdx, toIdx) {
       isAnimating = true;
-      history.push({ tubes: cloneTubes(tubes), moves });
+      hintPair = null;
+      history.push({
+        tubes: cloneTubes(tubes),
+        moves,
+        streak,
+        sealedTubes: new Set(sealedTubes)
+      });
 
       const src = tubes[fromIdx];
       const dst = tubes[toIdx];
       const movingColor = topColor(src);
+      const joinedSameColor = dst.length > 0 && topColor(dst) === movingColor;
 
       const batch = [];
       while (src.length > 0 && dst.length + batch.length < CAPACITY && topColor(src) === movingColor) {
@@ -1698,7 +2218,7 @@
 
       const { ballSize, liftOffset } = getMetrics();
       const srcTubeEl = tubesArea.children[fromIdx]?.querySelector('.tube');
-      const tubeRect = srcTubeEl ? srcTubeEl.getBoundingClientRect() : { left: 0, bottom: 0, width: 52 };
+      const tubeRect = srcTubeEl ? srcTubeEl.getBoundingClientRect() : { left: 0, bottom: 0, width: 50 };
       const startX = tubeRect.left + (tubeRect.width - ballSize) / 2;
       const startY = tubeRect.top + liftOffset;
 
@@ -1709,14 +2229,30 @@
         if (step >= batch.length) {
           moves += 1;
           movesLabel.textContent = String(moves);
+
+          const completedNow = isTubeCompleted(dst);
+          if (completedNow || joinedSameColor) {
+            streak += 1;
+            if (streak > maxStreakInRun) maxStreakInRun = streak;
+            if (streak >= 4) unlockBadge('combo_master');
+          } else {
+            streak = 0;
+          }
+          updateStreakUi();
+
           hiddenDestinationSlot = null;
           isAnimating = false;
           render();
-          if (isTubeCompleted(dst)) {
+
+          if (completedNow) {
             triggerTubeFlash(toIdx, movingColor);
             sound.completeTube();
+            updateBossObjective(getLevelSpec(levelIndex));
+            render();
           }
+
           checkWin();
+          updateHudCounters();
           refreshStatusBanners();
           return;
         }
@@ -1730,7 +2266,7 @@
         slideBall(color, startX, startY, toIdx, destIndex, () => {
           hiddenDestinationSlot = null;
           lastLandedSlot = { tubeIdx: toIdx, slotIdx: destIndex };
-          sound.hit(dst.length + step, 1.1);
+          sound.hit(dst.length + step, 1.1, streak);
           render();
           step += 1;
           nextBall();
@@ -1750,6 +2286,12 @@
 
     function handleTubeClick(idx) {
       if (won || timedOut || isAnimating) return;
+
+      if (sealedTubes.has(idx)) {
+        sound.deny();
+        shakeTube(idx);
+        return;
+      }
 
       if (selectedTube === null) {
         if (tubes[idx].length === 0 || isTubeCompleted(tubes[idx])) {
@@ -1773,7 +2315,7 @@
       if (canMove(selectedTube, idx)) {
         performMove(selectedTube, idx);
       } else {
-        if (tubes[idx].length > 0 && !isTubeCompleted(tubes[idx])) {
+        if (tubes[idx].length > 0 && !isTubeCompleted(tubes[idx]) && !sealedTubes.has(idx)) {
           selectedTube = idx;
           sound.select();
           render();
@@ -1792,10 +2334,23 @@
 
       tubes.forEach((tube, tIdx) => {
         const completed = isTubeCompleted(tube);
-        const slot = document.createElement('div');
-        slot.className = 'tube-slot' + (selectedTube === tIdx && !isAnimating ? ' selected' : '');
+        const sealed = sealedTubes.has(tIdx);
+        const isHintFrom = hintPair && hintPair[0] === tIdx;
+        const isHintTo = hintPair && hintPair[1] === tIdx;
 
-        if (completed) {
+        const slot = document.createElement('div');
+        slot.className =
+          'tube-slot' +
+          (selectedTube === tIdx && !isAnimating ? ' selected' : '') +
+          (isHintFrom ? ' hint-from' : '') +
+          (isHintTo ? ' hint-to' : '');
+
+        if (sealed) {
+          const lockBadge = document.createElement('span');
+          lockBadge.className = 'lock-badge';
+          lockBadge.textContent = '⛓️ Sellado';
+          slot.appendChild(lockBadge);
+        } else if (completed) {
           const badge = document.createElement('span');
           badge.className = 'seal-badge';
           badge.textContent = '🔒 Listo';
@@ -1803,7 +2358,10 @@
         }
 
         const tubeEl = document.createElement('div');
-        tubeEl.className = 'tube' + (completed ? ' completed' : '');
+        tubeEl.className =
+          'tube' +
+          (completed ? ' completed' : '') +
+          (sealed ? ' boss-sealed' : '');
 
         tube.forEach((color, bIdx) => {
           const ball = document.createElement('div');
@@ -1836,8 +2394,14 @@
       const prev = history.pop();
       tubes = cloneTubes(prev.tubes);
       moves = prev.moves;
+      streak = prev.streak || 0;
+      sealedTubes = prev.sealedTubes ? new Set(prev.sealedTubes) : new Set();
+      hintPair = null;
       movesLabel.textContent = String(moves);
       selectedTube = null;
+      updateStreakUi();
+      updateBossObjective(getLevelSpec(levelIndex));
+      updateHudCounters();
       sound.deselect();
       render();
       refreshStatusBanners();
@@ -1853,6 +2417,224 @@
       if (isAnimating || levelIndex + 1 > unlockedIndex) return;
       loadLevel(levelIndex + 1);
     }
+
+    function useExtraTube() {
+      if (won || timedOut || isAnimating || extraTubeUsedThisLevel || extraTubeCharges <= 0) {
+        sound.deny();
+        return;
+      }
+      extraTubeCharges -= 1;
+      extraTubeUsedThisLevel = true;
+      tubes.push([]);
+      tubesCountLabel.textContent = String(tubes.length);
+      document.body.classList.toggle('dense-tubes', tubes.length >= 10);
+      saveProgressState();
+      updateHudCounters();
+      sound.completeTube();
+      render();
+      refreshStatusBanners();
+    }
+
+    /* UI ÁLBUM Y ROMPECABEZAS */
+    const albumModal = document.getElementById('albumModal');
+    const albumStrip = document.getElementById('albumStrip');
+    const puzzleGrid = document.getElementById('puzzleGrid');
+    const puzzleStatus = document.getElementById('puzzleStatus');
+    const shufflePuzzleBtn = document.getElementById('shufflePuzzleBtn');
+    const claimPuzzleRewardBtn = document.getElementById('claimPuzzleRewardBtn');
+    const themeSelector = document.getElementById('themeSelector');
+
+    function renderAlbumStrip() {
+      const unlockedCount = getUnlockedPuzzleCount();
+      albumStrip.innerHTML = '';
+      for (let i = 0; i < TOTAL_PUZZLES; i++) {
+        const isUnlocked = i < unlockedCount;
+        const pData = puzzles[i];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'album-tab' + (currentPuzzleIdx === i ? ' active' : '');
+        const star = pData?.claimed ? ' ✅' : (pData?.solved ? ' 🧩' : '');
+        btn.textContent = isUnlocked ? `Lámina #${i + 1}${star}` : `🔒 #${i + 1} (Nv ${(i + 1) * 5})`;
+        btn.disabled = !isUnlocked;
+        btn.addEventListener('click', () => {
+          currentPuzzleIdx = i;
+          selectedPuzzlePiece = null;
+          renderPuzzleBoard();
+        });
+        albumStrip.appendChild(btn);
+      }
+    }
+
+    function renderPuzzleBoard() {
+      renderAlbumStrip();
+      const unlockedCount = getUnlockedPuzzleCount();
+      if (unlockedCount === 0) {
+        puzzleStatus.textContent = 'Completa el Nivel 5 para desbloquear tu primera lámina.';
+        puzzleGrid.innerHTML = '';
+        claimPuzzleRewardBtn.disabled = true;
+        return;
+      }
+
+      if (currentPuzzleIdx >= unlockedCount) currentPuzzleIdx = unlockedCount - 1;
+      const entry = ensurePuzzleEntry(currentPuzzleIdx);
+      const solvedNow = isPuzzleSolved(entry.pieces);
+      if (solvedNow && !entry.solved) {
+        entry.solved = true;
+        evaluateBadges();
+        saveProgressState();
+        updateHudCounters();
+      }
+
+      puzzleStatus.textContent = entry.solved
+        ? `✨ Lámina #${currentPuzzleIdx + 1} armada` + (entry.claimed ? ' · Recompensa reclamada' : ' · ¡Lista para reclamar!')
+        : `Toca dos piezas de la Lámina #${currentPuzzleIdx + 1} para intercambiarlas.`;
+
+      claimPuzzleRewardBtn.disabled = !entry.solved || entry.claimed;
+      claimPuzzleRewardBtn.textContent = entry.claimed ? '✅ Reclamado' : '🎁 Reclamar (+1 Tubo)';
+
+      const fullCanvas = document.createElement('canvas');
+      fullCanvas.width = 240;
+      fullCanvas.height = 240;
+      renderArtToCanvas(fullCanvas, currentPuzzleIdx);
+
+      puzzleGrid.innerHTML = '';
+      entry.pieces.forEach((origIdx, slotIdx) => {
+        const tile = document.createElement('div');
+        tile.className = 'puzzle-piece' + (selectedPuzzlePiece === slotIdx ? ' selected' : '');
+
+        const pieceCanvas = document.createElement('canvas');
+        pieceCanvas.width = 80;
+        pieceCanvas.height = 80;
+        const pCtx = pieceCanvas.getContext('2d');
+        const sx = (origIdx % 3) * 80;
+        const sy = Math.floor(origIdx / 3) * 80;
+        pCtx.drawImage(fullCanvas, sx, sy, 80, 80, 0, 0, 80, 80);
+
+        tile.appendChild(pieceCanvas);
+        tile.addEventListener('click', () => {
+          if (entry.solved) return;
+          if (selectedPuzzlePiece === null) {
+            selectedPuzzlePiece = slotIdx;
+            sound.select();
+            renderPuzzleBoard();
+          } else if (selectedPuzzlePiece === slotIdx) {
+            selectedPuzzlePiece = null;
+            sound.deselect();
+            renderPuzzleBoard();
+          } else {
+            const tmp = entry.pieces[selectedPuzzlePiece];
+            entry.pieces[selectedPuzzlePiece] = entry.pieces[slotIdx];
+            entry.pieces[slotIdx] = tmp;
+            selectedPuzzlePiece = null;
+            saveProgressState();
+            sound.hit(3, 0.9, 1);
+            renderPuzzleBoard();
+          }
+        });
+        puzzleGrid.appendChild(tile);
+      });
+
+      renderThemeSelector();
+    }
+
+    function renderThemeSelector() {
+      const completedPuzzlesCount = Object.values(puzzles).filter(p => p && p.solved).length;
+      themeSelector.innerHTML = '';
+      THEMES.forEach(t => {
+        const unlocked = completedPuzzlesCount >= t.unlockCount;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'theme-chip' + (activeTheme === t.id ? ' active' : '');
+        btn.disabled = !unlocked;
+        btn.textContent = unlocked ? t.label : `🔒 ${t.label} (${t.unlockCount}🧩)`;
+        btn.addEventListener('click', () => {
+          applyTheme(t.id);
+          sound.select();
+        });
+        themeSelector.appendChild(btn);
+      });
+    }
+
+    shufflePuzzleBtn.addEventListener('click', () => {
+      if (getUnlockedPuzzleCount() === 0) return;
+      const entry = ensurePuzzleEntry(currentPuzzleIdx);
+      for (let i = entry.pieces.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [entry.pieces[i], entry.pieces[j]] = [entry.pieces[j], entry.pieces[i]];
+      }
+      entry.solved = isPuzzleSolved(entry.pieces);
+      selectedPuzzlePiece = null;
+      saveProgressState();
+      sound.select();
+      renderPuzzleBoard();
+    });
+
+    claimPuzzleRewardBtn.addEventListener('click', () => {
+      const entry = ensurePuzzleEntry(currentPuzzleIdx);
+      if (!entry.solved || entry.claimed) return;
+      entry.claimed = true;
+      extraTubeCharges += 1;
+      evaluateBadges();
+      saveProgressState();
+      updateHudCounters();
+      sound.completeTube();
+      renderPuzzleBoard();
+    });
+
+    document.getElementById('albumBtn').addEventListener('click', () => {
+      selectedPuzzlePiece = null;
+      renderPuzzleBoard();
+      albumModal.classList.add('active');
+      sound.select();
+    });
+
+    document.getElementById('closeAlbumBtn').addEventListener('click', () => {
+      albumModal.classList.remove('active');
+      sound.deselect();
+    });
+
+    /* UI LOGROS */
+    const badgesModal = document.getElementById('badgesModal');
+    const badgesList = document.getElementById('badgesList');
+
+    function renderBadgesModal() {
+      evaluateBadges();
+      badgesList.innerHTML = '';
+      BADGES_DEF.forEach(b => {
+        const isUnlocked = unlockedBadges.includes(b.id);
+        const div = document.createElement('div');
+        div.className = 'badge-item ' + (isUnlocked ? 'unlocked' : 'locked');
+        div.innerHTML = `
+          <div class="badge-name">${isUnlocked ? '' : '🔒 '}${b.name}</div>
+          <div class="badge-desc">${b.desc}</div>
+        `;
+        badgesList.appendChild(div);
+      });
+    }
+
+    document.getElementById('badgesBtn').addEventListener('click', () => {
+      renderBadgesModal();
+      badgesModal.classList.add('active');
+      sound.select();
+    });
+
+    document.getElementById('closeBadgesBtn').addEventListener('click', () => {
+      badgesModal.classList.remove('active');
+      sound.deselect();
+    });
+
+    document.getElementById('hintBtn').addEventListener('click', () => {
+      if (won || timedOut || isAnimating) return;
+      hintPair = findHintMove();
+      if (hintPair) {
+        sound.select();
+        render();
+      } else {
+        sound.deny();
+      }
+    });
+
+    extraTubeBtn.addEventListener('click', useExtraTube);
 
     document.querySelectorAll('.mat-tile').forEach(tile => {
       tile.addEventListener('click', () => {
@@ -1963,6 +2745,9 @@
     });
 
     syncMaterial('glass');
+    applyTheme(activeTheme);
+    evaluateBadges();
+    updateHudCounters();
     loadLevel(levelIndex);
   </script>
 </body>
