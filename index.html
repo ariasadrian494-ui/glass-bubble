@@ -1,13 +1,3 @@
-¡Excelente elección! Juntar **detección de sin movimientos** con **estrellas y mejor marca guardada** hace que el juego tenga tensión real, recompensa por pensar bien los pasos y cero frustración cuando un tablero se cierra.
-
-### Qué entra en este paso
-
-* **Detección de sin movimientos válidos:** cada vez que haces un movimiento (o entras a un nivel), el juego revisa si queda al menos un movimiento legal. Si ya no hay jugadas posibles y no has ganado, muestra una franja discreta de aviso con acceso directo a **↩ Atrás** o **↻ Nuevo tablero**.
-* **Estrellas y récord por nivel (`localStorage`):** calcula de 1 a 3 estrellas según qué tan ajustado fue tu número de movimientos respecto al objetivo del nivel, muestra las estrellas ganadas en la victoria y guarda tu **mejor marca (menor cantidad de movimientos)** en el navegador.
-
-### Código completo (`index.html`)
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1222,7 +1212,3 @@
   </script>
 </body>
 </html>
-
-```
-
-Súbelo a tu `index.html`, prueba forzar un cierre sin movimientos para ver el aviso rápido y checa cómo queda tu récord de estrellas al terminar un nivel. ¿Te gusta cómo se siente ahora?
