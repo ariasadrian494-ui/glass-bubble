@@ -1,3 +1,24 @@
+¡Tiene todo el sentido! Si los comodines salen muy barato o con uno o dos niveles ya alcanza para un tubo extra, se pierde parte de la tensión del juego. Hacer que cueste más trabajo juntar para un tubo extra o pistas le da mucho más peso a jugar limpio y a cuidar el saldo.
+
+### Cómo quedó ajustada la economía
+
+* **Pagos más medidos por nivel:**
+* **3 estrellas (jugado limpio/eficiente):** paga **+$25** base (o **+$65** en 👑 JEFE). Como el tubo extra cuesta **$120**, con 3 estrellas en niveles normales necesitas unos **5 niveles** para juntarlo (`5 × $25 = $125`).
+* **2 estrellas:** paga **+$18** base (o **+$48** en jefe), dando unos **7–8 niveles** por tubo extra.
+* **1 estrella:** paga **+$12** base (o **+$32** en jefe), requiriendo unos **10 niveles** por tubo extra.
+
+
+* **Precios más exigentes en la tienda:**
+* **🧪 +1 Tubo:** **$120** (máximo 1 por nivel).
+* **💡 Pista:** **$40**.
+
+
+* **Rompecabezas del Álbum:** al armar una lámina, la recompensa pasa a **+$60** para que sume bien sin regalar tubos de inmediato.
+* **Saldo inicial:** empieza en **$20** (suficiente para probar una pista si quieres, pero lejos de un tubo extra sin haber ganado niveles antes).
+
+### Código completo (`index.html`)
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1170,7 +1191,7 @@
         <span>🔮</span> Glass Ball Sort
         <span id="bossTag" class="boss-tag" style="display:none;">👑 JEFE</span>
         <span id="comboTag" class="combo-tag">🔥 x2</span>
-        <span id="moneyPill" class="money-pill">🪙 $<span id="moneyLabel">60</span></span>
+        <span id="moneyPill" class="money-pill">🪙 $<span id="moneyLabel">20</span></span>
       </div>
       <div class="stats">
         <span>Nivel <strong id="levelLabel">1</strong>/150</span>
@@ -1199,8 +1220,8 @@
     </div>
 
     <div class="sub-controls">
-      <button id="buyExtraTubeBtn" type="button">🧪 +1 Tubo ($60)</button>
-      <button id="buyHintBtn" type="button">💡 Pista ($20)</button>
+      <button id="buyExtraTubeBtn" type="button">🧪 +1 Tubo ($120)</button>
+      <button id="buyHintBtn" type="button">💡 Pista ($40)</button>
       <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/30)</button>
       <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/6)</button>
     </div>
@@ -1212,7 +1233,7 @@
     </div>
 
     <div id="helpBox" class="help-box">
-      <strong>Economía y Comodines:</strong> Gana dinero (<code>🪙 $</code>) al completar niveles, vencer <strong>👑 JEFES</strong>, sacar 3 estrellas o armar rompecabezas en el <strong>🧩 Álbum</strong> (cada 5 niveles). Úsalo para comprar <strong>🧪 +1 Tubo ($60)</strong> (1 por nivel) o <strong>💡 Pista ($20)</strong>.<br />
+      <strong>Economía y Comodines:</strong> Cada nivel paga según tu desempeño (3★ ≈ 5 niveles para un tubo extra, 2★ ≈ 7–8 niveles, 1★ ≈ 10 niveles). Compra <strong>🧪 +1 Tubo ($120)</strong> (1 por nivel) o <strong>💡 Pista ($40)</strong>.<br />
       <strong>Atajos:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar · <strong>N</strong> siguiente al ganar · <strong>M</strong> modo reloj.
     </div>
 
@@ -1252,7 +1273,7 @@
         <div id="puzzleGrid" class="puzzle-grid"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
           <button id="shufflePuzzleBtn" type="button" style="padding:7px 12px;">🔀 Mezclar</button>
-          <button id="claimPuzzleRewardBtn" type="button" style="padding:7px 12px;" disabled>🎁 Reclamar (+$100)</button>
+          <button id="claimPuzzleRewardBtn" type="button" style="padding:7px 12px;" disabled>🎁 Reclamar (+$60)</button>
         </div>
       </div>
 
@@ -1280,10 +1301,10 @@
     const TOTAL_LEVELS = 150;
     const TOTAL_PUZZLES = 30;
     const MAX_COLORS = 18;
-    const COST_EXTRA_TUBE = 60;
-    const COST_HINT = 20;
-    const PUZZLE_CASH_REWARD = 100;
-    const STORAGE_KEY = 'glass_ball_sort_records_v9_economy';
+    const COST_EXTRA_TUBE = 120;
+    const COST_HINT = 40;
+    const PUZZLE_CASH_REWARD = 60;
+    const STORAGE_KEY = 'glass_ball_sort_records_v10_tight_economy';
 
     const ALL_COLORS = [
       'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
@@ -1350,12 +1371,26 @@
       const seconds = Math.round(colors * (boss ? 17 : 13) + 15);
       const sealedTubesCount = boss ? Math.min(2, 1 + Math.floor(bossIndex / 6)) : 0;
       const requiredCompletedToUnseal = boss ? 1 : 0;
-      const baseReward = boss ? 75 : 25;
 
       return {
         colors, totalTubes, boss, scrambleIntensity,
-        targetMoves, seconds, sealedTubesCount, requiredCompletedToUnseal, baseReward
+        targetMoves, seconds, sealedTubesCount, requiredCompletedToUnseal
       };
+    }
+
+    function getRewardForStars(stars, isBoss) {
+      // Con COST_EXTRA_TUBE = 120:
+      // 3 estrellas en nivel normal = $25 -> 5 niveles ($125)
+      // 2 estrellas en nivel normal = $18 -> 7 niveles ($126)
+      // 1 estrella en nivel normal  = $12 -> 10 niveles ($120)
+      if (isBoss) {
+        if (stars === 3) return 65;
+        if (stars === 2) return 48;
+        return 32;
+      }
+      if (stars === 3) return 25;
+      if (stars === 2) return 18;
+      return 12;
     }
 
     function pickLevelColors(levelIdx, numColors, rng) {
@@ -1408,7 +1443,7 @@
           return {
             unlockedIndex: Math.max(0, Math.min(TOTAL_LEVELS - 1, Number(parsed.unlockedIndex) || 0)),
             records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
-            money: typeof parsed.money === 'number' ? Math.max(0, parsed.money) : 60,
+            money: typeof parsed.money === 'number' ? Math.max(0, parsed.money) : 20,
             puzzles: parsed.puzzles && typeof parsed.puzzles === 'object' ? parsed.puzzles : {},
             theme: typeof parsed.theme === 'string' ? parsed.theme : 'default',
             badges: Array.isArray(parsed.badges) ? parsed.badges : []
@@ -1418,7 +1453,7 @@
       return {
         unlockedIndex: 0,
         records: {},
-        money: 60,
+        money: 20,
         puzzles: {},
         theme: 'default',
         badges: []
@@ -2127,11 +2162,9 @@
         const bestMoves = isNewBest ? moves : prevRec.bestMoves;
         const bestStars = Math.max(stars, prevRec?.stars || 0);
 
-        const starBonus = stars === 3 ? 15 : (stars === 2 ? 5 : 0);
-        const streakBonus = maxStreakInRun * 5;
         const earnedCash = firstClear
-          ? (spec.baseReward + starBonus + streakBonus)
-          : 10;
+          ? getRewardForStars(stars, spec.boss)
+          : 5;
 
         money += earnedCash;
         records[levelIndex] = { bestMoves, stars: bestStars };
@@ -2769,3 +2802,7 @@
   </script>
 </body>
 </html>
+
+```
+
+¿Cómo sientes ahora el ritmo de ahorro para comprar tubos extra y pistas?
