@@ -42,7 +42,7 @@
 
     .app {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -83,8 +83,8 @@
 
     .controls {
       display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
     }
 
     button, select {
@@ -92,8 +92,8 @@
       color: var(--text);
       border: 1px solid var(--glass-border);
       border-radius: 11px;
-      padding: 9px 8px;
-      font-size: 0.82rem;
+      padding: 9px 6px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -247,21 +247,15 @@
       box-shadow: 0 0 6px #ffffff, 0 0 12px var(--glint-color, #bae6fd);
     }
 
-    .glint::before {
-      width: 100%;
-      height: 2px;
-    }
-
-    .glint::after {
-      width: 2px;
-      height: 100%;
-    }
+    .glint::before { width: 100%; height: 2px; }
+    .glint::after  { width: 2px; height: 100%; }
 
     .glint.pop {
       transform: translate3d(calc(var(--gx) + var(--gdx)), calc(var(--gy) + var(--gdy)), 0) scale(1.15) rotate(45deg);
       opacity: 0;
     }
 
+    /* Base de bola */
     .ball {
       width: 40px;
       height: 40px;
@@ -269,8 +263,6 @@
       position: relative;
       flex-shrink: 0;
       z-index: 3;
-      backdrop-filter: blur(3px);
-      border: 1px solid rgba(255, 255, 255, 0.55);
       transition: transform 0.2s ease, opacity 0.1s ease;
     }
 
@@ -278,35 +270,40 @@
       opacity: 0;
     }
 
-    .ball::before {
-      content: "";
-      position: absolute;
-      top: 6px;
-      left: 8px;
-      width: 10px;
-      height: 4px;
-      border-radius: 999px;
-      transform: rotate(-32deg);
-      background: rgba(255, 255, 255, 0.72);
-      pointer-events: none;
-    }
-
-    .ball::after {
-      content: "";
-      position: absolute;
-      bottom: 5px;
-      left: 50%;
-      width: 16px;
-      height: 3px;
-      transform: translateX(-50%);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.42);
-      pointer-events: none;
-    }
-
     .tube-slot.selected .ball.top-ball {
       transform: translateY(-28px);
       z-index: 10;
+    }
+
+    /* Reacciones al aterrizar según material */
+    .ball.land-glass {
+      animation: glassLand 0.22s ease-out;
+    }
+    @keyframes glassLand {
+      0%   { transform: translateY(-7px) scale(1.03); }
+      60%  { transform: translateY(1px) scale(0.98); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .ball.land-rubber {
+      animation: rubberBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes rubberBounce {
+      0%   { transform: translateY(-10px) scaleX(0.92) scaleY(1.08); }
+      35%  { transform: translateY(2px) scaleX(1.14) scaleY(0.84); }
+      68%  { transform: translateY(-4px) scaleX(0.95) scaleY(1.05); }
+      100% { transform: translateY(0) scaleX(1) scaleY(1); }
+    }
+
+    .ball.land-jelly {
+      animation: jellyWobble 0.52s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+    @keyframes jellyWobble {
+      0%   { transform: translateY(-8px) scaleX(0.9) scaleY(1.12); border-radius: 48% 52% 50% 50%; }
+      28%  { transform: translateY(3px) scaleX(1.18) scaleY(0.8); border-radius: 44% 44% 56% 56%; }
+      55%  { transform: translateY(-2px) scaleX(0.91) scaleY(1.1); border-radius: 55% 55% 45% 45%; }
+      78%  { transform: translateY(1px) scaleX(1.06) scaleY(0.95); border-radius: 48% 48% 52% 52%; }
+      100% { transform: translateY(0) scaleX(1) scaleY(1); border-radius: 50%; }
     }
 
     .moving-ball {
@@ -318,34 +315,8 @@
       pointer-events: none;
       left: 0;
       top: 0;
-      backdrop-filter: blur(3px);
-      border: 1px solid rgba(255, 255, 255, 0.72);
       transform: translate3d(var(--x0), var(--y0), 0);
       transition: transform 0.34s cubic-bezier(0.25, 0.85, 0.35, 1);
-    }
-
-    .moving-ball::before {
-      content: "";
-      position: absolute;
-      top: 6px;
-      left: 8px;
-      width: 10px;
-      height: 4px;
-      border-radius: 999px;
-      transform: rotate(-32deg);
-      background: rgba(255, 255, 255, 0.78);
-    }
-
-    .moving-ball::after {
-      content: "";
-      position: absolute;
-      bottom: 5px;
-      left: 50%;
-      width: 16px;
-      height: 3px;
-      transform: translateX(-50%);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.48);
     }
 
     .moving-ball.active {
@@ -362,53 +333,128 @@
       75%      { transform: translateX(5px); }
     }
 
-    .c-cyan {
-      background:
-        linear-gradient(155deg, rgba(224, 242, 254, 0.42) 0%, rgba(14, 165, 233, 0.24) 55%, rgba(3, 105, 161, 0.45) 100%);
-      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(2, 132, 199, 0.52), 0 4px 10px rgba(0, 0, 0, 0.35);
+    /* ================= MATERIAL 1: VIDRIO TRANSPARENTE ================= */
+    body[data-mat="glass"] .ball,
+    body[data-mat="glass"] .moving-ball {
+      backdrop-filter: blur(3px);
+      border: 1px solid rgba(255, 255, 255, 0.56);
+    }
+    body[data-mat="glass"] .ball::before,
+    body[data-mat="glass"] .moving-ball::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      width: 10px;
+      height: 4px;
+      border-radius: 999px;
+      transform: rotate(-32deg);
+      background: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+    }
+    body[data-mat="glass"] .ball::after,
+    body[data-mat="glass"] .moving-ball::after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      width: 16px;
+      height: 3px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      pointer-events: none;
     }
 
-    .c-red {
-      background:
-        linear-gradient(155deg, rgba(254, 226, 226, 0.42) 0%, rgba(239, 68, 68, 0.26) 55%, rgba(153, 27, 27, 0.48) 100%);
-      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(153, 27, 27, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35);
+    /* ================= MATERIAL 2: GOMA / LIGA ================= */
+    body[data-mat="rubber"] .ball,
+    body[data-mat="rubber"] .moving-ball {
+      backdrop-filter: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+    }
+    body[data-mat="rubber"] .ball::before,
+    body[data-mat="rubber"] .moving-ball::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 7px;
+      width: 12px;
+      height: 5px;
+      border-radius: 999px;
+      transform: rotate(-28deg);
+      background: rgba(255, 255, 255, 0.34);
+      pointer-events: none;
+    }
+    body[data-mat="rubber"] .ball::after,
+    body[data-mat="rubber"] .moving-ball::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      pointer-events: none;
     }
 
-    .c-green {
-      background:
-        linear-gradient(155deg, rgba(209, 250, 229, 0.42) 0%, rgba(16, 185, 129, 0.25) 55%, rgba(6, 95, 70, 0.46) 100%);
-      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(6, 95, 70, 0.52), 0 4px 10px rgba(0, 0, 0, 0.35);
+    /* ================= MATERIAL 3: GELATINA ================= */
+    body[data-mat="jelly"] .ball,
+    body[data-mat="jelly"] .moving-ball {
+      backdrop-filter: blur(1px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+    body[data-mat="jelly"] .ball::before,
+    body[data-mat="jelly"] .moving-ball::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 9px;
+      width: 14px;
+      height: 7px;
+      border-radius: 50%;
+      transform: rotate(-18deg);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.08) 100%);
+      pointer-events: none;
+    }
+    body[data-mat="jelly"] .ball::after,
+    body[data-mat="jelly"] .moving-ball::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 20px;
+      height: 6px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.32);
+      pointer-events: none;
     }
 
-    .c-orange {
-      background:
-        linear-gradient(155deg, rgba(255, 237, 213, 0.42) 0%, rgba(249, 115, 22, 0.26) 55%, rgba(154, 52, 18, 0.48) 100%);
-      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(154, 52, 18, 0.52), 0 4px 10px rgba(0, 0, 0, 0.35);
-    }
+    /* Colores base por material */
+    body[data-mat="glass"] .c-cyan   { background: linear-gradient(155deg, rgba(224,242,254,.42), rgba(14,165,233,.24) 55%, rgba(3,105,161,.45)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(2,132,199,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-red    { background: linear-gradient(155deg, rgba(254,226,226,.42), rgba(239,68,68,.26) 55%, rgba(153,27,27,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(153,27,27,.55), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-green  { background: linear-gradient(155deg, rgba(209,250,229,.42), rgba(16,185,129,.25) 55%, rgba(6,95,70,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(6,95,70,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-orange { background: linear-gradient(155deg, rgba(255,237,213,.42), rgba(249,115,22,.26) 55%, rgba(154,52,18,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(154,52,18,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-pink   { background: linear-gradient(155deg, rgba(250,232,255,.42), rgba(217,70,239,.25) 55%, rgba(112,26,117,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(112,26,117,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-yellow { background: linear-gradient(155deg, rgba(254,249,195,.44), rgba(234,179,8,.25) 55%, rgba(133,77,14,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.48), inset 0 -6px 10px rgba(133,77,14,.5), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-blue   { background: linear-gradient(155deg, rgba(219,234,254,.42), rgba(59,130,246,.26) 55%, rgba(30,58,138,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(30,58,138,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-silver { background: linear-gradient(155deg, rgba(248,250,252,.45), rgba(148,163,184,.24) 55%, rgba(51,65,85,.44)); box-shadow: inset 0 1px 4px rgba(255,255,255,.5), inset 0 -6px 10px rgba(51,65,85,.48), 0 4px 10px rgba(0,0,0,.35); }
 
-    .c-pink {
-      background:
-        linear-gradient(155deg, rgba(250, 232, 255, 0.42) 0%, rgba(217, 70, 239, 0.25) 55%, rgba(112, 26, 117, 0.46) 100%);
-      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(112, 26, 117, 0.52), 0 4px 10px rgba(0, 0, 0, 0.35);
-    }
+    body[data-mat="rubber"] .c-cyan   { background: radial-gradient(circle at 38% 34%, #38bdf8, #0369a1 85%); box-shadow: inset 0 -5px 8px rgba(8,47,73,.7), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-red    { background: radial-gradient(circle at 38% 34%, #f87171, #991b1b 85%); box-shadow: inset 0 -5px 8px rgba(69,10,10,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-green  { background: radial-gradient(circle at 38% 34%, #34d399, #065f46 85%); box-shadow: inset 0 -5px 8px rgba(6,78,59,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-orange { background: radial-gradient(circle at 38% 34%, #fb923c, #9a3412 85%); box-shadow: inset 0 -5px 8px rgba(67,20,7,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-pink   { background: radial-gradient(circle at 38% 34%, #e879f9, #86198f 85%); box-shadow: inset 0 -5px 8px rgba(74,4,78,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-yellow { background: radial-gradient(circle at 38% 34%, #facc15, #a16207 85%); box-shadow: inset 0 -5px 8px rgba(66,32,6,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-blue   { background: radial-gradient(circle at 38% 34%, #60a5fa, #1e40af 85%); box-shadow: inset 0 -5px 8px rgba(23,37,84,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-silver { background: radial-gradient(circle at 38% 34%, #cbd5e1, #475569 85%); box-shadow: inset 0 -5px 8px rgba(15,23,42,.72), 0 4px 9px rgba(0,0,0,.45); }
 
-    .c-yellow {
-      background:
-        linear-gradient(155deg, rgba(254, 249, 195, 0.44) 0%, rgba(234, 179, 8, 0.25) 55%, rgba(133, 77, 14, 0.46) 100%);
-      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.48), inset 0 -6px 10px rgba(133, 77, 14, 0.5), 0 4px 10px rgba(0, 0, 0, 0.35);
-    }
-
-    .c-blue {
-      background:
-        linear-gradient(155deg, rgba(219, 234, 254, 0.42) 0%, rgba(59, 130, 246, 0.26) 55%, rgba(30, 58, 138, 0.48) 100%);
-      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(30, 58, 138, 0.52), 0 4px 10px rgba(0, 0, 0, 0.35);
-    }
-
-    .c-silver {
-      background:
-        linear-gradient(155deg, rgba(248, 250, 252, 0.45) 0%, rgba(148, 163, 184, 0.24) 55%, rgba(51, 65, 85, 0.44) 100%);
-      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.5), inset 0 -6px 10px rgba(51, 65, 85, 0.48), 0 4px 10px rgba(0, 0, 0, 0.35);
-    }
+    body[data-mat="jelly"] .c-cyan   { background: radial-gradient(circle at 50% 52%, rgba(125,211,252,.82), rgba(14,165,233,.46) 72%, rgba(2,132,199,.68) 100%); box-shadow: inset 0 -6px 10px rgba(3,105,161,.55), 0 4px 12px rgba(14,165,233,.32); }
+    body[data-mat="jelly"] .c-red    { background: radial-gradient(circle at 50% 52%, rgba(252,165,165,.82), rgba(239,68,68,.48) 72%, rgba(185,28,28,.7) 100%); box-shadow: inset 0 -6px 10px rgba(153,27,27,.55), 0 4px 12px rgba(239,68,68,.32); }
+    body[data-mat="jelly"] .c-green  { background: radial-gradient(circle at 50% 52%, rgba(110,231,183,.82), rgba(16,185,129,.46) 72%, rgba(4,120,87,.68) 100%); box-shadow: inset 0 -6px 10px rgba(6,95,70,.55), 0 4px 12px rgba(16,185,129,.32); }
+    body[data-mat="jelly"] .c-orange { background: radial-gradient(circle at 50% 52%, rgba(253,186,116,.82), rgba(249,115,22,.48) 72%, rgba(194,65,12,.7) 100%); box-shadow: inset 0 -6px 10px rgba(154,52,18,.55), 0 4px 12px rgba(249,115,22,.32); }
+    body[data-mat="jelly"] .c-pink   { background: radial-gradient(circle at 50% 52%, rgba(240,171,252,.82), rgba(217,70,239,.46) 72%, rgba(162,28,175,.68) 100%); box-shadow: inset 0 -6px 10px rgba(112,26,117,.55), 0 4px 12px rgba(217,70,239,.32); }
+    body[data-mat="jelly"] .c-yellow { background: radial-gradient(circle at 50% 52%, rgba(253,224,71,.84), rgba(234,179,8,.46) 72%, rgba(161,98,7,.68) 100%); box-shadow: inset 0 -6px 10px rgba(133,77,14,.52), 0 4px 12px rgba(234,179,8,.32); }
+    body[data-mat="jelly"] .c-blue   { background: radial-gradient(circle at 50% 52%, rgba(147,197,253,.82), rgba(59,130,246,.48) 72%, rgba(29,78,216,.7) 100%); box-shadow: inset 0 -6px 10px rgba(30,58,138,.55), 0 4px 12px rgba(59,130,246,.32); }
+    body[data-mat="jelly"] .c-silver { background: radial-gradient(circle at 50% 52%, rgba(226,232,240,.84), rgba(148,163,184,.44) 72%, rgba(71,85,105,.64) 100%); box-shadow: inset 0 -6px 10px rgba(51,65,85,.5), 0 4px 12px rgba(148,163,184,.28); }
 
     .win-banner {
       display: none;
@@ -439,7 +485,7 @@
     }
   </style>
 </head>
-<body>
+<body data-mat="glass">
   <div class="app">
     <div class="top-bar">
       <div class="brand"><span>🔮</span> Glass Ball Sort</div>
@@ -456,10 +502,18 @@
         <option value="2">Nivel 3</option>
         <option value="3">Nivel 4</option>
         <option value="4">Nivel 5</option>
+        <option value="5">Nivel 6</option>
+        <option value="6">Nivel 7</option>
+        <option value="7">Nivel 8</option>
+      </select>
+      <select id="materialSelect" aria-label="Estilo y sonido">
+        <option value="glass" selected>🔮 Vidrio</option>
+        <option value="rubber">🏀 Goma</option>
+        <option value="jelly">🍮 Gelatina</option>
       </select>
       <button id="undoBtn">↩ Atrás</button>
       <button id="resetBtn">↻ Reiniciar</button>
-      <button id="soundBtn">🔊 Vidrio</button>
+      <button id="soundBtn">🔊 Audio</button>
     </div>
 
     <div id="winBanner" class="win-banner">
@@ -485,63 +539,104 @@
       silver: '#e2e8f0'
     };
 
+    // Niveles más mezclados y estratégicos (cada color suma 4 u 8 bolas)
     const LEVELS = [
       [
-        ['green', 'red', 'cyan', 'cyan'],
-        ['yellow', 'red', 'red', 'red'],
-        ['green', 'cyan', 'pink', null],
-        ['blue', null, null, null],
-        ['green', 'orange', 'orange', 'orange'],
-        ['pink', 'pink', 'pink', null],
-        ['orange', 'green', null, null],
-        ['cyan', 'yellow', 'yellow', 'yellow'],
-        ['silver', 'silver', 'silver', 'silver'],
-        ['blue', 'blue', 'blue', null]
-      ],
-      [
-        ['red', 'blue', 'green', 'yellow'],
-        ['yellow', 'red', 'blue', 'green'],
-        ['blue', 'green', 'yellow', 'red'],
-        ['green', 'yellow', 'red', 'blue'],
+        ['red', 'cyan', 'green', 'yellow'],
+        ['yellow', 'orange', 'red', 'cyan'],
+        ['green', 'pink', 'blue', 'orange'],
+        ['cyan', 'green', 'yellow', 'pink'],
+        ['blue', 'red', 'orange', 'green'],
+        ['pink', 'cyan', 'blue', 'yellow'],
+        ['orange', 'blue', 'pink', 'red'],
         [],
         []
       ],
       [
-        ['pink', 'orange', 'cyan', 'red'],
-        ['cyan', 'pink', 'red', 'orange'],
-        ['red', 'cyan', 'orange', 'pink'],
-        ['orange', 'red', 'pink', 'cyan'],
-        ['green', 'blue', 'green', 'blue'],
-        ['blue', 'green', 'blue', 'green'],
+        ['blue', 'yellow', 'red', 'green'],
+        ['orange', 'cyan', 'pink', 'blue'],
+        ['green', 'red', 'yellow', 'orange'],
+        ['pink', 'blue', 'cyan', 'red'],
+        ['cyan', 'green', 'orange', 'pink'],
+        ['yellow', 'pink', 'blue', 'cyan'],
+        ['red', 'orange', 'green', 'yellow'],
         [],
         []
       ],
       [
-        ['yellow', 'blue', 'pink', 'green'],
-        ['orange', 'red', 'yellow', 'blue'],
+        ['silver', 'pink', 'orange', 'cyan'],
+        ['red', 'green', 'blue', 'yellow'],
+        ['cyan', 'silver', 'yellow', 'pink'],
+        ['blue', 'orange', 'red', 'green'],
+        ['yellow', 'cyan', 'silver', 'blue'],
         ['green', 'pink', 'orange', 'red'],
-        ['blue', 'yellow', 'green', 'pink'],
-        ['red', 'orange', 'blue', 'yellow'],
-        ['pink', 'green', 'red', 'orange'],
+        ['pink', 'blue', 'green', 'silver'],
+        ['orange', 'yellow', 'cyan', 'red'],
         [],
         []
       ],
-      // Nivel 5: 7 colores con exactamente 4 bolas cada uno (28 bolas) + 2 tubos vacíos
       [
-        ['silver', 'cyan', 'pink', 'orange'],
-        ['red', 'blue', 'green', 'yellow'],
-        ['orange', 'silver', 'yellow', 'cyan'],
+        ['red', 'blue', 'silver', 'yellow'],
+        ['green', 'orange', 'pink', 'cyan'],
+        ['silver', 'yellow', 'cyan', 'blue'],
+        ['pink', 'red', 'green', 'orange'],
+        ['cyan', 'silver', 'orange', 'red'],
+        ['blue', 'green', 'yellow', 'pink'],
+        ['orange', 'pink', 'blue', 'silver'],
+        ['yellow', 'cyan', 'red', 'green'],
+        [],
+        []
+      ],
+      [
+        ['pink', 'silver', 'cyan', 'orange'],
+        ['blue', 'yellow', 'red', 'green'],
+        ['orange', 'blue', 'silver', 'yellow'],
+        ['green', 'cyan', 'pink', 'red'],
+        ['yellow', 'orange', 'green', 'silver'],
+        ['red', 'pink', 'blue', 'cyan'],
+        ['silver', 'green', 'yellow', 'orange'],
+        ['cyan', 'red', 'pink', 'blue'],
+        [],
+        []
+      ],
+      [
+        ['cyan', 'red', 'blue', 'silver'],
+        ['yellow', 'green', 'orange', 'pink'],
+        ['silver', 'orange', 'yellow', 'red'],
+        ['pink', 'blue', 'cyan', 'green'],
+        ['green', 'silver', 'pink', 'yellow'],
+        ['orange', 'cyan', 'red', 'blue'],
+        ['blue', 'yellow', 'green', 'silver'],
+        ['red', 'pink', 'orange', 'cyan'],
+        [],
+        []
+      ],
+      [
+        ['orange', 'silver', 'green', 'blue'],
+        ['pink', 'yellow', 'cyan', 'red'],
+        ['blue', 'orange', 'red', 'silver'],
+        ['cyan', 'green', 'pink', 'yellow'],
+        ['silver', 'cyan', 'yellow', 'orange'],
+        ['red', 'blue', 'silver', 'green'],
+        ['yellow', 'pink', 'orange', 'cyan'],
         ['green', 'red', 'blue', 'pink'],
-        ['cyan', 'orange', 'silver', 'green'],
-        ['pink', 'green', 'red', 'blue'],
-        ['yellow', 'cyan', 'orange', 'silver'],
-        ['blue', 'pink', 'yellow', 'red'],
+        [],
+        []
+      ],
+      [
+        ['silver', 'yellow', 'pink', 'cyan'],
+        ['orange', 'blue', 'green', 'red'],
+        ['cyan', 'orange', 'red', 'silver'],
+        ['green', 'pink', 'yellow', 'blue'],
+        ['blue', 'cyan', 'silver', 'orange'],
+        ['red', 'yellow', 'blue', 'green'],
+        ['pink', 'green', 'orange', 'yellow'],
+        ['yellow', 'red', 'cyan', 'pink'],
         [],
         []
       ]
     ];
 
-    // Regla del juego: cada color presente debe sumar exactamente 4 o 8 bolas
     function enforceFourOrEightRule(rawLevel) {
       const cleaned = rawLevel.map(t => t.filter(Boolean).slice(0, CAPACITY));
       const counts = {};
@@ -556,13 +651,11 @@
         if (ALLOWED_COUNTS.has(count)) {
           for (let i = 0; i < count; i++) pool.push(color);
         } else {
-          // Si un color tiene menos de 4, lo completamos a 4; si pasa de 4 y no llega a 8, lo ajustamos a 4 u 8
           const target = count > 6 ? 8 : 4;
           for (let i = 0; i < target; i++) pool.push(color);
         }
       }
 
-      // Asegurar que cada tubo no supere CAPACITY y el total sea múltiplo de 4
       const remainder = pool.length % CAPACITY;
       if (remainder !== 0) {
         pool.splice(pool.length - remainder, remainder);
@@ -588,10 +681,11 @@
       return result;
     }
 
-    class GlassAudio {
+    class MaterialAudio {
       constructor() {
         this.ctx = null;
         this.enabled = true;
+        this.material = 'glass';
       }
 
       ensureContext() {
@@ -606,7 +700,8 @@
         return this.ctx;
       }
 
-      clink(baseFreq = 1850, intensity = 1) {
+      // 1) Vidrio cristalino
+      playGlass(baseFreq = 1850, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
 
@@ -632,45 +727,106 @@
           osc.start(now);
           osc.stop(now + 0.18);
         });
+      }
 
-        const bufferSize = Math.floor(ctx.sampleRate * 0.02);
-        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.24));
-        }
+      // 2) Goma / liga con rebote elástico (boing / estirón)
+      playRubber(baseFreq = 260, intensity = 1) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
 
-        const noise = ctx.createBufferSource();
-        noise.buffer = noiseBuffer;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
 
+        const startF = baseFreq * 0.65;
+        const peakF = baseFreq * 1.65;
+        osc.frequency.setValueAtTime(startF, now);
+        osc.frequency.exponentialRampToValueAtTime(peakF, now + 0.055);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.88, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.15, now + 0.21);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.24 * intensity, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      }
+
+      // 3) Gelatina blanda (bloop / temblor gelatinoso)
+      playJelly(baseFreq = 320, intensity = 1) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
         const filter = ctx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(baseFreq * 2.3, now);
-        filter.Q.setValueAtTime(7, now);
+        const gain = ctx.createGain();
 
-        const nGain = ctx.createGain();
-        nGain.gain.setValueAtTime(0.16 * intensity, now);
-        nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq * 0.58, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.07);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.75, now + 0.19);
 
-        noise.connect(filter);
-        filter.connect(nGain);
-        nGain.connect(ctx.destination);
-        noise.start(now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(baseFreq * 3.2, now);
+        filter.Q.setValueAtTime(4.5, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.26 * intensity, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
       }
 
-      deny() { this.clink(560, 0.55); }
+      hit(slotOrStep = 1, intensity = 1) {
+        if (this.material === 'rubber') {
+          this.playRubber(210 + slotOrStep * 48, intensity);
+        } else if (this.material === 'jelly') {
+          this.playJelly(260 + slotOrStep * 65, intensity);
+        } else {
+          this.playGlass(1520 + slotOrStep * 230, intensity);
+        }
+      }
+
+      select() {
+        if (this.material === 'rubber') this.playRubber(330, 0.85);
+        else if (this.material === 'jelly') this.playJelly(410, 0.85);
+        else this.playGlass(1980, 0.85);
+      }
+
+      deselect() {
+        if (this.material === 'rubber') this.playRubber(190, 0.65);
+        else if (this.material === 'jelly') this.playJelly(230, 0.65);
+        else this.playGlass(1350, 0.65);
+      }
+
+      deny() {
+        if (this.material === 'rubber') this.playRubber(135, 0.7);
+        else if (this.material === 'jelly') this.playJelly(155, 0.7);
+        else this.playGlass(560, 0.55);
+      }
+
       completeTube() {
-        this.clink(1620, 0.95);
-        setTimeout(() => this.clink(2180, 1.0), 70);
+        this.hit(4, 1.05);
+        setTimeout(() => this.hit(6, 1.0), 85);
       }
+
       win() {
-        [1480, 1760, 2217, 2960].forEach((freq, i) => {
-          setTimeout(() => this.clink(freq, 0.95), i * 80);
+        [2, 4, 6, 8].forEach((n, i) => {
+          setTimeout(() => this.hit(n, 0.95), i * 85);
         });
       }
     }
 
-    const glassSound = new GlassAudio();
+    const sound = new MaterialAudio();
 
     let levelIndex = 0;
     let tubes = [];
@@ -680,9 +836,11 @@
     let won = false;
     let isAnimating = false;
     let hiddenDestinationSlot = null;
+    let lastLandedSlot = null;
 
     const tubesArea = document.getElementById('tubesArea');
     const levelSelect = document.getElementById('levelSelect');
+    const materialSelect = document.getElementById('materialSelect');
     const levelLabel = document.getElementById('levelLabel');
     const movesLabel = document.getElementById('movesLabel');
     const winBanner = document.getElementById('winBanner');
@@ -703,6 +861,7 @@
       won = false;
       isAnimating = false;
       hiddenDestinationSlot = null;
+      lastLandedSlot = null;
       movesLabel.textContent = '0';
       winBanner.classList.remove('active');
       render();
@@ -763,7 +922,7 @@
         won = true;
         selectedTube = null;
         winBanner.classList.add('active');
-        glassSound.win();
+        sound.win();
       }
     }
 
@@ -843,7 +1002,7 @@
           render();
           if (isTubeCompleted(dst)) {
             triggerTubeFlash(toIdx, movingColor);
-            glassSound.completeTube();
+            sound.completeTube();
           }
           checkWin();
           return;
@@ -857,8 +1016,8 @@
 
         slideBall(color, startX, startY, toIdx, destIndex, () => {
           hiddenDestinationSlot = null;
-          const pitch = 1520 + dst.length * 230 + step * 95;
-          glassSound.clink(pitch, 1.1);
+          lastLandedSlot = { tubeIdx: toIdx, slotIdx: destIndex };
+          sound.hit(dst.length + step, 1.1);
           render();
           step += 1;
           nextBall();
@@ -881,19 +1040,19 @@
 
       if (selectedTube === null) {
         if (tubes[idx].length === 0 || isTubeCompleted(tubes[idx])) {
-          glassSound.deny();
+          sound.deny();
           shakeTube(idx);
           return;
         }
         selectedTube = idx;
-        glassSound.clink(1980, 0.85);
+        sound.select();
         render();
         return;
       }
 
       if (selectedTube === idx) {
         selectedTube = null;
-        glassSound.clink(1350, 0.65);
+        sound.deselect();
         render();
         return;
       }
@@ -903,10 +1062,10 @@
       } else {
         if (tubes[idx].length > 0 && !isTubeCompleted(tubes[idx])) {
           selectedTube = idx;
-          glassSound.clink(1980, 0.85);
+          sound.select();
           render();
         } else {
-          glassSound.deny();
+          sound.deny();
           shakeTube(idx);
         }
       }
@@ -914,6 +1073,9 @@
 
     function render() {
       tubesArea.innerHTML = '';
+      const landClass =
+        sound.material === 'rubber' ? 'land-rubber' :
+        sound.material === 'jelly'  ? 'land-jelly'  : 'land-glass';
 
       tubes.forEach((tube, tIdx) => {
         const completed = isTubeCompleted(tube);
@@ -929,11 +1091,15 @@
           const isHidden = hiddenDestinationSlot &&
             hiddenDestinationSlot.tubeIdx === tIdx &&
             hiddenDestinationSlot.slotIdx === bIdx;
+          const justLanded = lastLandedSlot &&
+            lastLandedSlot.tubeIdx === tIdx &&
+            lastLandedSlot.slotIdx === bIdx;
 
           ball.className =
             `ball c-${color}` +
             (isTop ? ' top-ball' : '') +
-            (isHidden ? ' hidden-slot' : '');
+            (isHidden ? ' hidden-slot' : '') +
+            (justLanded ? ` ${landClass}` : '');
           tubeEl.appendChild(ball);
         });
 
@@ -941,13 +1107,23 @@
         slot.addEventListener('click', () => handleTubeClick(tIdx));
         tubesArea.appendChild(slot);
       });
+
+      lastLandedSlot = null;
     }
 
     levelSelect.addEventListener('change', () => loadLevel(Number(levelSelect.value)));
 
+    materialSelect.addEventListener('change', () => {
+      const mat = materialSelect.value;
+      sound.material = mat;
+      document.body.setAttribute('data-mat', mat);
+      sound.select();
+      render();
+    });
+
     document.getElementById('resetBtn').addEventListener('click', () => {
       if (isAnimating) return;
-      glassSound.clink(1250, 0.75);
+      sound.deselect();
       loadLevel(levelIndex);
     });
 
@@ -958,15 +1134,15 @@
       moves = prev.moves;
       movesLabel.textContent = String(moves);
       selectedTube = null;
-      glassSound.clink(1480, 0.7);
+      sound.deselect();
       render();
     });
 
     soundBtn.addEventListener('click', () => {
-      glassSound.enabled = !glassSound.enabled;
-      soundBtn.textContent = glassSound.enabled ? '🔊 Vidrio' : '🔇 Silencio';
-      soundBtn.classList.toggle('sound-off', !glassSound.enabled);
-      if (glassSound.enabled) glassSound.clink(1850, 0.85);
+      sound.enabled = !sound.enabled;
+      soundBtn.textContent = sound.enabled ? '🔊 Audio' : '🔇 Silencio';
+      soundBtn.classList.toggle('sound-off', !sound.enabled);
+      if (sound.enabled) sound.select();
     });
 
     document.getElementById('nextBtn').addEventListener('click', () => {
