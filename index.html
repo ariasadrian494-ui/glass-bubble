@@ -1,3 +1,13 @@
+¡Excelente elección! Juntar **detección de sin movimientos** con **estrellas y mejor marca guardada** hace que el juego tenga tensión real, recompensa por pensar bien los pasos y cero frustración cuando un tablero se cierra.
+
+### Qué entra en este paso
+
+* **Detección de sin movimientos válidos:** cada vez que haces un movimiento (o entras a un nivel), el juego revisa si queda al menos un movimiento legal. Si ya no hay jugadas posibles y no has ganado, muestra una franja discreta de aviso con acceso directo a **↩ Atrás** o **↻ Nuevo tablero**.
+* **Estrellas y récord por nivel (`localStorage`):** calcula de 1 a 3 estrellas según qué tan ajustado fue tu número de movimientos respecto al objetivo del nivel, muestra las estrellas ganadas en la victoria y guarda tu **mejor marca (menor cantidad de movimientos)** en el navegador.
+
+### Código completo (`index.html`)
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -71,8 +81,8 @@
 
     .stats {
       display: flex;
-      gap: 12px;
-      font-size: 0.85rem;
+      gap: 10px;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
     }
@@ -453,6 +463,41 @@
     body[data-mat="jelly"] .c-blue   { background: radial-gradient(circle at 50% 52%, rgba(147,197,253,.82), rgba(59,130,246,.48) 72%, rgba(29,78,216,.7) 100%); box-shadow: inset 0 -6px 10px rgba(30,58,138,.55), 0 4px 12px rgba(59,130,246,.32); }
     body[data-mat="jelly"] .c-silver { background: radial-gradient(circle at 50% 52%, rgba(226,232,240,.84), rgba(148,163,184,.44) 72%, rgba(71,85,105,.64) 100%); box-shadow: inset 0 -6px 10px rgba(51,65,85,.5), 0 4px 12px rgba(148,163,184,.28); }
 
+    /* Aviso de sin movimientos disponibles */
+    .deadlock-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(239, 68, 68, 0.2));
+      border: 1px solid rgba(251, 191, 36, 0.72);
+      border-radius: 14px;
+      padding: 10px 14px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .deadlock-banner.active {
+      display: flex;
+    }
+
+    .deadlock-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fef3c7;
+    }
+
+    .deadlock-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .deadlock-btn {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+    }
+
+    /* Banner de victoria */
     .win-banner {
       display: none;
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.22));
@@ -470,15 +515,25 @@
     }
 
     .win-text {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #dcfce7;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .win-sub {
+      font-size: 0.78rem;
+      color: #bbf7d0;
+      font-weight: 600;
     }
 
     .win-btn {
       background: linear-gradient(180deg, rgba(74, 222, 128, 0.45), rgba(22, 163, 74, 0.65));
       border-color: rgba(187, 247, 208, 0.85);
       padding: 8px 14px;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -489,6 +544,7 @@
       <div class="stats">
         <span>Nivel <strong id="levelLabel">1</strong></span>
         <span>Movs <strong id="movesLabel">0</strong></span>
+        <span>Récord <strong id="bestLabel">—</strong></span>
       </div>
     </div>
 
@@ -513,8 +569,19 @@
       <button id="soundBtn">🔊 Audio</button>
     </div>
 
+    <div id="deadlockBanner" class="deadlock-banner">
+      <div class="deadlock-text">⚠️ Sin movimientos válidos disponibles.</div>
+      <div class="deadlock-actions">
+        <button id="deadlockUndoBtn" class="deadlock-btn">↩ Atrás</button>
+        <button id="deadlockNewBtn" class="deadlock-btn">↻ Nuevo</button>
+      </div>
+    </div>
+
     <div id="winBanner" class="win-banner">
-      <div class="win-text">✨ ¡Nivel completado! Todos los tubos ordenados.</div>
+      <div class="win-text">
+        <span id="winTitle">✨ ¡Nivel completado!</span>
+        <span id="winDetail" class="win-sub"></span>
+      </div>
       <button id="nextBtn" class="win-btn">Siguiente →</button>
     </div>
 
@@ -523,6 +590,7 @@
 
   <script>
     const CAPACITY = 4;
+    const STORAGE_KEY = 'glass_ball_sort_records_v1';
     const ALL_COLORS = ['cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue', 'silver'];
 
     const COLOR_GLOW = {
@@ -536,8 +604,41 @@
       silver: '#e2e8f0'
     };
 
-    // Cantidad de colores distintos por nivel (cada color tiene exactamente 4 bolas)
-    const LEVEL_COLOR_COUNTS = [5, 5, 6, 6, 7, 7, 8, 8];
+    // Colores y meta de movimientos para 3 estrellas por nivel
+    const LEVEL_CONFIG = [
+      { colors: 5, targetMoves: 16 },
+      { colors: 5, targetMoves: 18 },
+      { colors: 6, targetMoves: 22 },
+      { colors: 6, targetMoves: 24 },
+      { colors: 7, targetMoves: 28 },
+      { colors: 7, targetMoves: 30 },
+      { colors: 8, targetMoves: 34 },
+      { colors: 8, targetMoves: 36 }
+    ];
+
+    function loadRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveRecords(records) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch {}
+    }
+
+    function calculateStars(movesCount, targetMoves) {
+      if (movesCount <= targetMoves) return 3;
+      if (movesCount <= Math.ceil(targetMoves * 1.35)) return 2;
+      return 1;
+    }
+
+    function formatStars(count) {
+      return '★'.repeat(count) + '☆'.repeat(3 - count);
+    }
 
     function shuffleArray(list) {
       const arr = [...list];
@@ -548,9 +649,8 @@
       return arr;
     }
 
-    // Genera un nivel con 4 bolas exactas por color y siempre revuelto (nunca resuelto de entrada)
     function buildScrambledLevel(levelIdx) {
-      const numColors = LEVEL_COLOR_COUNTS[levelIdx % LEVEL_COLOR_COUNTS.length];
+      const { colors: numColors } = LEVEL_CONFIG[levelIdx % LEVEL_CONFIG.length];
       const chosenColors = ALL_COLORS.slice(0, numColors);
 
       const pool = [];
@@ -571,17 +671,14 @@
         for (let t = 0; t < numColors; t++) {
           tubes.push(shuffled.slice(t * CAPACITY, (t + 1) * CAPACITY));
         }
-        // 2 tubos vacíos de apoyo
         tubes.push([]);
         tubes.push([]);
 
-        // Evitar que algún tubo arranque ya resuelto de 4 colores iguales
         const hasCompletedTube = tubes.some(tube => {
           if (tube.length !== CAPACITY) return false;
           return tube.every(c => c === tube[0]);
         });
 
-        // Evitar que algún tubo arranque con 3 o 4 colores iguales seguidos
         const hasBigCluster = tubes.some(tube => {
           let streak = 1;
           for (let i = 1; i < tube.length; i++) {
@@ -737,6 +834,7 @@
 
     const sound = new MaterialAudio();
 
+    let records = loadRecords();
     let levelIndex = 0;
     let tubes = [];
     let history = [];
@@ -752,15 +850,67 @@
     const materialSelect = document.getElementById('materialSelect');
     const levelLabel = document.getElementById('levelLabel');
     const movesLabel = document.getElementById('movesLabel');
+    const bestLabel = document.getElementById('bestLabel');
     const winBanner = document.getElementById('winBanner');
+    const winTitle = document.getElementById('winTitle');
+    const winDetail = document.getElementById('winDetail');
+    const deadlockBanner = document.getElementById('deadlockBanner');
     const soundBtn = document.getElementById('soundBtn');
+
+    function updateBestBadge() {
+      const rec = records[levelIndex];
+      if (rec && typeof rec.bestMoves === 'number') {
+        bestLabel.textContent = `${rec.bestMoves} (${formatStars(rec.stars || 1)})`;
+      } else {
+        bestLabel.textContent = '—';
+      }
+    }
 
     function cloneTubes(arr) {
       return arr.map(t => [...t]);
     }
 
+    function topColor(tube) {
+      return tube.length > 0 ? tube[tube.length - 1] : null;
+    }
+
+    function isTubeCompleted(tube) {
+      if (tube.length !== CAPACITY) return false;
+      const first = tube[0];
+      return tube.every(c => c === first);
+    }
+
+    function canMove(fromIdx, toIdx) {
+      if (fromIdx === toIdx) return false;
+      const src = tubes[fromIdx];
+      const dst = tubes[toIdx];
+      if (src.length === 0 || isTubeCompleted(src)) return false;
+      if (dst.length >= CAPACITY || isTubeCompleted(dst)) return false;
+      const movingColor = topColor(src);
+      if (dst.length === 0) return true;
+      return topColor(dst) === movingColor;
+    }
+
+    function hasAnyValidMove() {
+      for (let i = 0; i < tubes.length; i++) {
+        for (let j = 0; j < tubes.length; j++) {
+          if (canMove(i, j)) return true;
+        }
+      }
+      return false;
+    }
+
+    function refreshStatusBanners() {
+      if (won) {
+        deadlockBanner.classList.remove('active');
+        return;
+      }
+      const noMovesLeft = !hasAnyValidMove();
+      deadlockBanner.classList.toggle('active', noMovesLeft);
+    }
+
     function loadLevel(idx) {
-      levelIndex = ((idx % LEVEL_COLOR_COUNTS.length) + LEVEL_COLOR_COUNTS.length) % LEVEL_COLOR_COUNTS.length;
+      levelIndex = ((idx % LEVEL_CONFIG.length) + LEVEL_CONFIG.length) % LEVEL_CONFIG.length;
       levelSelect.value = String(levelIndex);
       levelLabel.textContent = String(levelIndex + 1);
       tubes = buildScrambledLevel(levelIndex);
@@ -773,17 +923,10 @@
       lastLandedSlot = null;
       movesLabel.textContent = '0';
       winBanner.classList.remove('active');
+      deadlockBanner.classList.remove('active');
+      updateBestBadge();
       render();
-    }
-
-    function topColor(tube) {
-      return tube.length > 0 ? tube[tube.length - 1] : null;
-    }
-
-    function isTubeCompleted(tube) {
-      if (tube.length !== CAPACITY) return false;
-      const first = tube[0];
-      return tube.every(c => c === first);
+      refreshStatusBanners();
     }
 
     function triggerTubeFlash(tubeIdx, color) {
@@ -830,20 +973,26 @@
       if (allSorted && !won) {
         won = true;
         selectedTube = null;
+        deadlockBanner.classList.remove('active');
+
+        const { targetMoves } = LEVEL_CONFIG[levelIndex];
+        const stars = calculateStars(moves, targetMoves);
+        const prevRec = records[levelIndex];
+        const isNewBest = !prevRec || moves < prevRec.bestMoves;
+        const bestMoves = isNewBest ? moves : prevRec.bestMoves;
+        const bestStars = Math.max(stars, prevRec?.stars || 0);
+
+        records[levelIndex] = { bestMoves, stars: bestStars };
+        saveRecords(records);
+        updateBestBadge();
+
+        winTitle.textContent = `✨ ¡Nivel ${levelIndex + 1} completado! ${formatStars(stars)}`;
+        winDetail.textContent =
+          `Movimientos: ${moves} (Meta ★★★: ${targetMoves}) · Récord: ${bestMoves}` +
+          (isNewBest ? ' · ¡Nuevo récord!' : '');
         winBanner.classList.add('active');
         sound.win();
       }
-    }
-
-    function canMove(fromIdx, toIdx) {
-      if (fromIdx === toIdx) return false;
-      const src = tubes[fromIdx];
-      const dst = tubes[toIdx];
-      if (src.length === 0 || isTubeCompleted(src)) return false;
-      if (dst.length >= CAPACITY || isTubeCompleted(dst)) return false;
-      const movingColor = topColor(src);
-      if (dst.length === 0) return true;
-      return topColor(dst) === movingColor;
     }
 
     function getTargetCoords(toIdx, slotIndex) {
@@ -914,6 +1063,7 @@
             sound.completeTube();
           }
           checkWin();
+          refreshStatusBanners();
           return;
         }
 
@@ -1020,6 +1170,18 @@
       lastLandedSlot = null;
     }
 
+    function undoLastMove() {
+      if (won || isAnimating || history.length === 0) return;
+      const prev = history.pop();
+      tubes = cloneTubes(prev.tubes);
+      moves = prev.moves;
+      movesLabel.textContent = String(moves);
+      selectedTube = null;
+      sound.deselect();
+      render();
+      refreshStatusBanners();
+    }
+
     levelSelect.addEventListener('change', () => loadLevel(Number(levelSelect.value)));
 
     materialSelect.addEventListener('change', () => {
@@ -1036,15 +1198,12 @@
       loadLevel(levelIndex);
     });
 
-    document.getElementById('undoBtn').addEventListener('click', () => {
-      if (won || isAnimating || history.length === 0) return;
-      const prev = history.pop();
-      tubes = cloneTubes(prev.tubes);
-      moves = prev.moves;
-      movesLabel.textContent = String(moves);
-      selectedTube = null;
+    document.getElementById('undoBtn').addEventListener('click', undoLastMove);
+    document.getElementById('deadlockUndoBtn').addEventListener('click', undoLastMove);
+    document.getElementById('deadlockNewBtn').addEventListener('click', () => {
+      if (isAnimating) return;
       sound.deselect();
-      render();
+      loadLevel(levelIndex);
     });
 
     soundBtn.addEventListener('click', () => {
@@ -1063,3 +1222,7 @@
   </script>
 </body>
 </html>
+
+```
+
+Súbelo a tu `index.html`, prueba forzar un cierre sin movimientos para ver el aviso rápido y checa cómo queda tu récord de estrellas al terminar un nivel. ¿Te gusta cómo se siente ahora?
