@@ -472,6 +472,7 @@
 
   <script>
     const CAPACITY = 4;
+    const ALLOWED_COUNTS = new Set([4, 8]);
 
     const COLOR_GLOW = {
       cyan: '#7dd3fc',
@@ -525,18 +526,67 @@
         [],
         []
       ],
+      // Nivel 5: 7 colores con exactamente 4 bolas cada uno (28 bolas) + 2 tubos vacíos
       [
         ['silver', 'cyan', 'pink', 'orange'],
         ['red', 'blue', 'green', 'yellow'],
         ['orange', 'silver', 'yellow', 'cyan'],
         ['green', 'red', 'blue', 'pink'],
-        ['cyan', 'orange', 'silver', 'yellow'],
+        ['cyan', 'orange', 'silver', 'green'],
         ['pink', 'green', 'red', 'blue'],
         ['yellow', 'cyan', 'orange', 'silver'],
+        ['blue', 'pink', 'yellow', 'red'],
         [],
         []
       ]
     ];
+
+    // Regla del juego: cada color presente debe sumar exactamente 4 o 8 bolas
+    function enforceFourOrEightRule(rawLevel) {
+      const cleaned = rawLevel.map(t => t.filter(Boolean).slice(0, CAPACITY));
+      const counts = {};
+      for (const tube of cleaned) {
+        for (const color of tube) {
+          counts[color] = (counts[color] || 0) + 1;
+        }
+      }
+
+      const pool = [];
+      for (const [color, count] of Object.entries(counts)) {
+        if (ALLOWED_COUNTS.has(count)) {
+          for (let i = 0; i < count; i++) pool.push(color);
+        } else {
+          // Si un color tiene menos de 4, lo completamos a 4; si pasa de 4 y no llega a 8, lo ajustamos a 4 u 8
+          const target = count > 6 ? 8 : 4;
+          for (let i = 0; i < target; i++) pool.push(color);
+        }
+      }
+
+      // Asegurar que cada tubo no supere CAPACITY y el total sea múltiplo de 4
+      const remainder = pool.length % CAPACITY;
+      if (remainder !== 0) {
+        pool.splice(pool.length - remainder, remainder);
+      }
+
+      const result = [];
+      let p = 0;
+      for (const tube of cleaned) {
+        if (tube.length === 0) {
+          result.push([]);
+        } else {
+          const nextTube = [];
+          for (let i = 0; i < tube.length && p < pool.length; i++) {
+            nextTube.push(pool[p++]);
+          }
+          result.push(nextTube);
+        }
+      }
+      while (p < pool.length) {
+        result.push(pool.slice(p, p + CAPACITY));
+        p += CAPACITY;
+      }
+      return result;
+    }
 
     class GlassAudio {
       constructor() {
@@ -646,7 +696,7 @@
       levelIndex = ((idx % LEVELS.length) + LEVELS.length) % LEVELS.length;
       levelSelect.value = String(levelIndex);
       levelLabel.textContent = String(levelIndex + 1);
-      tubes = cloneTubes(LEVELS[levelIndex]);
+      tubes = enforceFourOrEightRule(LEVELS[levelIndex]);
       history = [];
       selectedTube = null;
       moves = 0;
