@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Glass Ball Sort</title>
+  <title>Glass Ball Sort · GASTER STUDIO BY AEAT</title>
   <style>
     :root {
       --bg-1: #160926;
@@ -17,7 +17,6 @@
       --accent: #38bdf8;
     }
 
-    /* Ambiente cromático según el material */
     body[data-mat="glass"] {
       --bg-1: #160926;
       --bg-2: #070912;
@@ -64,16 +63,16 @@
       align-items: center;
       justify-content: center;
       padding: 12px;
-      gap: 12px;
+      gap: 10px;
       overflow-x: hidden;
     }
 
     .app {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .top-bar {
@@ -84,13 +83,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       backdrop-filter: blur(10px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .brand {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       letter-spacing: 0.4px;
       display: flex;
       align-items: center;
@@ -100,19 +101,30 @@
     .stats {
       display: flex;
       gap: 10px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
+      flex-wrap: wrap;
     }
 
     .stats span strong {
       color: #ffffff;
     }
 
+    .timer-pill.low strong {
+      color: #fca5a5;
+    }
+
     .controls {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 7px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
     button, select {
@@ -120,8 +132,8 @@
       color: var(--text);
       border: 1px solid var(--glass-border);
       border-radius: 11px;
-      padding: 9px 6px;
-      font-size: 0.78rem;
+      padding: 8px 6px;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -148,6 +160,26 @@
       opacity: 0.65;
     }
 
+    .help-box {
+      display: none;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+      backdrop-filter: blur(10px);
+    }
+
+    .help-box.active {
+      display: block;
+    }
+
+    .help-box strong {
+      color: #7dd3fc;
+    }
+
     .tubes-area {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -172,7 +204,6 @@
       position: relative;
     }
 
-    /* Sello discreto sobre tubos completados */
     .seal-badge {
       position: absolute;
       top: -22px;
@@ -586,6 +617,15 @@
       padding: 8px 14px;
       flex-shrink: 0;
     }
+
+    .studio-footer {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: rgba(248, 250, 252, 0.52);
+      padding-top: 2px;
+    }
   </style>
 </head>
 <body data-mat="glass">
@@ -596,19 +636,15 @@
         <span>Nivel <strong id="levelLabel">1</strong></span>
         <span>Movs <strong id="movesLabel">0</strong></span>
         <span>Récord <strong id="bestLabel">—</strong></span>
+        <span id="timerPill" class="timer-pill" style="display:none;">⏱ <strong id="timerLabel">01:00</strong></span>
       </div>
     </div>
 
     <div class="controls">
-      <select id="levelSelect" aria-label="Seleccionar nivel">
-        <option value="0" selected>Nivel 1</option>
-        <option value="1">Nivel 2</option>
-        <option value="2">Nivel 3</option>
-        <option value="3">Nivel 4</option>
-        <option value="4">Nivel 5</option>
-        <option value="5">Nivel 6</option>
-        <option value="6">Nivel 7</option>
-        <option value="7">Nivel 8</option>
+      <select id="levelSelect" aria-label="Seleccionar nivel"></select>
+      <select id="modeSelect" aria-label="Modo de juego">
+        <option value="normal" selected>🧘 Normal</option>
+        <option value="timed">⏱ Reloj</option>
       </select>
       <select id="materialSelect" aria-label="Estilo y sonido">
         <option value="glass" selected>🔮 Vidrio</option>
@@ -620,8 +656,17 @@
       <button id="soundBtn">🔊 Audio</button>
     </div>
 
+    <div style="display:flex; justify-content:flex-end;">
+      <button id="helpBtn" style="padding:5px 10px; font-size:0.72rem;">❔ Reglas y atajos</button>
+    </div>
+
+    <div id="helpBox" class="help-box">
+      <strong>Cómo jugar:</strong> Agrupa 4 bolas del mismo color en cada tubo. Solo puedes mover una bola sobre otra del mismo color o a un tubo vacío.<br />
+      <strong>Atajos de teclado:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar nivel · <strong>N</strong> siguiente nivel al ganar · <strong>M</strong> alternar modo reloj.
+    </div>
+
     <div id="deadlockBanner" class="deadlock-banner">
-      <div class="deadlock-text">⚠️ Sin movimientos válidos disponibles.</div>
+      <div id="deadlockText" class="deadlock-text">⚠️ Sin movimientos válidos disponibles.</div>
       <div class="deadlock-actions">
         <button id="deadlockUndoBtn" class="deadlock-btn">↩ Atrás</button>
         <button id="deadlockNewBtn" class="deadlock-btn">↻ Nuevo</button>
@@ -637,11 +682,13 @@
     </div>
 
     <div id="tubesArea" class="tubes-area"></div>
+
+    <div class="studio-footer">GASTER STUDIO BY AEAT</div>
   </div>
 
   <script>
     const CAPACITY = 4;
-    const STORAGE_KEY = 'glass_ball_sort_records_v1';
+    const STORAGE_KEY = 'glass_ball_sort_records_v2';
     const ALL_COLORS = ['cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue', 'silver'];
 
     const COLOR_GLOW = {
@@ -658,14 +705,14 @@
     const CELEBRATION_PALETTE = ['#86efac', '#7dd3fc', '#fde047', '#f0abfc', '#fdba74', '#ffffff'];
 
     const LEVEL_CONFIG = [
-      { colors: 5, targetMoves: 16 },
-      { colors: 5, targetMoves: 18 },
-      { colors: 6, targetMoves: 22 },
-      { colors: 6, targetMoves: 24 },
-      { colors: 7, targetMoves: 28 },
-      { colors: 7, targetMoves: 30 },
-      { colors: 8, targetMoves: 34 },
-      { colors: 8, targetMoves: 36 }
+      { colors: 5, targetMoves: 16, seconds: 60 },
+      { colors: 5, targetMoves: 18, seconds: 65 },
+      { colors: 6, targetMoves: 22, seconds: 75 },
+      { colors: 6, targetMoves: 24, seconds: 80 },
+      { colors: 7, targetMoves: 28, seconds: 95 },
+      { colors: 7, targetMoves: 30, seconds: 100 },
+      { colors: 8, targetMoves: 34, seconds: 115 },
+      { colors: 8, targetMoves: 36, seconds: 125 }
     ];
 
     function loadRecords() {
@@ -690,6 +737,13 @@
 
     function formatStars(count) {
       return '★'.repeat(count) + '☆'.repeat(3 - count);
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, sec);
+      const mins = String(Math.floor(s / 60)).padStart(2, '0');
+      const rem = String(s % 60).padStart(2, '0');
+      return `${mins}:${rem}`;
     }
 
     function shuffleArray(list) {
@@ -888,6 +942,11 @@
 
     let records = loadRecords();
     let levelIndex = 0;
+    let gameMode = 'normal';
+    let remainingSeconds = LEVEL_CONFIG[0].seconds;
+    let timerId = null;
+    let timedOut = false;
+
     let tubes = [];
     let history = [];
     let selectedTube = null;
@@ -899,15 +958,33 @@
 
     const tubesArea = document.getElementById('tubesArea');
     const levelSelect = document.getElementById('levelSelect');
+    const modeSelect = document.getElementById('modeSelect');
     const materialSelect = document.getElementById('materialSelect');
     const levelLabel = document.getElementById('levelLabel');
     const movesLabel = document.getElementById('movesLabel');
     const bestLabel = document.getElementById('bestLabel');
+    const timerPill = document.getElementById('timerPill');
+    const timerLabel = document.getElementById('timerLabel');
     const winBanner = document.getElementById('winBanner');
     const winTitle = document.getElementById('winTitle');
     const winDetail = document.getElementById('winDetail');
     const deadlockBanner = document.getElementById('deadlockBanner');
+    const deadlockText = document.getElementById('deadlockText');
     const soundBtn = document.getElementById('soundBtn');
+    const helpBox = document.getElementById('helpBox');
+
+    function populateLevelSelect() {
+      levelSelect.innerHTML = '';
+      LEVEL_CONFIG.forEach((_, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        const rec = records[idx];
+        const starsText = rec?.stars ? ` ${formatStars(rec.stars)}` : '';
+        opt.textContent = `Nivel ${idx + 1}${starsText}`;
+        levelSelect.appendChild(opt);
+      });
+      levelSelect.value = String(levelIndex);
+    }
 
     function updateBestBadge() {
       const rec = records[levelIndex];
@@ -916,6 +993,54 @@
       } else {
         bestLabel.textContent = '—';
       }
+      populateLevelSelect();
+    }
+
+    function stopTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function renderTimerDisplay() {
+      if (gameMode !== 'timed') {
+        timerPill.style.display = 'none';
+        timerPill.classList.remove('low');
+        return;
+      }
+      timerPill.style.display = 'inline';
+      timerLabel.textContent = formatClock(remainingSeconds);
+      timerPill.classList.toggle('low', remainingSeconds <= 12 && !won);
+    }
+
+    function startTimerForLevel() {
+      stopTimer();
+      const cfg = LEVEL_CONFIG[levelIndex % LEVEL_CONFIG.length];
+      remainingSeconds = cfg.seconds;
+      timedOut = false;
+      renderTimerDisplay();
+
+      if (gameMode !== 'timed') return;
+
+      timerId = setInterval(() => {
+        if (won || timedOut) {
+          stopTimer();
+          return;
+        }
+        remainingSeconds -= 1;
+        renderTimerDisplay();
+
+        if (remainingSeconds <= 0) {
+          stopTimer();
+          timedOut = true;
+          selectedTube = null;
+          render();
+          deadlockText.textContent = '⏰ ¡Tiempo agotado! Intenta de nuevo o cambia a Normal.';
+          deadlockBanner.classList.add('active');
+          sound.deny();
+        }
+      }, 1000);
     }
 
     function cloneTubes(arr) {
@@ -957,19 +1082,27 @@
         deadlockBanner.classList.remove('active');
         return;
       }
+      if (timedOut) {
+        deadlockText.textContent = '⏰ ¡Tiempo agotado! Intenta de nuevo o cambia a Normal.';
+        deadlockBanner.classList.add('active');
+        return;
+      }
       const noMovesLeft = !hasAnyValidMove();
+      if (noMovesLeft) {
+        deadlockText.textContent = '⚠️ Sin movimientos válidos disponibles.';
+      }
       deadlockBanner.classList.toggle('active', noMovesLeft);
     }
 
     function loadLevel(idx) {
       levelIndex = ((idx % LEVEL_CONFIG.length) + LEVEL_CONFIG.length) % LEVEL_CONFIG.length;
-      levelSelect.value = String(levelIndex);
       levelLabel.textContent = String(levelIndex + 1);
       tubes = buildScrambledLevel(levelIndex);
       history = [];
       selectedTube = null;
       moves = 0;
       won = false;
+      timedOut = false;
       isAnimating = false;
       hiddenDestinationSlot = null;
       lastLandedSlot = null;
@@ -977,6 +1110,7 @@
       winBanner.classList.remove('active');
       deadlockBanner.classList.remove('active');
       updateBestBadge();
+      startTimerForLevel();
       render();
       refreshStatusBanners();
     }
@@ -1057,8 +1191,10 @@
 
     function checkWin() {
       const allSorted = tubes.every(tube => tube.length === 0 || isTubeCompleted(tube));
-      if (allSorted && !won) {
+      if (allSorted && !won && !timedOut) {
         won = true;
+        stopTimer();
+        renderTimerDisplay();
         selectedTube = null;
         deadlockBanner.classList.remove('active');
 
@@ -1073,9 +1209,10 @@
         saveRecords(records);
         updateBestBadge();
 
+        const modeExtra = gameMode === 'timed' ? ` · Tiempo restante: ${formatClock(remainingSeconds)}` : '';
         winTitle.textContent = `✨ ¡Nivel ${levelIndex + 1} completado! ${formatStars(stars)}`;
         winDetail.textContent =
-          `Movimientos: ${moves} (Meta ★★★: ${targetMoves}) · Récord: ${bestMoves}` +
+          `Movs: ${moves} (Meta ★★★: ${targetMoves}) · Récord: ${bestMoves}${modeExtra}` +
           (isNewBest ? ' · ¡Nuevo récord!' : '');
         winBanner.classList.add('active');
         triggerWinParticles();
@@ -1183,7 +1320,7 @@
     }
 
     function handleTubeClick(idx) {
-      if (won || isAnimating) return;
+      if (won || timedOut || isAnimating) return;
 
       if (selectedTube === null) {
         if (tubes[idx].length === 0 || isTubeCompleted(tubes[idx])) {
@@ -1266,7 +1403,7 @@
     }
 
     function undoLastMove() {
-      if (won || isAnimating || history.length === 0) return;
+      if (won || timedOut || isAnimating || history.length === 0) return;
       const prev = history.pop();
       tubes = cloneTubes(prev.tubes);
       moves = prev.moves;
@@ -1277,7 +1414,25 @@
       refreshStatusBanners();
     }
 
+    function restartCurrentLevel() {
+      if (isAnimating) return;
+      sound.deselect();
+      loadLevel(levelIndex);
+    }
+
+    function goNextLevel() {
+      if (isAnimating) return;
+      loadLevel(levelIndex + 1);
+    }
+
     levelSelect.addEventListener('change', () => loadLevel(Number(levelSelect.value)));
+
+    modeSelect.addEventListener('change', () => {
+      gameMode = modeSelect.value;
+      sound.select();
+      startTimerForLevel();
+      refreshStatusBanners();
+    });
 
     materialSelect.addEventListener('change', () => {
       const mat = materialSelect.value;
@@ -1287,18 +1442,15 @@
       render();
     });
 
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      if (isAnimating) return;
-      sound.deselect();
-      loadLevel(levelIndex);
-    });
-
     document.getElementById('undoBtn').addEventListener('click', undoLastMove);
+    document.getElementById('resetBtn').addEventListener('click', restartCurrentLevel);
     document.getElementById('deadlockUndoBtn').addEventListener('click', undoLastMove);
-    document.getElementById('deadlockNewBtn').addEventListener('click', () => {
-      if (isAnimating) return;
-      sound.deselect();
-      loadLevel(levelIndex);
+    document.getElementById('deadlockNewBtn').addEventListener('click', restartCurrentLevel);
+    document.getElementById('nextBtn').addEventListener('click', goNextLevel);
+
+    document.getElementById('helpBtn').addEventListener('click', () => {
+      helpBox.classList.toggle('active');
+      sound.select();
     });
 
     soundBtn.addEventListener('click', () => {
@@ -1308,9 +1460,19 @@
       if (sound.enabled) sound.select();
     });
 
-    document.getElementById('nextBtn').addEventListener('click', () => {
-      if (isAnimating) return;
-      loadLevel(levelIndex + 1);
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      const key = e.key.toLowerCase();
+      if (key === 'z') undoLastMove();
+      else if (key === 'r') restartCurrentLevel();
+      else if (key === 'n' && won) goNextLevel();
+      else if (key === 'm') {
+        gameMode = gameMode === 'normal' ? 'timed' : 'normal';
+        modeSelect.value = gameMode;
+        sound.select();
+        startTimerForLevel();
+        refreshStatusBanners();
+      }
     });
 
     loadLevel(0);
