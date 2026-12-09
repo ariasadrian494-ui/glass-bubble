@@ -158,17 +158,17 @@
       background:
         linear-gradient(
           90deg,
-          rgba(255, 255, 255, 0.24) 0%,
-          rgba(255, 255, 255, 0.05) 18%,
+          rgba(255, 255, 255, 0.22) 0%,
+          rgba(255, 255, 255, 0.04) 18%,
           rgba(255, 255, 255, 0.01) 50%,
-          rgba(255, 255, 255, 0.06) 84%,
-          rgba(255, 255, 255, 0.22) 100%
+          rgba(255, 255, 255, 0.05) 84%,
+          rgba(255, 255, 255, 0.2) 100%
         );
-      border: 2px solid rgba(255, 255, 255, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.7);
       box-shadow:
         0 10px 22px rgba(0, 0, 0, 0.6),
-        inset 0 0 12px rgba(255, 255, 255, 0.16),
-        inset 3px 0 6px rgba(255, 255, 255, 0.22);
+        inset 0 0 10px rgba(255, 255, 255, 0.14),
+        inset 3px 0 6px rgba(255, 255, 255, 0.2);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -180,7 +180,7 @@
       right: -3px;
       height: 7px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.25) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.22) 100%);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
       pointer-events: none;
     }
@@ -190,10 +190,10 @@
       position: absolute;
       top: 10px;
       left: 6px;
-      width: 6px;
+      width: 5px;
       height: 76%;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.05) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.04) 100%);
       pointer-events: none;
       z-index: 6;
     }
@@ -201,16 +201,18 @@
     .tube-slot.selected .tube {
       border-color: #7dd3fc;
       box-shadow:
-        0 12px 26px rgba(56, 189, 248, 0.35),
-        0 0 14px rgba(56, 189, 248, 0.45),
-        inset 0 0 14px rgba(125, 211, 252, 0.25);
+        0 12px 26px rgba(56, 189, 248, 0.32),
+        0 0 12px rgba(56, 189, 248, 0.4),
+        inset 0 0 12px rgba(125, 211, 252, 0.22);
     }
 
+    /* Tubo completado y sellado */
     .tube.completed {
       border-color: rgba(134, 239, 172, 0.92);
       box-shadow:
-        0 0 16px rgba(74, 222, 128, 0.35),
-        inset 0 0 12px rgba(74, 222, 128, 0.2);
+        0 0 14px rgba(74, 222, 128, 0.28),
+        inset 0 0 10px rgba(74, 222, 128, 0.16);
+      cursor: default;
     }
 
     /* Destello al completar un tubo */
@@ -220,30 +222,50 @@
 
     @keyframes tubeFlash {
       0%   { box-shadow: 0 0 0 rgba(255, 255, 255, 0), inset 0 0 0 rgba(255, 255, 255, 0); transform: scale(1); }
-      35%  { box-shadow: 0 0 28px rgba(255, 255, 255, 0.9), 0 0 42px rgba(134, 239, 172, 0.7), inset 0 0 22px rgba(255, 255, 255, 0.55); transform: scale(1.04); }
-      100% { box-shadow: 0 0 16px rgba(74, 222, 128, 0.35), inset 0 0 12px rgba(74, 222, 128, 0.2); transform: scale(1); }
+      35%  { box-shadow: 0 0 26px rgba(255, 255, 255, 0.95), 0 0 40px rgba(134, 239, 172, 0.75), inset 0 0 20px rgba(255, 255, 255, 0.55); transform: scale(1.04); }
+      100% { box-shadow: 0 0 14px rgba(74, 222, 128, 0.28), inset 0 0 10px rgba(74, 222, 128, 0.16); transform: scale(1); }
     }
 
-    .spark {
+    /* Pequeños destellos tipo estrella/chispa al completar un tubo */
+    .glint {
       position: fixed;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 8px #ffffff, 0 0 14px var(--spark-color, #7dd3fc);
+      width: 10px;
+      height: 10px;
       pointer-events: none;
       z-index: 70;
-      transform: translate3d(var(--sx), var(--sy), 0) scale(1);
-      transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.48s ease-out;
+      transform: translate3d(var(--gx), var(--gy), 0) scale(0.35) rotate(0deg);
       opacity: 1;
+      transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.52s ease-out;
     }
 
-    .spark.burst {
-      transform: translate3d(calc(var(--sx) + var(--dx)), calc(var(--sy) + var(--dy)), 0) scale(0.15);
+    .glint::before,
+    .glint::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 6px #ffffff, 0 0 12px var(--glint-color, #bae6fd);
+    }
+
+    .glint::before {
+      width: 100%;
+      height: 2px;
+    }
+
+    .glint::after {
+      width: 2px;
+      height: 100%;
+    }
+
+    .glint.pop {
+      transform: translate3d(calc(var(--gx) + var(--gdx)), calc(var(--gy) + var(--gdy)), 0) scale(1.15) rotate(45deg);
       opacity: 0;
     }
 
-    /* Canica de cristal transparente con núcleo brillante (estilo referencia) */
+    /* Esfera de vidrio transparente más sobria y nítida (sin aspecto de globo inflado) */
     .ball {
       width: 40px;
       height: 40px;
@@ -251,8 +273,8 @@
       position: relative;
       flex-shrink: 0;
       z-index: 3;
-      backdrop-filter: blur(2px);
-      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(3px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       transition: transform 0.2s ease, opacity 0.1s ease;
     }
 
@@ -260,36 +282,36 @@
       opacity: 0;
     }
 
-    /* Reflejo especular superior curvo */
+    /* Reflejo fino de vidrio en la esquina superior izquierda */
     .ball::before {
       content: "";
       position: absolute;
-      top: 4px;
-      left: 7px;
-      width: 16px;
-      height: 8px;
-      border-radius: 50%;
-      transform: rotate(-26deg);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.12) 100%);
+      top: 6px;
+      left: 8px;
+      width: 10px;
+      height: 4px;
+      border-radius: 999px;
+      transform: rotate(-32deg);
+      background: rgba(255, 255, 255, 0.72);
       pointer-events: none;
     }
 
-    /* Refracción luminosa inferior */
+    /* Línea de refracción sutil en la base del vidrio */
     .ball::after {
       content: "";
       position: absolute;
-      bottom: 4px;
+      bottom: 5px;
       left: 50%;
-      width: 18px;
-      height: 6px;
+      width: 16px;
+      height: 3px;
       transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 85%);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
       pointer-events: none;
     }
 
     .tube-slot.selected .ball.top-ball {
-      transform: translateY(-28px) scale(1.05);
+      transform: translateY(-28px);
       z-index: 10;
     }
 
@@ -302,8 +324,8 @@
       pointer-events: none;
       left: 0;
       top: 0;
-      backdrop-filter: blur(2px);
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(3px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
       transform: translate3d(var(--x0), var(--y0), 0);
       transition: transform 0.34s cubic-bezier(0.25, 0.85, 0.35, 1);
     }
@@ -311,25 +333,25 @@
     .moving-ball::before {
       content: "";
       position: absolute;
-      top: 4px;
-      left: 7px;
-      width: 16px;
-      height: 8px;
-      border-radius: 50%;
-      transform: rotate(-26deg);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.12) 100%);
+      top: 6px;
+      left: 8px;
+      width: 10px;
+      height: 4px;
+      border-radius: 999px;
+      transform: rotate(-32deg);
+      background: rgba(255, 255, 255, 0.78);
     }
 
     .moving-ball::after {
       content: "";
       position: absolute;
-      bottom: 4px;
+      bottom: 5px;
       left: 50%;
-      width: 18px;
-      height: 6px;
+      width: 16px;
+      height: 3px;
       transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 85%);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.48);
     }
 
     .moving-ball.active {
@@ -346,53 +368,53 @@
       75%      { transform: translateX(5px); }
     }
 
-    /* Colores tipo canica de cristal con núcleo intenso y borde translúcido */
+    /* Vidrio transparente tintado (más cristalino, menos abombado) */
     .c-cyan {
       background:
-        radial-gradient(circle at 52% 48%, rgba(125, 211, 252, 0.92) 0%, rgba(14, 165, 233, 0.52) 48%, rgba(3, 105, 161, 0.25) 78%, rgba(186, 230, 253, 0.55) 100%);
-      box-shadow: 0 5px 12px rgba(14, 165, 233, 0.42), inset 0 -6px 10px rgba(2, 132, 199, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
+        linear-gradient(155deg, rgba(224, 242, 254, 0.42) 0%, rgba(14, 165, 233, 0.24) 55%, rgba(3, 105, 161, 0.45) 100%);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(2, 132, 199, 0.52), 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .c-red {
       background:
-        radial-gradient(circle at 52% 48%, rgba(248, 113, 113, 0.95) 0%, rgba(220, 38, 38, 0.56) 50%, rgba(153, 27, 27, 0.28) 78%, rgba(254, 202, 202, 0.55) 100%);
-      box-shadow: 0 5px 12px rgba(220, 38, 38, 0.42), inset 0 -6px 10px rgba(153, 27, 27, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
+        linear-gradient(155deg, rgba(254, 226, 226, 0.42) 0%, rgba(239, 68, 68, 0.26) 55%, rgba(153, 27, 27, 0.48) 100%);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(153, 27, 27, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .c-green {
       background:
-        radial-gradient(circle at 52% 48%, rgba(52, 211, 153, 0.92) 0%, rgba(5, 150, 105, 0.56) 50%, rgba(6, 95, 70, 0.28) 78%, rgba(167, 243, 208, 0.55) 100%);
-      box-shadow: 0 5px 12px rgba(16, 185, 129, 0.4), inset 0 -6px 10px rgba(6, 95, 70, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
+        linear-gradient(155deg, rgba(209, 250, 229, 0.42) 0%, rgba(16, 185, 129, 0.25) 55%, rgba(6, 95, 70, 0.46) 100%);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(6, 95, 70, 0.52), 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .c-orange {
       background:
-        radial-gradient(circle at 52% 48%, rgba(251, 146, 60, 0.95) 0%, rgba(234, 88, 12, 0.56) 50%, rgba(154, 52, 18, 0.28) 78%, rgba(254, 215, 170, 0.55) 100%);
-      box-shadow: 0 5px 12px rgba(234, 88, 12, 0.42), inset 0 -6px 10px rgba(154, 52, 18, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
+        linear-gradient(155deg, rgba(255, 237, 213, 0.42) 0%, rgba(249, 115, 22, 0.26) 55%, rgba(154, 52, 18, 0.48) 100%);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(154, 52, 18, 0.52), 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .c-pink {
       background:
-        radial-gradient(circle at 52% 48%, rgba(232, 121, 249, 0.92) 0%, rgba(162, 28, 175, 0.56) 50%, rgba(112, 26, 117, 0.28) 78%, rgba(245, 208, 254, 0.55) 100%);
-      box-shadow: 0 5px 12px rgba(192, 38, 211, 0.42), inset 0 -6px 10px rgba(112, 26, 117, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
+        linear-gradient(155deg, rgba(250, 232, 255, 0.42) 0%, rgba(217, 70, 239, 0.25) 55%, rgba(112, 26, 117, 0.46) 100%);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(112, 26, 117, 0.52), 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .c-yellow {
       background:
-        radial-gradient(circle at 52% 48%, rgba(253, 224, 71, 0.96) 0%, rgba(202, 138, 4, 0.54) 50%, rgba(133, 77, 14, 0.26) 78%, rgba(254, 240, 138, 0.6) 100%);
-      box-shadow: 0 5px 12px rgba(234, 179, 8, 0.4), inset 0 -6px 10px rgba(133, 77, 14, 0.62), inset 0 4px 8px rgba(255, 255, 255, 0.7);
+        linear-gradient(155deg, rgba(254, 249, 195, 0.44) 0%, rgba(234, 179, 8, 0.25) 55%, rgba(133, 77, 14, 0.46) 100%);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.48), inset 0 -6px 10px rgba(133, 77, 14, 0.5), 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .c-blue {
       background:
-        radial-gradient(circle at 52% 48%, rgba(96, 165, 250, 0.94) 0%, rgba(37, 99, 235, 0.58) 50%, rgba(30, 58, 138, 0.28) 78%, rgba(191, 219, 254, 0.55) 100%);
-      box-shadow: 0 5px 12px rgba(37, 99, 235, 0.44), inset 0 -6px 10px rgba(30, 58, 138, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
+        linear-gradient(155deg, rgba(219, 234, 254, 0.42) 0%, rgba(59, 130, 246, 0.26) 55%, rgba(30, 58, 138, 0.48) 100%);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.45), inset 0 -6px 10px rgba(30, 58, 138, 0.52), 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .c-silver {
       background:
-        radial-gradient(circle at 52% 48%, rgba(226, 232, 240, 0.92) 0%, rgba(100, 116, 139, 0.52) 50%, rgba(51, 65, 85, 0.25) 78%, rgba(248, 250, 252, 0.62) 100%);
-      box-shadow: 0 5px 12px rgba(148, 163, 184, 0.36), inset 0 -6px 10px rgba(51, 65, 85, 0.6), inset 0 4px 8px rgba(255, 255, 255, 0.68);
+        linear-gradient(155deg, rgba(248, 250, 252, 0.45) 0%, rgba(148, 163, 184, 0.24) 55%, rgba(51, 65, 85, 0.44) 100%);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.5), inset 0 -6px 10px rgba(51, 65, 85, 0.48), 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .win-banner {
@@ -653,7 +675,7 @@
       return tube.every(c => c === first);
     }
 
-    // Destello y chispas ligeras al completar un tubo
+    // Destellos pequeños alrededor del tubo completado
     function triggerTubeFlash(tubeIdx, color) {
       const tubeEl = tubesArea.children[tubeIdx]?.querySelector('.tube');
       if (!tubeEl) return;
@@ -663,30 +685,34 @@
       tubeEl.classList.add('flash');
 
       const rect = tubeEl.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height * 0.45;
-      const glow = COLOR_GLOW[color] || '#7dd3fc';
+      const glow = COLOR_GLOW[color] || '#bae6fd';
+      const spots = [
+        [rect.left + rect.width * 0.2, rect.top + 12, -14, -18],
+        [rect.right - rect.width * 0.2, rect.top + 18, 16, -16],
+        [rect.left - 4, rect.top + rect.height * 0.45, -18, 0],
+        [rect.right + 4, rect.top + rect.height * 0.45, 18, 0],
+        [rect.left + rect.width * 0.25, rect.bottom - 20, -14, 16],
+        [rect.right - rect.width * 0.25, rect.bottom - 20, 14, 16]
+      ];
 
-      for (let i = 0; i < 8; i++) {
-        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.35;
-        const dist = 24 + Math.random() * 18;
-        const spark = document.createElement('div');
-        spark.className = 'spark';
-        spark.style.setProperty('--sx', `${cx - 3}px`);
-        spark.style.setProperty('--sy', `${cy - 3}px`);
-        spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-        spark.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-        spark.style.setProperty('--spark-color', glow);
-        document.body.appendChild(spark);
+      spots.forEach(([gx, gy, gdx, gdy]) => {
+        const glint = document.createElement('div');
+        glint.className = 'glint';
+        glint.style.setProperty('--gx', `${gx - 5}px`);
+        glint.style.setProperty('--gy', `${gy - 5}px`);
+        glint.style.setProperty('--gdx', `${gdx}px`);
+        glint.style.setProperty('--gdy', `${gdy}px`);
+        glint.style.setProperty('--glint-color', glow);
+        document.body.appendChild(glint);
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            spark.classList.add('burst');
+            glint.classList.add('pop');
           });
         });
 
-        setTimeout(() => spark.remove(), 500);
-      }
+        setTimeout(() => glint.remove(), 540);
+      });
     }
 
     function checkWin() {
@@ -699,11 +725,13 @@
       }
     }
 
+    // Regla: un tubo completado no puede perder bolas; un tubo lleno o completado no recibe más
     function canMove(fromIdx, toIdx) {
       if (fromIdx === toIdx) return false;
       const src = tubes[fromIdx];
       const dst = tubes[toIdx];
-      if (src.length === 0 || dst.length >= CAPACITY) return false;
+      if (src.length === 0 || isTubeCompleted(src)) return false;
+      if (dst.length >= CAPACITY || isTubeCompleted(dst)) return false;
       const movingColor = topColor(src);
       if (dst.length === 0) return true;
       return topColor(dst) === movingColor;
@@ -811,7 +839,7 @@
       if (won || isAnimating) return;
 
       if (selectedTube === null) {
-        if (tubes[idx].length === 0) {
+        if (tubes[idx].length === 0 || isTubeCompleted(tubes[idx])) {
           glassSound.deny();
           shakeTube(idx);
           return;
@@ -832,10 +860,7 @@
       if (canMove(selectedTube, idx)) {
         performMove(selectedTube, idx);
       } else {
-        if (tubes[idx].length > 0 && topColor(tubes[idx]) === topColor(tubes[selectedTube]) && tubes[idx].length < CAPACITY) {
-          glassSound.deny();
-          shakeTube(idx);
-        } else if (tubes[idx].length > 0) {
+        if (tubes[idx].length > 0 && !isTubeCompleted(tubes[idx])) {
           selectedTube = idx;
           glassSound.clink(1980, 0.85);
           render();
@@ -850,11 +875,12 @@
       tubesArea.innerHTML = '';
 
       tubes.forEach((tube, tIdx) => {
+        const completed = isTubeCompleted(tube);
         const slot = document.createElement('div');
         slot.className = 'tube-slot' + (selectedTube === tIdx && !isAnimating ? ' selected' : '');
 
         const tubeEl = document.createElement('div');
-        tubeEl.className = 'tube' + (isTubeCompleted(tube) ? ' completed' : '');
+        tubeEl.className = 'tube' + (completed ? ' completed' : '');
 
         tube.forEach((color, bIdx) => {
           const ball = document.createElement('div');
