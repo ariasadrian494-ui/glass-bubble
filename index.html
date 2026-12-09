@@ -206,7 +206,6 @@
         inset 0 0 12px rgba(125, 211, 252, 0.22);
     }
 
-    /* Tubo completado y sellado */
     .tube.completed {
       border-color: rgba(134, 239, 172, 0.92);
       box-shadow:
@@ -215,7 +214,6 @@
       cursor: default;
     }
 
-    /* Destello al completar un tubo */
     .tube.flash {
       animation: tubeFlash 0.55s ease-out;
     }
@@ -226,7 +224,6 @@
       100% { box-shadow: 0 0 14px rgba(74, 222, 128, 0.28), inset 0 0 10px rgba(74, 222, 128, 0.16); transform: scale(1); }
     }
 
-    /* Pequeños destellos tipo estrella/chispa al completar un tubo */
     .glint {
       position: fixed;
       width: 10px;
@@ -265,7 +262,6 @@
       opacity: 0;
     }
 
-    /* Esfera de vidrio transparente más sobria y nítida (sin aspecto de globo inflado) */
     .ball {
       width: 40px;
       height: 40px;
@@ -282,7 +278,6 @@
       opacity: 0;
     }
 
-    /* Reflejo fino de vidrio en la esquina superior izquierda */
     .ball::before {
       content: "";
       position: absolute;
@@ -296,7 +291,6 @@
       pointer-events: none;
     }
 
-    /* Línea de refracción sutil en la base del vidrio */
     .ball::after {
       content: "";
       position: absolute;
@@ -368,7 +362,6 @@
       75%      { transform: translateX(5px); }
     }
 
-    /* Vidrio transparente tintado (más cristalino, menos abombado) */
     .c-cyan {
       background:
         linear-gradient(155deg, rgba(224, 242, 254, 0.42) 0%, rgba(14, 165, 233, 0.24) 55%, rgba(3, 105, 161, 0.45) 100%);
@@ -517,8 +510,8 @@
         ['cyan', 'pink', 'red', 'orange'],
         ['red', 'cyan', 'orange', 'pink'],
         ['orange', 'red', 'pink', 'cyan'],
-        ['pink', 'cyan', 'green', 'blue'],
-        ['blue', 'green', 'cyan', 'pink'],
+        ['green', 'blue', 'green', 'blue'],
+        ['blue', 'green', 'blue', 'green'],
         [],
         []
       ],
@@ -675,7 +668,6 @@
       return tube.every(c => c === first);
     }
 
-    // Destellos pequeños alrededor del tubo completado
     function triggerTubeFlash(tubeIdx, color) {
       const tubeEl = tubesArea.children[tubeIdx]?.querySelector('.tube');
       if (!tubeEl) return;
@@ -725,7 +717,6 @@
       }
     }
 
-    // Regla: un tubo completado no puede perder bolas; un tubo lleno o completado no recibe más
     function canMove(fromIdx, toIdx) {
       if (fromIdx === toIdx) return false;
       const src = tubes[fromIdx];
