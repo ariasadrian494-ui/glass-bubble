@@ -213,6 +213,7 @@
         inset 0 0 12px rgba(74, 222, 128, 0.2);
     }
 
+    /* Bola de cristal transparente */
     .ball {
       width: 40px;
       height: 40px;
@@ -220,45 +221,59 @@
       position: relative;
       flex-shrink: 0;
       z-index: 3;
-      transition: transform 0.2s ease, opacity 0.1s ease;
+      backdrop-filter: blur(2px);
+      border: 1.5px solid rgba(255, 255, 255, 0.68);
+      transition: transform 0.2s ease, opacity 0.1s ease, box-shadow 0.2s ease;
     }
 
     .ball.hidden-slot {
       opacity: 0;
     }
 
+    /* Reflejo especular de cristal */
     .ball::before {
       content: "";
       position: absolute;
-      top: 5px;
-      left: 8px;
-      width: 14px;
+      top: 4px;
+      left: 7px;
+      width: 15px;
       height: 9px;
       border-radius: 50%;
-      transform: rotate(-28deg);
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 80%);
+      transform: rotate(-30deg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.15) 100%);
       pointer-events: none;
     }
 
+    /* Caústica / rebote de luz en la base del cristal */
     .ball::after {
       content: "";
       position: absolute;
-      bottom: 6px;
-      right: 8px;
-      width: 7px;
-      height: 5px;
+      bottom: 4px;
+      right: 7px;
+      width: 12px;
+      height: 6px;
       border-radius: 50%;
-      transform: rotate(-25deg);
-      background: rgba(255, 255, 255, 0.45);
+      transform: rotate(-20deg);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 85%);
       pointer-events: none;
     }
 
     .tube-slot.selected .ball.top-ball {
-      transform: translateY(-28px);
+      transform: translateY(-28px) scale(1.05);
       z-index: 10;
     }
 
-    /* Desplazamiento visible de la pelota entre tubos */
+    /* Rebote y destello cristalino al aterrizar */
+    .ball.land {
+      animation: crystalLand 0.26s cubic-bezier(0.24, 1, 0.36, 1.25);
+    }
+
+    @keyframes crystalLand {
+      0%   { transform: translateY(-10px) scale(1.06); filter: brightness(1.35); }
+      60%  { transform: translateY(2px) scaleY(0.93) scaleX(1.06); filter: brightness(1.15); }
+      100% { transform: translateY(0) scale(1); filter: brightness(1); }
+    }
+
     .moving-ball {
       position: fixed;
       width: 40px;
@@ -268,21 +283,22 @@
       pointer-events: none;
       left: 0;
       top: 0;
+      backdrop-filter: blur(2px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
       transform: translate3d(var(--x0), var(--y0), 0);
       transition: transform 0.34s cubic-bezier(0.25, 0.85, 0.35, 1);
-      outline: 2px solid rgba(255, 255, 255, 0.55);
     }
 
     .moving-ball::before {
       content: "";
       position: absolute;
-      top: 5px;
-      left: 8px;
-      width: 14px;
+      top: 4px;
+      left: 7px;
+      width: 15px;
       height: 9px;
       border-radius: 50%;
-      transform: rotate(-28deg);
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 80%);
+      transform: rotate(-30deg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.15) 100%);
     }
 
     .moving-ball.active {
@@ -299,14 +315,46 @@
       75%      { transform: translateX(5px); }
     }
 
-    .c-cyan   { background: radial-gradient(circle at 32% 28%, #7dd3fc 0%, #0284c7 62%, #082f49 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(3, 105, 161, 0.75); }
-    .c-red    { background: radial-gradient(circle at 32% 28%, #fca5a5 0%, #ef4444 62%, #7f1d1d 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(153, 27, 27, 0.75); }
-    .c-green  { background: radial-gradient(circle at 32% 28%, #bef264 0%, #65a30d 62%, #1a2e05 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(54, 83, 20, 0.75); }
-    .c-orange { background: radial-gradient(circle at 32% 28%, #fdba74 0%, #f97316 62%, #7c2d12 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(154, 52, 18, 0.75); }
-    .c-pink   { background: radial-gradient(circle at 32% 28%, #f9a8d4 0%, #ec4899 62%, #831843 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(157, 23, 77, 0.75); }
-    .c-yellow { background: radial-gradient(circle at 32% 28%, #fde047 0%, #eab308 62%, #713f12 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(133, 77, 14, 0.75); }
-    .c-blue   { background: radial-gradient(circle at 32% 28%, #93c5fd 0%, #2563eb 62%, #1e3a8a 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(30, 64, 175, 0.75); }
-    .c-silver { background: radial-gradient(circle at 32% 28%, #f1f5f9 0%, #94a3b8 62%, #334155 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(51, 65, 85, 0.75); }
+    /* Colores en cristal transparente */
+    .c-cyan {
+      background: radial-gradient(circle at 30% 26%, rgba(224, 242, 254, 0.72) 0%, rgba(56, 189, 248, 0.44) 55%, rgba(2, 132, 199, 0.62) 100%);
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.38), inset 0 -5px 9px rgba(3, 105, 161, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+    }
+
+    .c-red {
+      background: radial-gradient(circle at 30% 26%, rgba(254, 226, 226, 0.72) 0%, rgba(248, 113, 113, 0.45) 55%, rgba(220, 38, 38, 0.64) 100%);
+      box-shadow: 0 5px 12px rgba(220, 38, 38, 0.36), inset 0 -5px 9px rgba(153, 27, 27, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+    }
+
+    .c-green {
+      background: radial-gradient(circle at 30% 26%, rgba(236, 252, 203, 0.72) 0%, rgba(163, 230, 53, 0.44) 55%, rgba(101, 163, 13, 0.64) 100%);
+      box-shadow: 0 5px 12px rgba(101, 163, 13, 0.36), inset 0 -5px 9px rgba(54, 83, 20, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+    }
+
+    .c-orange {
+      background: radial-gradient(circle at 30% 26%, rgba(255, 237, 213, 0.72) 0%, rgba(251, 146, 60, 0.46) 55%, rgba(234, 88, 12, 0.65) 100%);
+      box-shadow: 0 5px 12px rgba(234, 88, 12, 0.36), inset 0 -5px 9px rgba(154, 52, 18, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+    }
+
+    .c-pink {
+      background: radial-gradient(circle at 30% 26%, rgba(252, 231, 243, 0.74) 0%, rgba(244, 114, 182, 0.46) 55%, rgba(219, 39, 119, 0.64) 100%);
+      box-shadow: 0 5px 12px rgba(219, 39, 119, 0.36), inset 0 -5px 9px rgba(157, 23, 77, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+    }
+
+    .c-yellow {
+      background: radial-gradient(circle at 30% 26%, rgba(254, 249, 195, 0.74) 0%, rgba(250, 204, 21, 0.46) 55%, rgba(202, 138, 4, 0.64) 100%);
+      box-shadow: 0 5px 12px rgba(202, 138, 4, 0.36), inset 0 -5px 9px rgba(133, 77, 14, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+    }
+
+    .c-blue {
+      background: radial-gradient(circle at 30% 26%, rgba(219, 234, 254, 0.72) 0%, rgba(96, 165, 250, 0.45) 55%, rgba(37, 99, 235, 0.65) 100%);
+      box-shadow: 0 5px 12px rgba(37, 99, 235, 0.38), inset 0 -5px 9px rgba(30, 64, 175, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+    }
+
+    .c-silver {
+      background: radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.78) 0%, rgba(203, 213, 225, 0.44) 55%, rgba(100, 116, 139, 0.62) 100%);
+      box-shadow: 0 5px 12px rgba(148, 163, 184, 0.32), inset 0 -5px 9px rgba(51, 65, 85, 0.6), inset 0 3px 6px rgba(255, 255, 255, 0.6);
+    }
 
     .win-banner {
       display: none;
@@ -443,38 +491,39 @@
         return this.ctx;
       }
 
-      clink(baseFreq = 1650, intensity = 1) {
+      // Sonido cristalino de vidrio golpeando (armónicos agudos puros + golpe breve de cristal)
+      clink(baseFreq = 1850, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
 
         const now = ctx.currentTime;
-        const ratios = [1, 1.51, 2.34, 3.18];
-        const gains = [0.16, 0.09, 0.05, 0.025];
+        const ratios = [1, 1.58, 2.42, 3.35];
+        const gains = [0.18, 0.1, 0.055, 0.03];
 
         ratios.forEach((ratio, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-          const jitter = 0.96 + Math.random() * 0.08;
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          const jitter = 0.97 + Math.random() * 0.06;
           osc.frequency.setValueAtTime(baseFreq * ratio * jitter, now);
-          osc.frequency.exponentialRampToValueAtTime(baseFreq * ratio * 0.985, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * ratio * 0.99, now + 0.13);
 
           const peak = gains[idx] * intensity;
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(peak, now + 0.004);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14 + idx * 0.02);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13 + idx * 0.015);
 
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(now);
-          osc.stop(now + 0.2);
+          osc.stop(now + 0.18);
         });
 
-        const bufferSize = Math.floor(ctx.sampleRate * 0.025);
+        const bufferSize = Math.floor(ctx.sampleRate * 0.02);
         const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.24));
         }
 
         const noise = ctx.createBufferSource();
@@ -482,12 +531,12 @@
 
         const filter = ctx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(baseFreq * 2.1, now);
-        filter.Q.setValueAtTime(6, now);
+        filter.frequency.setValueAtTime(baseFreq * 2.3, now);
+        filter.Q.setValueAtTime(7, now);
 
         const nGain = ctx.createGain();
-        nGain.gain.setValueAtTime(0.14 * intensity, now);
-        nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+        nGain.gain.setValueAtTime(0.16 * intensity, now);
+        nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
 
         noise.connect(filter);
         filter.connect(nGain);
@@ -495,14 +544,14 @@
         noise.start(now);
       }
 
-      deny() { this.clink(540, 0.55); }
+      deny() { this.clink(560, 0.55); }
       completeTube() {
-        this.clink(1480, 0.9);
-        setTimeout(() => this.clink(1980, 0.95), 75);
+        this.clink(1620, 0.95);
+        setTimeout(() => this.clink(2180, 1.0), 70);
       }
       win() {
-        [1320, 1568, 1975, 2637].forEach((freq, i) => {
-          setTimeout(() => this.clink(freq, 0.9), i * 85);
+        [1480, 1760, 2217, 2960].forEach((freq, i) => {
+          setTimeout(() => this.clink(freq, 0.95), i * 80);
         });
       }
     }
@@ -516,6 +565,7 @@
     let moves = 0;
     let won = false;
     let isAnimating = false;
+    let lastLandedTube = null;
     let hiddenDestinationSlot = null;
 
     const tubesArea = document.getElementById('tubesArea');
@@ -539,6 +589,7 @@
       moves = 0;
       won = false;
       isAnimating = false;
+      lastLandedTube = null;
       hiddenDestinationSlot = null;
       movesLabel.textContent = '0';
       winBanner.classList.remove('active');
@@ -575,7 +626,6 @@
       return topColor(dst) === movingColor;
     }
 
-    // Obtiene coordenadas exactas en pantalla del slot destino dentro del tubo
     function getTargetCoords(toIdx, slotIndex) {
       const tubeEl = tubesArea.children[toIdx]?.querySelector('.tube');
       if (!tubeEl) return { x: 0, y: 0 };
@@ -637,6 +687,7 @@
           moves += 1;
           movesLabel.textContent = String(moves);
           hiddenDestinationSlot = null;
+          lastLandedTube = toIdx;
           isAnimating = false;
           render();
           checkWin();
@@ -651,10 +702,11 @@
 
         slideBall(color, startX, startY, toIdx, destIndex, () => {
           hiddenDestinationSlot = null;
-          const pitch = 1350 + dst.length * 220 + step * 90;
-          glassSound.clink(pitch, 1.05);
+          lastLandedTube = toIdx;
+          const pitch = 1520 + dst.length * 230 + step * 95;
+          glassSound.clink(pitch, 1.1);
           if (isTubeCompleted(dst)) {
-            setTimeout(() => glassSound.completeTube(), 90);
+            setTimeout(() => glassSound.completeTube(), 85);
           }
           render();
           step += 1;
@@ -683,14 +735,14 @@
           return;
         }
         selectedTube = idx;
-        glassSound.clink(1850, 0.8);
+        glassSound.clink(1980, 0.85);
         render();
         return;
       }
 
       if (selectedTube === idx) {
         selectedTube = null;
-        glassSound.clink(1250, 0.65);
+        glassSound.clink(1350, 0.65);
         render();
         return;
       }
@@ -703,7 +755,7 @@
           shakeTube(idx);
         } else if (tubes[idx].length > 0) {
           selectedTube = idx;
-          glassSound.clink(1850, 0.8);
+          glassSound.clink(1980, 0.85);
           render();
         } else {
           glassSound.deny();
@@ -725,6 +777,7 @@
         tube.forEach((color, bIdx) => {
           const ball = document.createElement('div');
           const isTop = bIdx === tube.length - 1;
+          const shouldBounce = lastLandedTube === tIdx && isTop;
           const isHidden = hiddenDestinationSlot &&
             hiddenDestinationSlot.tubeIdx === tIdx &&
             hiddenDestinationSlot.slotIdx === bIdx;
@@ -732,6 +785,7 @@
           ball.className =
             `ball c-${color}` +
             (isTop ? ' top-ball' : '') +
+            (shouldBounce ? ' land' : '') +
             (isHidden ? ' hidden-slot' : '');
           tubeEl.appendChild(ball);
         });
@@ -740,13 +794,15 @@
         slot.addEventListener('click', () => handleTubeClick(tIdx));
         tubesArea.appendChild(slot);
       });
+
+      lastLandedTube = null;
     }
 
     levelSelect.addEventListener('change', () => loadLevel(Number(levelSelect.value)));
 
     document.getElementById('resetBtn').addEventListener('click', () => {
       if (isAnimating) return;
-      glassSound.clink(1200, 0.75);
+      glassSound.clink(1250, 0.75);
       loadLevel(levelIndex);
     });
 
@@ -757,7 +813,7 @@
       moves = prev.moves;
       movesLabel.textContent = String(moves);
       selectedTube = null;
-      glassSound.clink(1400, 0.7);
+      glassSound.clink(1480, 0.7);
       render();
     });
 
@@ -765,7 +821,7 @@
       glassSound.enabled = !glassSound.enabled;
       soundBtn.textContent = glassSound.enabled ? '🔊 Vidrio' : '🔇 Silencio';
       soundBtn.classList.toggle('sound-off', !glassSound.enabled);
-      if (glassSound.enabled) glassSound.clink(1750, 0.85);
+      if (glassSound.enabled) glassSound.clink(1850, 0.85);
     });
 
     document.getElementById('nextBtn').addEventListener('click', () => {
