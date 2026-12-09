@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Glass Ball Sort</title>
+  <style>
+    :root {
+      --bg-1: #160926;
+      --bg-2: #070912;
+      --glass-panel: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(139, 92, 246, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(14, 165, 233, 0.2) 0%, transparent 45%),
+        linear-gradient(175deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      gap: 12px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-bar {
+      background: var(--glass-panel);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .stats span strong {
+      color: #ffffff;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    button, select {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+      border-radius: 11px;
+      padding: 9px 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.12s ease, border-color 0.2s ease, filter 0.2s ease;
+    }
+
+    select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    button:hover, select:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      filter: brightness(1.08);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button.sound-off {
+      opacity: 0.65;
+    }
+
+    /* Zona de tubos de vidrio */
+    .tubes-area {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 26px 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px 18px;
+      min-height: 360px;
+      align-items: flex-end;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .tube-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .tube {
+      width: 54px;
+      height: 196px;
+      border-radius: 8px 8px 27px 27px;
+      position: relative;
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 6px 5px 7px;
+      gap: 3px;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.24) 0%,
+          rgba(255, 255, 255, 0.05) 18%,
+          rgba(255, 255, 255, 0.01) 50%,
+          rgba(255, 255, 255, 0.06) 84%,
+          rgba(255, 255, 255, 0.22) 100%
+        );
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.6),
+        inset 0 0 12px rgba(255, 255, 255, 0.16),
+        inset 3px 0 6px rgba(255, 255, 255, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Labio superior de vidrio */
+    .tube::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -3px;
+      right: -3px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.25) 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+
+    /* Reflejo vertical del vidrio */
+    .tube::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 6px;
+      width: 6px;
+      height: 76%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.05) 100%);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .tube-slot.selected .tube {
+      border-color: #7dd3fc;
+      box-shadow:
+        0 12px 26px rgba(56, 189, 248, 0.35),
+        0 0 14px rgba(56, 189, 248, 0.45),
+        inset 0 0 14px rgba(125, 211, 252, 0.25);
+    }
+
+    .tube.completed {
+      border-color: rgba(134, 239, 172, 0.9);
+      box-shadow:
+        0 0 16px rgba(74, 222, 128, 0.35),
+        inset 0 0 12px rgba(74, 222, 128, 0.2);
+    }
+
+    /* Bola de cristal / esmalte */
+    .ball {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+      z-index: 3;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    /* Brillo especular superior */
+    .ball::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 8px;
+      width: 14px;
+      height: 9px;
+      border-radius: 50%;
+      transform: rotate(-28deg);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 80%);
+      pointer-events: none;
+    }
+
+    /* Pequeño destello inferior */
+    .ball::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      width: 7px;
+      height: 5px;
+      border-radius: 50%;
+      transform: rotate(-25deg);
+      background: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    /* Bola superior elevada al seleccionar el tubo */
+    .tube-slot.selected .ball.top-ball {
+      transform: translateY(-34px) scale(1.06);
+      z-index: 10;
+    }
+
+    .ball.land {
+      animation: glassBounce 0.24s cubic-bezier(0.25, 1, 0.4, 1.2);
+    }
+
+    @keyframes glassBounce {
+      0%   { transform: translateY(-22px) scaleY(1.08) scaleX(0.94); }
+      65%  { transform: translateY(2px) scaleY(0.92) scaleX(1.06); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .tube.shake {
+      animation: tubeShake 0.28s ease;
+    }
+
+    @keyframes tubeShake {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(-5px); }
+      75%      { transform: translateX(5px); }
+    }
+
+    /* Paleta de colores de canicas */
+    .c-cyan   { background: radial-gradient(circle at 32% 28%, #7dd3fc 0%, #0284c7 62%, #082f49 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(3, 105, 161, 0.75); }
+    .c-red    { background: radial-gradient(circle at 32% 28%, #fca5a5 0%, #ef4444 62%, #7f1d1d 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(153, 27, 27, 0.75); }
+    .c-green  { background: radial-gradient(circle at 32% 28%, #bef264 0%, #65a30d 62%, #1a2e05 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(54, 83, 20, 0.75); }
+    .c-orange { background: radial-gradient(circle at 32% 28%, #fdba74 0%, #f97316 62%, #7c2d12 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(154, 52, 18, 0.75); }
+    .c-pink   { background: radial-gradient(circle at 32% 28%, #f9a8d4 0%, #ec4899 62%, #831843 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(157, 23, 77, 0.75); }
+    .c-yellow { background: radial-gradient(circle at 32% 28%, #fde047 0%, #eab308 62%, #713f12 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(133, 77, 14, 0.75); }
+    .c-blue   { background: radial-gradient(circle at 32% 28%, #93c5fd 0%, #2563eb 62%, #1e3a8a 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(30, 64, 175, 0.75); }
+    .c-silver { background: radial-gradient(circle at 32% 28%, #f1f5f9 0%, #94a3b8 62%, #334155 100%); box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 -4px 8px rgba(51, 65, 85, 0.75); }
+
+    /* Banner de victoria */
+    .win-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(134, 239, 172, 0.65);
+      border-radius: 14px;
+      padding: 12px 16px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .win-banner.active {
+      display: flex;
+    }
+
+    .win-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #dcfce7;
+    }
+
+    .win-btn {
+      background: linear-gradient(180deg, rgba(74, 222, 128, 0.45), rgba(22, 163, 74, 0.65));
+      border-color: rgba(187, 247, 208, 0.85);
+      padding: 8px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <div class="brand"><span>🔮</span> Glass Ball Sort</div>
+      <div class="stats">
+        <span>Nivel <strong id="levelLabel">1</strong></span>
+        <span>Movs <strong id="movesLabel">0</strong></span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="levelSelect" aria-label="Seleccionar nivel">
+        <option value="0" selected>Nivel 1</option>
+        <option value="1">Nivel 2</option>
+        <option value="2">Nivel 3</option>
+        <option value="3">Nivel 4</option>
+        <option value="4">Nivel 5</option>
+      </select>
+      <button id="undoBtn">↩ Atrás</button>
+      <button id="resetBtn">↻ Reiniciar</button>
+      <button id="soundBtn">🔊 Vidrio</button>
+    </div>
+
+    <div id="winBanner" class="win-banner">
+      <div class="win-text">✨ ¡Nivel completado! Todos los tubos ordenados.</div>
+      <button id="nextBtn" class="win-btn">Siguiente →</button>
+    </div>
+
+    <div id="tubesArea" class="tubes-area"></div>
+  </div>
+
+  <script>
+    const CAPACITY = 4;
+
+    // Niveles predefinidos (cada arreglo representa un tubo de abajo hacia arriba)
+    const LEVELS = [
+      [
+        ['green', 'red', 'cyan', 'cyan'],
+        ['yellow', 'red', 'red', 'red'],
+        ['green', 'cyan', 'pink', null],
+        ['blue', null, null, null],
+        ['green', 'orange', 'orange', 'orange'],
+        ['pink', 'pink', 'pink', null],
+        ['orange', 'green', null, null],
+        ['cyan', 'yellow', 'yellow', 'yellow'],
+        ['silver', 'silver', 'silver', 'silver'],
+        ['blue', 'blue', 'blue', null]
+      ],
+      [
+        ['red', 'blue', 'green', 'yellow'],
+        ['yellow', 'red', 'blue', 'green'],
+        ['blue', 'green', 'yellow', 'red'],
+        ['green', 'yellow', 'red', 'blue'],
+        [],
+        []
+      ],
+      [
+        ['pink', 'orange', 'cyan', 'red'],
+        ['cyan', 'pink', 'red', 'orange'],
+        ['red', 'cyan', 'orange', 'pink'],
+        ['orange', 'red', 'pink', 'cyan'],
+        ['pink', 'cyan', 'green', 'blue'],
+        ['blue', 'green', 'cyan', 'pink'],
+        [],
+        []
+      ],
+      [
+        ['yellow', 'blue', 'pink', 'green'],
+        ['orange', 'red', 'yellow', 'blue'],
+        ['green', 'pink', 'orange', 'red'],
+        ['blue', 'yellow', 'green', 'pink'],
+        ['red', 'orange', 'blue', 'yellow'],
+        ['pink', 'green', 'red', 'orange'],
+        [],
+        []
+      ],
+      [
+        ['silver', 'cyan', 'pink', 'orange'],
+        ['red', 'blue', 'green', 'yellow'],
+        ['orange', 'silver', 'yellow', 'cyan'],
+        ['green', 'red', 'blue', 'pink'],
+        ['cyan', 'orange', 'silver', 'yellow'],
+        ['pink', 'green', 'red', 'blue'],
+        ['yellow', 'cyan', 'orange', 'silver'],
+        [],
+        []
+      ]
+    ];
+
+    // Motor de sonido de vidrio usando Web Audio API (sin archivos externos)
+    class GlassAudio {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      ensureContext() {
+        if (!this.enabled) return null;
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      }
+
+      // Golpe cristalino de vidrio (armónicos agudos + micro-ruido de impacto)
+      clink(baseFreq = 1650, intensity = 1) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const ratios = [1, 1.51, 2.34, 3.18];
+        const gains = [0.16, 0.09, 0.05, 0.025];
+
+        ratios.forEach((ratio, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          const jitter = 0.96 + Math.random() * 0.08;
+          osc.frequency.setValueAtTime(baseFreq * ratio * jitter, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * ratio * 0.985, now + 0.14);
+
+          const peak = gains[idx] * intensity;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14 + idx * 0.02);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        });
+
+        // Breve golpe seco de cristal al chocar
+        const bufferSize = Math.floor(ctx.sampleRate * 0.025);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(baseFreq * 2.1, now);
+        filter.Q.setValueAtTime(6, now);
+
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.14 * intensity, now);
+        nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(ctx.destination);
+        noise.start(now);
+      }
+
+      deny() {
+        this.clink(540, 0.55);
+      }
+
+      completeTube() {
+        this.clink(1480, 0.9);
+        setTimeout(() => this.clink(1980, 0.95), 75);
+      }
+
+      win() {
+        const notes = [1320, 1568, 1975, 2637];
+        notes.forEach((freq, i) => {
+          setTimeout(() => this.clink(freq, 0.9), i * 85);
+        });
+      }
+    }
+
+    const glassSound = new GlassAudio();
+
+    let levelIndex = 0;
+    let tubes = [];
+    let history = [];
+    let selectedTube = null;
+    let moves = 0;
+    let won = false;
+    let lastLandedTube = null;
+
+    const tubesArea = document.getElementById('tubesArea');
+    const levelSelect = document.getElementById('levelSelect');
+    const levelLabel = document.getElementById('levelLabel');
+    const movesLabel = document.getElementById('movesLabel');
+    const winBanner = document.getElementById('winBanner');
+    const soundBtn = document.getElementById('soundBtn');
+
+    function cloneTubes(arr) {
+      return arr.map(t => t.filter(Boolean));
+    }
+
+    function loadLevel(idx) {
+      levelIndex = ((idx % LEVELS.length) + LEVELS.length) % LEVELS.length;
+      levelSelect.value = String(levelIndex);
+      levelLabel.textContent = String(levelIndex + 1);
+      tubes = cloneTubes(LEVELS[levelIndex]);
+      history = [];
+      selectedTube = null;
+      moves = 0;
+      won = false;
+      lastLandedTube = null;
+      movesLabel.textContent = '0';
+      winBanner.classList.remove('active');
+      render();
+    }
+
+    function topColor(tube) {
+      return tube.length > 0 ? tube[tube.length - 1] : null;
+    }
+
+    function isTubeCompleted(tube) {
+      if (tube.length !== CAPACITY) return false;
+      const first = tube[0];
+      return tube.every(c => c === first);
+    }
+
+    function checkWin() {
+      const allSorted = tubes.every(tube => tube.length === 0 || isTubeCompleted(tube));
+      if (allSorted && !won) {
+        won = true;
+        selectedTube = null;
+        winBanner.classList.add('active');
+        glassSound.win();
+      }
+    }
+
+    function canMove(fromIdx, toIdx) {
+      if (fromIdx === toIdx) return false;
+      const src = tubes[fromIdx];
+      const dst = tubes[toIdx];
+      if (src.length === 0 || dst.length >= CAPACITY) return false;
+      const movingColor = topColor(src);
+      if (dst.length === 0) return true;
+      return topColor(dst) === movingColor;
+    }
+
+    function performMove(fromIdx, toIdx) {
+      history.push({ tubes: cloneTubes(tubes), moves });
+
+      const src = tubes[fromIdx];
+      const dst = tubes[toIdx];
+      const movingColor = topColor(src);
+      let movedCount = 0;
+
+      while (src.length > 0 && dst.length < CAPACITY && topColor(src) === movingColor) {
+        dst.push(src.pop());
+        movedCount++;
+      }
+
+      moves += 1;
+      movesLabel.textContent = String(moves);
+      selectedTube = null;
+      lastLandedTube = toIdx;
+
+      // Tono de vidrio más alto conforme más bolas hay en el tubo destino
+      const pitch = 1350 + dst.length * 220 + movedCount * 90;
+      glassSound.clink(pitch, 1.05);
+
+      if (isTubeCompleted(dst)) {
+        setTimeout(() => glassSound.completeTube(), 110);
+      }
+
+      render();
+      checkWin();
+    }
+
+    function shakeTube(idx) {
+      const el = tubesArea.children[idx]?.querySelector('.tube');
+      if (!el) return;
+      el.classList.remove('shake');
+      void el.offsetWidth;
+      el.classList.add('shake');
+    }
+
+    function handleTubeClick(idx) {
+      if (won) return;
+
+      if (selectedTube === null) {
+        if (tubes[idx].length === 0) {
+          glassSound.deny();
+          shakeTube(idx);
+          return;
+        }
+        selectedTube = idx;
+        glassSound.clink(1850, 0.8);
+        render();
+        return;
+      }
+
+      if (selectedTube === idx) {
+        selectedTube = null;
+        glassSound.clink(1250, 0.65);
+        render();
+        return;
+      }
+
+      if (canMove(selectedTube, idx)) {
+        performMove(selectedTube, idx);
+      } else {
+        // Si toca otro tubo con bola válida, cambia la selección; si no, marca rechazo
+        if (tubes[idx].length > 0 && topColor(tubes[idx]) === topColor(tubes[selectedTube]) && tubes[idx].length < CAPACITY) {
+          glassSound.deny();
+          shakeTube(idx);
+        } else if (tubes[idx].length > 0) {
+          selectedTube = idx;
+          glassSound.clink(1850, 0.8);
+          render();
+        } else {
+          glassSound.deny();
+          shakeTube(idx);
+        }
+      }
+    }
+
+    function render() {
+      tubesArea.innerHTML = '';
+
+      tubes.forEach((tube, tIdx) => {
+        const slot = document.createElement('div');
+        slot.className = 'tube-slot' + (selectedTube === tIdx ? ' selected' : '');
+
+        const tubeEl = document.createElement('div');
+        tubeEl.className = 'tube' + (isTubeCompleted(tube) ? ' completed' : '');
+
+        tube.forEach((color, bIdx) => {
+          const ball = document.createElement('div');
+          const isTop = bIdx === tube.length - 1;
+          const shouldBounce = lastLandedTube === tIdx && isTop;
+          ball.className = `ball c-${color}` + (isTop ? ' top-ball' : '') + (shouldBounce ? ' land' : '');
+          tubeEl.appendChild(ball);
+        });
+
+        slot.appendChild(tubeEl);
+        slot.addEventListener('click', () => handleTubeClick(tIdx));
+        tubesArea.appendChild(slot);
+      });
+
+      lastLandedTube = null;
+    }
+
+    levelSelect.addEventListener('change', () => loadLevel(Number(levelSelect.value)));
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      glassSound.clink(1200, 0.75);
+      loadLevel(levelIndex);
+    });
+
+    document.getElementById('undoBtn').addEventListener('click', () => {
+      if (won || history.length === 0) return;
+      const prev = history.pop();
+      tubes = cloneTubes(prev.tubes);
+      moves = prev.moves;
+      movesLabel.textContent = String(moves);
+      selectedTube = null;
+      glassSound.clink(1400, 0.7);
+      render();
+    });
+
+    soundBtn.addEventListener('click', () => {
+      glassSound.enabled = !glassSound.enabled;
+      soundBtn.textContent = glassSound.enabled ? '🔊 Vidrio' : '🔇 Silencio';
+      soundBtn.classList.toggle('sound-off', !glassSound.enabled);
+      if (glassSound.enabled) glassSound.clink(1750, 0.85);
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      loadLevel(levelIndex + 1);
+    });
+
+    loadLevel(0);
+  </script>
+</body>
+</html>
