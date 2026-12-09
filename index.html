@@ -207,13 +207,43 @@
     }
 
     .tube.completed {
-      border-color: rgba(134, 239, 172, 0.9);
+      border-color: rgba(134, 239, 172, 0.92);
       box-shadow:
         0 0 16px rgba(74, 222, 128, 0.35),
         inset 0 0 12px rgba(74, 222, 128, 0.2);
     }
 
-    /* Bola de cristal transparente */
+    /* Destello al completar un tubo */
+    .tube.flash {
+      animation: tubeFlash 0.55s ease-out;
+    }
+
+    @keyframes tubeFlash {
+      0%   { box-shadow: 0 0 0 rgba(255, 255, 255, 0), inset 0 0 0 rgba(255, 255, 255, 0); transform: scale(1); }
+      35%  { box-shadow: 0 0 28px rgba(255, 255, 255, 0.9), 0 0 42px rgba(134, 239, 172, 0.7), inset 0 0 22px rgba(255, 255, 255, 0.55); transform: scale(1.04); }
+      100% { box-shadow: 0 0 16px rgba(74, 222, 128, 0.35), inset 0 0 12px rgba(74, 222, 128, 0.2); transform: scale(1); }
+    }
+
+    .spark {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff, 0 0 14px var(--spark-color, #7dd3fc);
+      pointer-events: none;
+      z-index: 70;
+      transform: translate3d(var(--sx), var(--sy), 0) scale(1);
+      transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.48s ease-out;
+      opacity: 1;
+    }
+
+    .spark.burst {
+      transform: translate3d(calc(var(--sx) + var(--dx)), calc(var(--sy) + var(--dy)), 0) scale(0.15);
+      opacity: 0;
+    }
+
+    /* Canica de cristal transparente con núcleo brillante (estilo referencia) */
     .ball {
       width: 40px;
       height: 40px;
@@ -222,56 +252,45 @@
       flex-shrink: 0;
       z-index: 3;
       backdrop-filter: blur(2px);
-      border: 1.5px solid rgba(255, 255, 255, 0.68);
-      transition: transform 0.2s ease, opacity 0.1s ease, box-shadow 0.2s ease;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      transition: transform 0.2s ease, opacity 0.1s ease;
     }
 
     .ball.hidden-slot {
       opacity: 0;
     }
 
-    /* Reflejo especular de cristal */
+    /* Reflejo especular superior curvo */
     .ball::before {
       content: "";
       position: absolute;
       top: 4px;
       left: 7px;
-      width: 15px;
-      height: 9px;
+      width: 16px;
+      height: 8px;
       border-radius: 50%;
-      transform: rotate(-30deg);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.15) 100%);
+      transform: rotate(-26deg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.12) 100%);
       pointer-events: none;
     }
 
-    /* Caústica / rebote de luz en la base del cristal */
+    /* Refracción luminosa inferior */
     .ball::after {
       content: "";
       position: absolute;
       bottom: 4px;
-      right: 7px;
-      width: 12px;
+      left: 50%;
+      width: 18px;
       height: 6px;
+      transform: translateX(-50%);
       border-radius: 50%;
-      transform: rotate(-20deg);
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 85%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 85%);
       pointer-events: none;
     }
 
     .tube-slot.selected .ball.top-ball {
       transform: translateY(-28px) scale(1.05);
       z-index: 10;
-    }
-
-    /* Rebote y destello cristalino al aterrizar */
-    .ball.land {
-      animation: crystalLand 0.26s cubic-bezier(0.24, 1, 0.36, 1.25);
-    }
-
-    @keyframes crystalLand {
-      0%   { transform: translateY(-10px) scale(1.06); filter: brightness(1.35); }
-      60%  { transform: translateY(2px) scaleY(0.93) scaleX(1.06); filter: brightness(1.15); }
-      100% { transform: translateY(0) scale(1); filter: brightness(1); }
     }
 
     .moving-ball {
@@ -284,7 +303,7 @@
       left: 0;
       top: 0;
       backdrop-filter: blur(2px);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
       transform: translate3d(var(--x0), var(--y0), 0);
       transition: transform 0.34s cubic-bezier(0.25, 0.85, 0.35, 1);
     }
@@ -294,11 +313,23 @@
       position: absolute;
       top: 4px;
       left: 7px;
-      width: 15px;
-      height: 9px;
+      width: 16px;
+      height: 8px;
       border-radius: 50%;
-      transform: rotate(-30deg);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.15) 100%);
+      transform: rotate(-26deg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.12) 100%);
+    }
+
+    .moving-ball::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 18px;
+      height: 6px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 85%);
     }
 
     .moving-ball.active {
@@ -315,45 +346,53 @@
       75%      { transform: translateX(5px); }
     }
 
-    /* Colores en cristal transparente */
+    /* Colores tipo canica de cristal con núcleo intenso y borde translúcido */
     .c-cyan {
-      background: radial-gradient(circle at 30% 26%, rgba(224, 242, 254, 0.72) 0%, rgba(56, 189, 248, 0.44) 55%, rgba(2, 132, 199, 0.62) 100%);
-      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.38), inset 0 -5px 9px rgba(3, 105, 161, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(125, 211, 252, 0.92) 0%, rgba(14, 165, 233, 0.52) 48%, rgba(3, 105, 161, 0.25) 78%, rgba(186, 230, 253, 0.55) 100%);
+      box-shadow: 0 5px 12px rgba(14, 165, 233, 0.42), inset 0 -6px 10px rgba(2, 132, 199, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
     }
 
     .c-red {
-      background: radial-gradient(circle at 30% 26%, rgba(254, 226, 226, 0.72) 0%, rgba(248, 113, 113, 0.45) 55%, rgba(220, 38, 38, 0.64) 100%);
-      box-shadow: 0 5px 12px rgba(220, 38, 38, 0.36), inset 0 -5px 9px rgba(153, 27, 27, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(248, 113, 113, 0.95) 0%, rgba(220, 38, 38, 0.56) 50%, rgba(153, 27, 27, 0.28) 78%, rgba(254, 202, 202, 0.55) 100%);
+      box-shadow: 0 5px 12px rgba(220, 38, 38, 0.42), inset 0 -6px 10px rgba(153, 27, 27, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
     }
 
     .c-green {
-      background: radial-gradient(circle at 30% 26%, rgba(236, 252, 203, 0.72) 0%, rgba(163, 230, 53, 0.44) 55%, rgba(101, 163, 13, 0.64) 100%);
-      box-shadow: 0 5px 12px rgba(101, 163, 13, 0.36), inset 0 -5px 9px rgba(54, 83, 20, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(52, 211, 153, 0.92) 0%, rgba(5, 150, 105, 0.56) 50%, rgba(6, 95, 70, 0.28) 78%, rgba(167, 243, 208, 0.55) 100%);
+      box-shadow: 0 5px 12px rgba(16, 185, 129, 0.4), inset 0 -6px 10px rgba(6, 95, 70, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
     }
 
     .c-orange {
-      background: radial-gradient(circle at 30% 26%, rgba(255, 237, 213, 0.72) 0%, rgba(251, 146, 60, 0.46) 55%, rgba(234, 88, 12, 0.65) 100%);
-      box-shadow: 0 5px 12px rgba(234, 88, 12, 0.36), inset 0 -5px 9px rgba(154, 52, 18, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(251, 146, 60, 0.95) 0%, rgba(234, 88, 12, 0.56) 50%, rgba(154, 52, 18, 0.28) 78%, rgba(254, 215, 170, 0.55) 100%);
+      box-shadow: 0 5px 12px rgba(234, 88, 12, 0.42), inset 0 -6px 10px rgba(154, 52, 18, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
     }
 
     .c-pink {
-      background: radial-gradient(circle at 30% 26%, rgba(252, 231, 243, 0.74) 0%, rgba(244, 114, 182, 0.46) 55%, rgba(219, 39, 119, 0.64) 100%);
-      box-shadow: 0 5px 12px rgba(219, 39, 119, 0.36), inset 0 -5px 9px rgba(157, 23, 77, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(232, 121, 249, 0.92) 0%, rgba(162, 28, 175, 0.56) 50%, rgba(112, 26, 117, 0.28) 78%, rgba(245, 208, 254, 0.55) 100%);
+      box-shadow: 0 5px 12px rgba(192, 38, 211, 0.42), inset 0 -6px 10px rgba(112, 26, 117, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
     }
 
     .c-yellow {
-      background: radial-gradient(circle at 30% 26%, rgba(254, 249, 195, 0.74) 0%, rgba(250, 204, 21, 0.46) 55%, rgba(202, 138, 4, 0.64) 100%);
-      box-shadow: 0 5px 12px rgba(202, 138, 4, 0.36), inset 0 -5px 9px rgba(133, 77, 14, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(253, 224, 71, 0.96) 0%, rgba(202, 138, 4, 0.54) 50%, rgba(133, 77, 14, 0.26) 78%, rgba(254, 240, 138, 0.6) 100%);
+      box-shadow: 0 5px 12px rgba(234, 179, 8, 0.4), inset 0 -6px 10px rgba(133, 77, 14, 0.62), inset 0 4px 8px rgba(255, 255, 255, 0.7);
     }
 
     .c-blue {
-      background: radial-gradient(circle at 30% 26%, rgba(219, 234, 254, 0.72) 0%, rgba(96, 165, 250, 0.45) 55%, rgba(37, 99, 235, 0.65) 100%);
-      box-shadow: 0 5px 12px rgba(37, 99, 235, 0.38), inset 0 -5px 9px rgba(30, 64, 175, 0.65), inset 0 3px 6px rgba(255, 255, 255, 0.55);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(96, 165, 250, 0.94) 0%, rgba(37, 99, 235, 0.58) 50%, rgba(30, 58, 138, 0.28) 78%, rgba(191, 219, 254, 0.55) 100%);
+      box-shadow: 0 5px 12px rgba(37, 99, 235, 0.44), inset 0 -6px 10px rgba(30, 58, 138, 0.65), inset 0 4px 8px rgba(255, 255, 255, 0.65);
     }
 
     .c-silver {
-      background: radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.78) 0%, rgba(203, 213, 225, 0.44) 55%, rgba(100, 116, 139, 0.62) 100%);
-      box-shadow: 0 5px 12px rgba(148, 163, 184, 0.32), inset 0 -5px 9px rgba(51, 65, 85, 0.6), inset 0 3px 6px rgba(255, 255, 255, 0.6);
+      background:
+        radial-gradient(circle at 52% 48%, rgba(226, 232, 240, 0.92) 0%, rgba(100, 116, 139, 0.52) 50%, rgba(51, 65, 85, 0.25) 78%, rgba(248, 250, 252, 0.62) 100%);
+      box-shadow: 0 5px 12px rgba(148, 163, 184, 0.36), inset 0 -6px 10px rgba(51, 65, 85, 0.6), inset 0 4px 8px rgba(255, 255, 255, 0.68);
     }
 
     .win-banner {
@@ -418,6 +457,17 @@
 
   <script>
     const CAPACITY = 4;
+
+    const COLOR_GLOW = {
+      cyan: '#7dd3fc',
+      red: '#fca5a5',
+      green: '#6ee7b7',
+      orange: '#fdba74',
+      pink: '#f0abfc',
+      yellow: '#fde047',
+      blue: '#93c5fd',
+      silver: '#e2e8f0'
+    };
 
     const LEVELS = [
       [
@@ -491,7 +541,6 @@
         return this.ctx;
       }
 
-      // Sonido cristalino de vidrio golpeando (armónicos agudos puros + golpe breve de cristal)
       clink(baseFreq = 1850, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
@@ -565,7 +614,6 @@
     let moves = 0;
     let won = false;
     let isAnimating = false;
-    let lastLandedTube = null;
     let hiddenDestinationSlot = null;
 
     const tubesArea = document.getElementById('tubesArea');
@@ -589,7 +637,6 @@
       moves = 0;
       won = false;
       isAnimating = false;
-      lastLandedTube = null;
       hiddenDestinationSlot = null;
       movesLabel.textContent = '0';
       winBanner.classList.remove('active');
@@ -604,6 +651,42 @@
       if (tube.length !== CAPACITY) return false;
       const first = tube[0];
       return tube.every(c => c === first);
+    }
+
+    // Destello y chispas ligeras al completar un tubo
+    function triggerTubeFlash(tubeIdx, color) {
+      const tubeEl = tubesArea.children[tubeIdx]?.querySelector('.tube');
+      if (!tubeEl) return;
+
+      tubeEl.classList.remove('flash');
+      void tubeEl.offsetWidth;
+      tubeEl.classList.add('flash');
+
+      const rect = tubeEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height * 0.45;
+      const glow = COLOR_GLOW[color] || '#7dd3fc';
+
+      for (let i = 0; i < 8; i++) {
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.35;
+        const dist = 24 + Math.random() * 18;
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        spark.style.setProperty('--sx', `${cx - 3}px`);
+        spark.style.setProperty('--sy', `${cy - 3}px`);
+        spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        spark.style.setProperty('--spark-color', glow);
+        document.body.appendChild(spark);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            spark.classList.add('burst');
+          });
+        });
+
+        setTimeout(() => spark.remove(), 500);
+      }
     }
 
     function checkWin() {
@@ -687,9 +770,12 @@
           moves += 1;
           movesLabel.textContent = String(moves);
           hiddenDestinationSlot = null;
-          lastLandedTube = toIdx;
           isAnimating = false;
           render();
+          if (isTubeCompleted(dst)) {
+            triggerTubeFlash(toIdx, movingColor);
+            glassSound.completeTube();
+          }
           checkWin();
           return;
         }
@@ -702,12 +788,8 @@
 
         slideBall(color, startX, startY, toIdx, destIndex, () => {
           hiddenDestinationSlot = null;
-          lastLandedTube = toIdx;
           const pitch = 1520 + dst.length * 230 + step * 95;
           glassSound.clink(pitch, 1.1);
-          if (isTubeCompleted(dst)) {
-            setTimeout(() => glassSound.completeTube(), 85);
-          }
           render();
           step += 1;
           nextBall();
@@ -777,7 +859,6 @@
         tube.forEach((color, bIdx) => {
           const ball = document.createElement('div');
           const isTop = bIdx === tube.length - 1;
-          const shouldBounce = lastLandedTube === tIdx && isTop;
           const isHidden = hiddenDestinationSlot &&
             hiddenDestinationSlot.tubeIdx === tIdx &&
             hiddenDestinationSlot.slotIdx === bIdx;
@@ -785,7 +866,6 @@
           ball.className =
             `ball c-${color}` +
             (isTop ? ' top-ball' : '') +
-            (shouldBounce ? ' land' : '') +
             (isHidden ? ' hidden-slot' : '');
           tubeEl.appendChild(ball);
         });
@@ -794,8 +874,6 @@
         slot.addEventListener('click', () => handleTubeClick(tIdx));
         tubesArea.appendChild(slot);
       });
-
-      lastLandedTube = null;
     }
 
     levelSelect.addEventListener('change', () => loadLevel(Number(levelSelect.value)));
