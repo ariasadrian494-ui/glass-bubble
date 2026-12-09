@@ -110,6 +110,18 @@
       overflow-x: hidden;
     }
 
+    body.screen-shake {
+      animation: screenImpact 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes screenImpact {
+      0%   { transform: translate3d(0, 0, 0); }
+      20%  { transform: translate3d(-4px, 3px, 0); }
+      45%  { transform: translate3d(4px, -3px, 0); }
+      70%  { transform: translate3d(-2px, -2px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
     .start-screen {
       position: fixed;
       inset: 0;
@@ -145,6 +157,12 @@
       text-align: center;
       gap: 16px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transform: translateY(0) scale(1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .start-screen.hidden .start-card {
+      transform: translateY(10px) scale(0.97);
     }
 
     .studio-badge {
@@ -297,6 +315,7 @@
       flex-wrap: wrap;
       backdrop-filter: blur(10px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .top-bar.boss-bar {
@@ -440,6 +459,7 @@
       font-weight: 700;
       color: #fef08a;
       text-align: center;
+      animation: fadeSlideIn 0.22s ease;
     }
 
     .boss-objective.active {
@@ -456,6 +476,7 @@
       line-height: 1.45;
       color: #e2e8f0;
       backdrop-filter: blur(10px);
+      animation: fadeSlideIn 0.2s ease;
     }
 
     .help-box.active {
@@ -464,6 +485,11 @@
 
     .help-box strong {
       color: #7dd3fc;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     .tubes-area {
@@ -479,6 +505,7 @@
       align-items: flex-end;
       position: relative;
       box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .tubes-area.boss-arena {
@@ -493,6 +520,13 @@
       gap: 6px;
       cursor: pointer;
       position: relative;
+      animation: tubeEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--t-idx, 0) * 26ms);
+    }
+
+    @keyframes tubeEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .tube-slot.hint-from .tube,
@@ -679,6 +713,26 @@
       transition: transform 0.2s ease, opacity 0.1s ease;
     }
 
+    .ball.frozen::after {
+      content: "❄️" attr(data-ice);
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      background:
+        radial-gradient(circle at 30% 28%, rgba(224, 242, 254, 0.72), rgba(56, 189, 248, 0.34) 70%, rgba(186, 230, 253, 0.65));
+      border: 1.5px solid rgba(224, 242, 254, 0.9);
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.75);
+      z-index: 5;
+      pointer-events: none;
+    }
+
     .ball.hidden-slot {
       opacity: 0;
     }
@@ -757,7 +811,7 @@
       background: rgba(255, 255, 255, 0.72);
       pointer-events: none;
     }
-    body[data-mat="glass"] .ball::after,
+    body[data-mat="glass"] .ball:not(.frozen)::after,
     body[data-mat="glass"] .moving-ball::after {
       content: "";
       position: absolute;
@@ -789,7 +843,7 @@
       background: rgba(255, 255, 255, 0.34);
       pointer-events: none;
     }
-    body[data-mat="rubber"] .ball::after,
+    body[data-mat="rubber"] .ball:not(.frozen)::after,
     body[data-mat="rubber"] .moving-ball::after {
       content: "";
       position: absolute;
@@ -817,7 +871,7 @@
       background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.08) 100%);
       pointer-events: none;
     }
-    body[data-mat="jelly"] .ball::after,
+    body[data-mat="jelly"] .ball:not(.frozen)::after,
     body[data-mat="jelly"] .moving-ball::after {
       content: "";
       position: absolute;
@@ -902,6 +956,7 @@
       align-items: center;
       gap: 10px;
       backdrop-filter: blur(10px);
+      animation: fadeSlideIn 0.24s ease;
     }
 
     .deadlock-banner {
@@ -965,10 +1020,13 @@
       padding: 14px;
       background: rgba(5, 7, 15, 0.86);
       backdrop-filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.22s ease;
     }
 
     .modal-backdrop.active {
       display: flex;
+      opacity: 1;
     }
 
     .modal-card {
@@ -984,6 +1042,12 @@
       flex-direction: column;
       gap: 14px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .modal-header {
@@ -1076,6 +1140,19 @@
     .theme-chip.active {
       border-color: #86efac;
       background: rgba(34, 197, 94, 0.22);
+    }
+
+    .badges-summary {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.76rem;
+      color: #e0f2fe;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .badges-list {
@@ -1202,7 +1279,7 @@
       <button id="buyExtraTubeBtn" type="button">🧪 +1 Tubo ($120)</button>
       <button id="buyHintBtn" type="button">💡 Pista ($40)</button>
       <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/30)</button>
-      <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/6)</button>
+      <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/7)</button>
     </div>
 
     <div id="bossObjective" class="boss-objective"></div>
@@ -1212,7 +1289,7 @@
     </div>
 
     <div id="helpBox" class="help-box">
-      <strong>Economía y Comodines:</strong> Cada nivel paga según tu desempeño (3★ ≈ 5 niveles para un tubo extra, 2★ ≈ 7–8 niveles, 1★ ≈ 10 niveles). Compra <strong>🧪 +1 Tubo ($120)</strong> (1 por nivel) o <strong>💡 Pista ($40)</strong>.<br />
+      <strong>Mecánicas y Economía:</strong> Cada nivel paga según estrellas (3★ ≈ 5 niveles para un tubo extra de <code>$120</code>, 2★ ≈ 7–8, 1★ ≈ 10; <code>💡 Pista</code> cuesta <code>$40</code>). Las bolitas <strong>❄️ congeladas</strong> se descongelan tras 2 movimientos, y en <strong>⏱ Reloj</strong> cada tubo completo suma <strong>+4s</strong>.<br />
       <strong>Atajos:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar · <strong>N</strong> siguiente al ganar · <strong>M</strong> modo reloj.
     </div>
 
@@ -1263,13 +1340,14 @@
     </div>
   </div>
 
-  <!-- MODAL LOGROS -->
+  <!-- MODAL LOGROS Y ESTADÍSTICAS -->
   <div id="badgesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Logros">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">🏅 Logros del Jugador</div>
+        <div class="modal-title">🏅 Logros y Estadísticas</div>
         <button id="closeBadgesBtn" type="button" style="padding:6px 10px;">✕</button>
       </div>
+      <div id="badgesSummary" class="badges-summary"></div>
       <div id="badgesList" class="badges-list"></div>
     </div>
   </div>
@@ -1283,7 +1361,8 @@
     const COST_EXTRA_TUBE = 120;
     const COST_HINT = 40;
     const PUZZLE_CASH_REWARD = 60;
-    const STORAGE_KEY = 'glass_ball_sort_records_v10_tight_economy';
+    const TIMED_TUBE_BONUS_SEC = 4;
+    const STORAGE_KEY = 'glass_ball_sort_records_v11_complete';
 
     const ALL_COLORS = [
       'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
@@ -1313,6 +1392,7 @@
       { id: 'first_win',    name: '🌟 Primer Paso',      desc: 'Completa tu primer nivel.' },
       { id: 'boss_slayer',  name: '👑 Cazajefes',        desc: 'Derrota un nivel de JEFE (cada 10 niveles).' },
       { id: 'combo_master', name: '🔥 Racha Encendida',  desc: 'Alcanza una racha de x4 o mayor.' },
+      { id: 'combo_legend', name: '⚡ Racha Legendaria', desc: 'Alcanza una racha de x6 o mayor.' },
       { id: 'puzzle_maker', name: '🧩 Arquitecto',       desc: 'Arma por completo tu primer rompecabezas.' },
       { id: 'three_stars',  name: '★★★ Precisión',       desc: 'Consigue 3 estrellas en cualquier nivel.' },
       { id: 'veteran_15', name: '🚀 Camino Avanzado',  desc: 'Desbloquea el nivel 15 o superior.' }
@@ -1350,18 +1430,18 @@
       const seconds = Math.round(colors * (boss ? 17 : 13) + 15);
       const sealedTubesCount = boss ? Math.min(2, 1 + Math.floor(bossIndex / 6)) : 0;
       const requiredCompletedToUnseal = boss ? 1 : 0;
+      const frozenBallsCount = (n >= 4 || boss)
+        ? Math.min(3, (boss ? 2 : 1) + Math.floor(n / 25))
+        : 0;
 
       return {
         colors, totalTubes, boss, scrambleIntensity,
-        targetMoves, seconds, sealedTubesCount, requiredCompletedToUnseal
+        targetMoves, seconds, sealedTubesCount, requiredCompletedToUnseal,
+        frozenBallsCount
       };
     }
 
     function getRewardForStars(stars, isBoss) {
-      // Con COST_EXTRA_TUBE = 120:
-      // 3 estrellas en nivel normal = $25 -> 5 niveles ($125)
-      // 2 estrellas en nivel normal = $18 -> 7 niveles ($126)
-      // 1 estrella en nivel normal  = $12 -> 10 niveles ($120)
       if (isBoss) {
         if (stars === 3) return 65;
         if (stars === 2) return 48;
@@ -1425,7 +1505,8 @@
             money: typeof parsed.money === 'number' ? Math.max(0, parsed.money) : 20,
             puzzles: parsed.puzzles && typeof parsed.puzzles === 'object' ? parsed.puzzles : {},
             theme: typeof parsed.theme === 'string' ? parsed.theme : 'default',
-            badges: Array.isArray(parsed.badges) ? parsed.badges : []
+            badges: Array.isArray(parsed.badges) ? parsed.badges : [],
+            bestStreakEver: typeof parsed.bestStreakEver === 'number' ? Math.max(0, parsed.bestStreakEver) : 0
           };
         }
       } catch {}
@@ -1435,7 +1516,8 @@
         money: 20,
         puzzles: {},
         theme: 'default',
-        badges: []
+        badges: [],
+        bestStreakEver: 0
       };
     }
 
@@ -1447,7 +1529,8 @@
           money,
           puzzles,
           theme: activeTheme,
-          badges: unlockedBadges
+          badges: unlockedBadges,
+          bestStreakEver
         }));
       } catch {}
     }
@@ -1508,6 +1591,50 @@
       return tubes;
     }
 
+    function createFrozenMapForLevel(levelIdx, tubesArr, spec) {
+      const map = {};
+      if (spec.frozenBallsCount <= 0) return map;
+      const candidates = [];
+      tubesArr.forEach((tube, tIdx) => {
+        tube.forEach((_, bIdx) => {
+          candidates.push(`${tIdx}:${bIdx}`);
+        });
+      });
+      const rng = createSeededRng((levelIdx + 1) * 55001 + 17);
+      for (let i = candidates.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+      }
+      const count = Math.min(spec.frozenBallsCount, candidates.length);
+      for (let k = 0; k < count; k++) {
+        map[candidates[k]] = 2;
+      }
+      return map;
+    }
+
+    function cloneFrozenMap(fm) {
+      return { ...fm };
+    }
+
+    function getTopBallIce(tIdx) {
+      const tube = tubes[tIdx];
+      if (!tube || tube.length === 0) return 0;
+      const key = `${tIdx}:${tube.length - 1}`;
+      return frozenBalls[key] || 0;
+    }
+
+    function decrementFrozenBalls() {
+      let changed = false;
+      for (const key of Object.keys(frozenBalls)) {
+        if (frozenBalls[key] > 0) {
+          frozenBalls[key] -= 1;
+          if (frozenBalls[key] <= 0) delete frozenBalls[key];
+          changed = true;
+        }
+      }
+      return changed;
+    }
+
     function renderArtToCanvas(canvas, puzzleIndex) {
       const w = canvas.width;
       const h = canvas.height;
@@ -1560,6 +1687,10 @@
     function getUnlockedPuzzleCount() {
       const completedLevels = Object.keys(records).length;
       return Math.min(TOTAL_PUZZLES, Math.floor(completedLevels / 5));
+    }
+
+    function getSolvedPuzzleCount() {
+      return Object.values(puzzles).filter(p => p && p.solved).length;
     }
 
     function ensurePuzzleEntry(pIdx) {
@@ -1714,6 +1845,7 @@
     let puzzles = initialState.puzzles;
     let activeTheme = initialState.theme;
     let unlockedBadges = initialState.badges;
+    let bestStreakEver = initialState.bestStreakEver;
 
     let levelIndex = Math.min(unlockedIndex, TOTAL_LEVELS - 1);
     let gameMode = 'normal';
@@ -1723,6 +1855,7 @@
 
     let tubes = [];
     let sealedTubes = new Set();
+    let frozenBalls = {};
     let history = [];
     let selectedTube = null;
     let moves = 0;
@@ -1771,6 +1904,13 @@
     const albumCountLabel = document.getElementById('albumCountLabel');
     const badgesCountLabel = document.getElementById('badgesCountLabel');
 
+    function triggerScreenShake() {
+      document.body.classList.remove('screen-shake');
+      void document.body.offsetWidth;
+      document.body.classList.add('screen-shake');
+      setTimeout(() => document.body.classList.remove('screen-shake'), 380);
+    }
+
     function unlockBadge(id) {
       if (!unlockedBadges.includes(id)) {
         unlockedBadges.push(id);
@@ -1781,11 +1921,12 @@
 
     function evaluateBadges() {
       if (Object.keys(records).length >= 1) unlockBadge('first_win');
-      if (maxStreakInRun >= 4) unlockBadge('combo_master');
+      if (maxStreakInRun >= 4 || bestStreakEver >= 4) unlockBadge('combo_master');
+      if (maxStreakInRun >= 6 || bestStreakEver >= 6) unlockBadge('combo_legend');
       if (unlockedIndex >= 14) unlockBadge('veteran_15');
       if (Object.values(records).some(r => r && r.stars === 3)) unlockBadge('three_stars');
       if (Object.keys(records).some(k => isBossLevel(Number(k)))) unlockBadge('boss_slayer');
-      if (Object.values(puzzles).some(p => p && p.solved)) unlockBadge('puzzle_maker');
+      if (getSolvedPuzzleCount() >= 1) unlockBadge('puzzle_maker');
     }
 
     function updateHudCounters() {
@@ -1878,6 +2019,7 @@
       if (completedCount >= needed) {
         unsealAllBossTubes();
         bossObjective.textContent = '🔓 ¡Sello del JEFE roto! Todos los tubos están libres.';
+        triggerScreenShake();
       } else {
         bossObjective.textContent = `👑 Reto de JEFE: completa ${needed} tubo para romper el sello (⛓️) en ${sealedTubes.size} tubo(s).`;
       }
@@ -1955,6 +2097,7 @@
     function canMove(fromIdx, toIdx) {
       if (fromIdx === toIdx) return false;
       if (sealedTubes.has(fromIdx) || sealedTubes.has(toIdx)) return false;
+      if (getTopBallIce(fromIdx) > 0) return false;
       const src = tubes[fromIdx];
       const dst = tubes[toIdx];
       if (src.length === 0 || isTubeCompleted(src)) return false;
@@ -1966,14 +2109,14 @@
 
     function findHintMove() {
       for (let i = 0; i < tubes.length; i++) {
-        if (sealedTubes.has(i) || tubes[i].length === 0 || isTubeCompleted(tubes[i])) continue;
+        if (sealedTubes.has(i) || getTopBallIce(i) > 0 || tubes[i].length === 0 || isTubeCompleted(tubes[i])) continue;
         for (let j = 0; j < tubes.length; j++) {
           if (i === j || sealedTubes.has(j) || tubes[j].length === 0) continue;
           if (canMove(i, j)) return [i, j];
         }
       }
       for (let i = 0; i < tubes.length; i++) {
-        if (sealedTubes.has(i) || tubes[i].length === 0 || isTubeCompleted(tubes[i])) continue;
+        if (sealedTubes.has(i) || getTopBallIce(i) > 0 || tubes[i].length === 0 || isTubeCompleted(tubes[i])) continue;
         for (let j = 0; j < tubes.length; j++) {
           if (canMove(i, j)) return [i, j];
         }
@@ -2014,6 +2157,7 @@
       levelLabel.textContent = String(levelIndex + 1);
       tubes = buildScrambledLevel(levelIndex);
       sealedTubes = new Set();
+      frozenBalls = createFrozenMapForLevel(levelIndex, tubes, spec);
 
       if (spec.boss && spec.sealedTubesCount > 0) {
         const candidates = [];
@@ -2090,7 +2234,8 @@
 
     function triggerWinParticles() {
       const areaRect = tubesArea.getBoundingClientRect();
-      const count = isBossLevel(levelIndex) ? 44 : 28;
+      const solvedCount = getSolvedPuzzleCount();
+      const count = (isBossLevel(levelIndex) ? 44 : 28) + solvedCount * 4;
 
       for (let i = 0; i < count; i++) {
         setTimeout(() => {
@@ -2119,7 +2264,7 @@
           });
 
           setTimeout(() => particle.remove(), 880);
-        }, i * 20);
+        }, i * 18);
       }
     }
 
@@ -2171,6 +2316,7 @@
           `Ganaste +$${earnedCash} 🪙 · Movs: ${moves} (Meta ★★★: ${spec.targetMoves})${modeExtra}${unlockNote}${bonusNote}` +
           (isNewBest ? ' · ¡Nuevo récord!' : '');
         winBanner.classList.add('active');
+        triggerScreenShake();
         triggerWinParticles();
         sound.win();
       }
@@ -2226,7 +2372,9 @@
         tubes: cloneTubes(tubes),
         moves,
         streak,
-        sealedTubes: new Set(sealedTubes)
+        sealedTubes: new Set(sealedTubes),
+        frozenBalls: cloneFrozenMap(frozenBalls),
+        remainingSeconds
       });
 
       const src = tubes[fromIdx];
@@ -2236,6 +2384,9 @@
 
       const batch = [];
       while (src.length > 0 && dst.length + batch.length < CAPACITY && topColor(src) === movingColor) {
+        const popIdx = src.length - 1;
+        const fKey = `${fromIdx}:${popIdx}`;
+        if (frozenBalls[fKey]) delete frozenBalls[fKey];
         batch.push(src.pop());
       }
 
@@ -2252,16 +2403,25 @@
         if (step >= batch.length) {
           moves += 1;
           movesLabel.textContent = String(moves);
+          decrementFrozenBalls();
 
           const completedNow = isTubeCompleted(dst);
           if (completedNow || joinedSameColor) {
             streak += 1;
             if (streak > maxStreakInRun) maxStreakInRun = streak;
+            if (streak > bestStreakEver) bestStreakEver = streak;
             if (streak >= 4) unlockBadge('combo_master');
+            if (streak >= 6) unlockBadge('combo_legend');
+            saveProgressState();
           } else {
             streak = 0;
           }
           updateStreakUi();
+
+          if (completedNow && gameMode === 'timed' && !won && !timedOut) {
+            remainingSeconds += TIMED_TUBE_BONUS_SEC;
+            renderTimerDisplay();
+          }
 
           hiddenDestinationSlot = null;
           isAnimating = false;
@@ -2317,7 +2477,7 @@
       }
 
       if (selectedTube === null) {
-        if (tubes[idx].length === 0 || isTubeCompleted(tubes[idx])) {
+        if (tubes[idx].length === 0 || isTubeCompleted(tubes[idx]) || getTopBallIce(idx) > 0) {
           sound.deny();
           shakeTube(idx);
           return;
@@ -2338,7 +2498,7 @@
       if (canMove(selectedTube, idx)) {
         performMove(selectedTube, idx);
       } else {
-        if (tubes[idx].length > 0 && !isTubeCompleted(tubes[idx]) && !sealedTubes.has(idx)) {
+        if (tubes[idx].length > 0 && !isTubeCompleted(tubes[idx]) && !sealedTubes.has(idx) && getTopBallIce(idx) === 0) {
           selectedTube = idx;
           sound.select();
           render();
@@ -2362,6 +2522,7 @@
         const isHintTo = hintPair && hintPair[1] === tIdx;
 
         const slot = document.createElement('div');
+        slot.style.setProperty('--t-idx', String(tIdx));
         slot.className =
           'tube-slot' +
           (selectedTube === tIdx && !isAnimating ? ' selected' : '') +
@@ -2395,12 +2556,17 @@
           const justLanded = lastLandedSlot &&
             lastLandedSlot.tubeIdx === tIdx &&
             lastLandedSlot.slotIdx === bIdx;
+          const iceVal = frozenBalls[`${tIdx}:${bIdx}`] || 0;
 
           ball.className =
             `ball c-${color}` +
             (isTop ? ' top-ball' : '') +
             (isHidden ? ' hidden-slot' : '') +
-            (justLanded ? ` ${landClass}` : '');
+            (justLanded ? ` ${landClass}` : '') +
+            (iceVal > 0 ? ' frozen' : '');
+          if (iceVal > 0) {
+            ball.setAttribute('data-ice', String(iceVal));
+          }
           tubeEl.appendChild(ball);
         });
 
@@ -2419,6 +2585,11 @@
       moves = prev.moves;
       streak = prev.streak || 0;
       sealedTubes = prev.sealedTubes ? new Set(prev.sealedTubes) : new Set();
+      frozenBalls = prev.frozenBalls ? cloneFrozenMap(prev.frozenBalls) : {};
+      if (typeof prev.remainingSeconds === 'number') {
+        remainingSeconds = prev.remainingSeconds;
+        renderTimerDisplay();
+      }
       hintPair = null;
       movesLabel.textContent = String(moves);
       selectedTube = null;
@@ -2578,7 +2749,7 @@
     }
 
     function renderThemeSelector() {
-      const completedPuzzlesCount = Object.values(puzzles).filter(p => p && p.solved).length;
+      const completedPuzzlesCount = getSolvedPuzzleCount();
       themeSelector.innerHTML = '';
       THEMES.forEach(t => {
         const unlocked = completedPuzzlesCount >= t.unlockCount;
@@ -2634,10 +2805,19 @@
     });
 
     const badgesModal = document.getElementById('badgesModal');
+    const badgesSummary = document.getElementById('badgesSummary');
     const badgesList = document.getElementById('badgesList');
 
     function renderBadgesModal() {
       evaluateBadges();
+      const clearedCount = Object.keys(records).length;
+      const totalStars = Object.values(records).reduce((acc, r) => acc + (r?.stars || 0), 0);
+      badgesSummary.innerHTML = `
+        <span>Niveles ganados: <strong>${clearedCount}</strong></span>
+        <span>Estrellas: <strong>${totalStars}</strong></span>
+        <span>Mejor racha: <strong>x${Math.max(1, bestStreakEver)}</strong></span>
+        <span>Láminas armadas: <strong>${getSolvedPuzzleCount()}/30</strong></span>
+      `;
       badgesList.innerHTML = '';
       BADGES_DEF.forEach(b => {
         const isUnlocked = unlockedBadges.includes(b.id);
