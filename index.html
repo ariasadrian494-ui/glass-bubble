@@ -67,7 +67,7 @@
       --bg-1: #082f49;
       --bg-2: #040b14;
       --amb-1: rgba(34, 211, 238, 0.3);
-      --amb-2: rgba(244, 114, 182, 0.22);
+      --amb-2: rgba(244, 114, 282, 0.22);
     }
 
     body[data-theme="sunset"] {
@@ -520,8 +520,11 @@
       gap: 6px;
       cursor: pointer;
       position: relative;
-      animation: tubeEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--t-idx, 0) * 26ms);
+    }
+
+    .tube-slot.level-enter {
+      animation: tubeEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--t-idx, 0) * 24ms);
     }
 
     @keyframes tubeEnter {
@@ -595,7 +598,7 @@
         0 10px 22px rgba(0, 0, 0, 0.6),
         inset 0 0 10px rgba(255, 255, 255, 0.14),
         inset 3px 0 6px rgba(255, 255, 255, 0.2);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
     .tube.boss-sealed {
@@ -632,9 +635,9 @@
     .tube-slot.selected .tube {
       border-color: #7dd3fc;
       box-shadow:
-        0 12px 26px rgba(56, 189, 248, 0.32),
-        0 0 12px rgba(56, 189, 248, 0.4),
-        inset 0 0 12px rgba(125, 211, 252, 0.22);
+        0 10px 22px rgba(56, 189, 248, 0.28),
+        0 0 10px rgba(56, 189, 248, 0.35),
+        inset 0 0 10px rgba(125, 211, 252, 0.18);
     }
 
     .tube.completed {
@@ -710,7 +713,7 @@
       position: relative;
       flex-shrink: 0;
       z-index: 3;
-      transition: transform 0.2s ease, opacity 0.1s ease;
+      transition: transform 0.16s ease, opacity 0.1s ease;
     }
 
     .ball.frozen::after {
@@ -1362,7 +1365,7 @@
     const COST_HINT = 40;
     const PUZZLE_CASH_REWARD = 60;
     const TIMED_TUBE_BONUS_SEC = 4;
-    const STORAGE_KEY = 'glass_ball_sort_records_v11_complete';
+    const STORAGE_KEY = 'glass_ball_sort_records_v12_steady';
 
     const ALL_COLORS = [
       'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
@@ -1865,6 +1868,7 @@
     let hintPair = null;
     let won = false;
     let isAnimating = false;
+    let animateLevelEntrance = false;
     let hiddenDestinationSlot = null;
     let lastLandedSlot = null;
     let currentPuzzleIdx = 0;
@@ -2179,6 +2183,7 @@
       won = false;
       timedOut = false;
       isAnimating = false;
+      animateLevelEntrance = true;
       hiddenDestinationSlot = null;
       lastLandedSlot = null;
       movesLabel.textContent = '0';
@@ -2525,6 +2530,7 @@
         slot.style.setProperty('--t-idx', String(tIdx));
         slot.className =
           'tube-slot' +
+          (animateLevelEntrance ? ' level-enter' : '') +
           (selectedTube === tIdx && !isAnimating ? ' selected' : '') +
           (isHintFrom ? ' hint-from' : '') +
           (isHintTo ? ' hint-to' : '');
@@ -2575,6 +2581,7 @@
         tubesArea.appendChild(slot);
       });
 
+      animateLevelEntrance = false;
       lastLandedSlot = null;
     }
 
