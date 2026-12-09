@@ -24,12 +24,12 @@
     }
 
     body.dense-tubes {
-      --tube-w: 44px;
-      --tube-h: 164px;
-      --ball-sz: 33px;
+      --tube-w: 42px;
+      --tube-h: 158px;
+      --ball-sz: 31px;
       --ball-gap: 2px;
       --pad-bottom: 6px;
-      --lift-y: -22px;
+      --lift-y: -20px;
     }
 
     body[data-mat="glass"] {
@@ -84,7 +84,7 @@
 
     .app {
       width: 100%;
-      max-width: 600px;
+      max-width: 620px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -219,7 +219,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 28px 12px;
+      gap: 26px 11px;
       min-height: 360px;
       align-items: flex-end;
       position: relative;
@@ -556,7 +556,7 @@
       pointer-events: none;
     }
 
-    /* 16 colores en 3 materiales */
+    /* 20 colores en 3 materiales */
     body[data-mat="glass"] .c-cyan    { background: linear-gradient(155deg, rgba(224,242,254,.42), rgba(14,165,233,.24) 55%, rgba(3,105,161,.45)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(2,132,199,.52), 0 4px 10px rgba(0,0,0,.35); }
     body[data-mat="glass"] .c-red     { background: linear-gradient(155deg, rgba(254,226,226,.42), rgba(239,68,68,.26) 55%, rgba(153,27,27,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(153,27,27,.55), 0 4px 10px rgba(0,0,0,.35); }
     body[data-mat="glass"] .c-green   { background: linear-gradient(155deg, rgba(209,250,229,.42), rgba(16,185,129,.25) 55%, rgba(6,95,70,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(6,95,70,.52), 0 4px 10px rgba(0,0,0,.35); }
@@ -573,6 +573,10 @@
     body[data-mat="glass"] .c-indigo  { background: linear-gradient(155deg, rgba(224,231,255,.42), rgba(99,102,241,.26) 55%, rgba(55,48,163,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(55,48,163,.52), 0 4px 10px rgba(0,0,0,.35); }
     body[data-mat="glass"] .c-coral   { background: linear-gradient(155deg, rgba(255,228,214,.42), rgba(251,113,133,.26) 55%, rgba(190,24,93,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(190,24,93,.52), 0 4px 10px rgba(0,0,0,.35); }
     body[data-mat="glass"] .c-mint    { background: linear-gradient(155deg, rgba(209,250,229,.42), rgba(45,212,191,.25) 55%, rgba(15,118,110,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(15,118,110,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-plum    { background: linear-gradient(155deg, rgba(243,232,255,.42), rgba(168,85,247,.26) 55%, rgba(107,33,168,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(107,33,168,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-gold    { background: linear-gradient(155deg, rgba(254,240,138,.44), rgba(202,138,4,.26) 55%, rgba(113,63,18,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.48), inset 0 -6px 10px rgba(113,63,18,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-ice     { background: linear-gradient(155deg, rgba(240,249,255,.45), rgba(56,189,248,.24) 55%, rgba(12,74,110,.46)); box-shadow: inset 0 1px 4px rgba(255,255,255,.5), inset 0 -6px 10px rgba(12,74,110,.52), 0 4px 10px rgba(0,0,0,.35); }
+    body[data-mat="glass"] .c-crimson { background: linear-gradient(155deg, rgba(255,228,230,.42), rgba(225,29,72,.26) 55%, rgba(136,19,55,.48)); box-shadow: inset 0 1px 4px rgba(255,255,255,.45), inset 0 -6px 10px rgba(136,19,55,.52), 0 4px 10px rgba(0,0,0,.35); }
 
     body[data-mat="rubber"] .c-cyan    { background: radial-gradient(circle at 38% 34%, #38bdf8, #0369a1 85%); box-shadow: inset 0 -5px 8px rgba(8,47,73,.7), 0 4px 9px rgba(0,0,0,.45); }
     body[data-mat="rubber"] .c-red     { background: radial-gradient(circle at 38% 34%, #f87171, #991b1b 85%); box-shadow: inset 0 -5px 8px rgba(69,10,10,.72), 0 4px 9px rgba(0,0,0,.45); }
@@ -590,6 +594,10 @@
     body[data-mat="rubber"] .c-indigo  { background: radial-gradient(circle at 38% 34%, #818cf8, #3730a3 85%); box-shadow: inset 0 -5px 8px rgba(30,27,75,.72), 0 4px 9px rgba(0,0,0,.45); }
     body[data-mat="rubber"] .c-coral   { background: radial-gradient(circle at 38% 34%, #f472b6, #9d174d 85%); box-shadow: inset 0 -5px 8px rgba(80,7,36,.72), 0 4px 9px rgba(0,0,0,.45); }
     body[data-mat="rubber"] .c-mint    { background: radial-gradient(circle at 38% 34%, #5eead4, #0f766e 85%); box-shadow: inset 0 -5px 8px rgba(19,78,74,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-plum    { background: radial-gradient(circle at 38% 34%, #c084fc, #6b21a8 85%); box-shadow: inset 0 -5px 8px rgba(59,7,100,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-gold    { background: radial-gradient(circle at 38% 34%, #fde047, #854d0e 85%); box-shadow: inset 0 -5px 8px rgba(66,32,6,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-ice     { background: radial-gradient(circle at 38% 34%, #7dd3fc, #075985 85%); box-shadow: inset 0 -5px 8px rgba(12,74,110,.72), 0 4px 9px rgba(0,0,0,.45); }
+    body[data-mat="rubber"] .c-crimson { background: radial-gradient(circle at 38% 34%, #fb7185, #881337 85%); box-shadow: inset 0 -5px 8px rgba(76,5,25,.72), 0 4px 9px rgba(0,0,0,.45); }
 
     body[data-mat="jelly"] .c-cyan    { background: radial-gradient(circle at 50% 52%, rgba(125,211,252,.82), rgba(14,165,233,.46) 72%, rgba(2,132,199,.68) 100%); box-shadow: inset 0 -6px 10px rgba(3,105,161,.55), 0 4px 12px rgba(14,165,233,.32); }
     body[data-mat="jelly"] .c-red     { background: radial-gradient(circle at 50% 52%, rgba(252,165,165,.82), rgba(239,68,68,.48) 72%, rgba(185,28,28,.7) 100%); box-shadow: inset 0 -6px 10px rgba(153,27,27,.55), 0 4px 12px rgba(239,68,68,.32); }
@@ -607,6 +615,10 @@
     body[data-mat="jelly"] .c-indigo  { background: radial-gradient(circle at 50% 52%, rgba(165,180,252,.82), rgba(99,102,241,.48) 72%, rgba(67,56,202,.7) 100%); box-shadow: inset 0 -6px 10px rgba(55,48,163,.55), 0 4px 12px rgba(99,102,241,.32); }
     body[data-mat="jelly"] .c-coral   { background: radial-gradient(circle at 50% 52%, rgba(249,168,212,.82), rgba(244,114,182,.48) 72%, rgba(157,23,77,.7) 100%); box-shadow: inset 0 -6px 10px rgba(131,24,67,.55), 0 4px 12px rgba(244,114,182,.32); }
     body[data-mat="jelly"] .c-mint    { background: radial-gradient(circle at 50% 52%, rgba(153,246,228,.82), rgba(45,212,191,.46) 72%, rgba(15,118,110,.68) 100%); box-shadow: inset 0 -6px 10px rgba(19,78,74,.52), 0 4px 12px rgba(45,212,191,.32); }
+    body[data-mat="jelly"] .c-plum    { background: radial-gradient(circle at 50% 52%, rgba(216,180,254,.82), rgba(168,85,247,.48) 72%, rgba(126,34,206,.7) 100%); box-shadow: inset 0 -6px 10px rgba(88,28,135,.55), 0 4px 12px rgba(168,85,247,.32); }
+    body[data-mat="jelly"] .c-gold    { background: radial-gradient(circle at 50% 52%, rgba(254,240,138,.84), rgba(202,138,4,.46) 72%, rgba(133,77,14,.68) 100%); box-shadow: inset 0 -6px 10px rgba(113,63,18,.52), 0 4px 12px rgba(202,138,4,.32); }
+    body[data-mat="jelly"] .c-ice     { background: radial-gradient(circle at 50% 52%, rgba(186,230,253,.84), rgba(56,189,248,.46) 72%, rgba(3,105,161,.68) 100%); box-shadow: inset 0 -6px 10px rgba(12,74,110,.52), 0 4px 12px rgba(56,189,248,.32); }
+    body[data-mat="jelly"] .c-crimson { background: radial-gradient(circle at 50% 52%, rgba(254,205,211,.82), rgba(225,29,72,.48) 72%, rgba(159,18,57,.7) 100%); box-shadow: inset 0 -6px 10px rgba(136,19,55,.55), 0 4px 12px rgba(225,29,72,.32); }
 
     .deadlock-banner {
       display: none;
@@ -726,7 +738,7 @@
     </div>
 
     <div id="helpBox" class="help-box">
-      <strong>Progresión real y Jefes:</strong> Cada nivel sube la presión sumando tubos/colores o mezclando más a fondo. Cada 10 niveles (<strong>10, 20, 30...</strong>) aparece un <strong>👑 JEFE</strong> con muchos más tubos y alta mezcla.<br />
+      <strong>Progresión real y Jefes:</strong> Cada nivel sube la presión sumando tubos/colores o mezclando más a fondo. Cada 10 niveles (<strong>10, 20, 30... 150</strong>) aparece un <strong>👑 JEFE</strong> con todavía más tubos que los niveles anteriores y posteriores.<br />
       <strong>Atajos:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar · <strong>N</strong> siguiente al ganar · <strong>M</strong> modo reloj.
     </div>
 
@@ -755,12 +767,13 @@
     const CAPACITY = 4;
     const EMPTY_TUBES = 2;
     const TOTAL_LEVELS = 150;
-    const STORAGE_KEY = 'glass_ball_sort_records_v4_bosses';
+    const MAX_COLORS = 18;
+    const STORAGE_KEY = 'glass_ball_sort_records_v5_boss_cap';
 
     const ALL_COLORS = [
       'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
       'silver', 'violet', 'lime', 'rose', 'teal', 'amber', 'indigo',
-      'coral', 'mint'
+      'coral', 'mint', 'plum', 'gold', 'ice', 'crimson'
     ];
 
     const COLOR_GLOW = {
@@ -779,7 +792,11 @@
       amber: '#fcd34d',
       indigo: '#a5b4fc',
       coral: '#f9a8d4',
-      mint: '#99f6e4'
+      mint: '#99f6e4',
+      plum: '#d8b4fe',
+      gold: '#fef08a',
+      ice: '#bae6fd',
+      crimson: '#fecdd3'
     };
 
     const CELEBRATION_PALETTE = ['#86efac', '#7dd3fc', '#fde047', '#f0abfc', '#fdba74', '#ffffff'];
@@ -796,23 +813,24 @@
       return (levelIdx + 1) % 10 === 0;
     }
 
-    // Dificultad escalonada real + picos fuertes cada 10 niveles (Jefes)
+    // Cada 10 niveles (10..150) aumenta el techo para que los jefes sigan sumando tubos tras el nivel 80
     function getLevelSpec(levelIdx) {
       const n = levelIdx + 1; // 1..150
       const boss = n % 10 === 0;
-      const tier = Math.floor((n - 1) / 10); // 0 en 1..10, 1 en 11..20, etc.
+      const bossIndex = Math.floor(n / 10); // 1..15 en jefes
+      const tier = Math.floor((n - 1) / 10); // 0..14
 
-      // Base progresiva según bloque de 10, más subida gradual dentro del bloque
-      let colors = 4 + Math.floor(tier * 1.15) + Math.floor((n % 10) / 4);
-      colors = Math.max(4, Math.min(12, colors));
+      // Colores base para niveles normales: sube de 5 hasta 12 a lo largo de los 150 niveles
+      let colors = 5 + Math.floor(tier * 0.45) + Math.floor((n % 10) / 5);
+      colors = Math.max(5, Math.min(12, colors));
 
-      // En niveles Jefe (10, 20, 30...), salta fuerte por encima de lo normal
+      // Jefes (10, 20, ..., 150): escalan de 8 hasta MAX_COLORS (18) sin estancarse tras el 80
       if (boss) {
-        colors = Math.min(14, colors + 3);
+        const bossScale = 7 + bossIndex; // Nv 10 -> 8, Nv 80 -> 15, Nv 90 -> 16, Nv 100 -> 17, Nv 110+ -> 18
+        colors = Math.max(colors + 2, Math.min(MAX_COLORS, bossScale));
       }
 
-      // Qué tan difícil es adivinar las jugadas (0 = suave, 1 = alto enredo)
-      const scrambleIntensity = Math.min(1, 0.35 + (n / TOTAL_LEVELS) * 0.5 + (boss ? 0.15 : 0));
+      const scrambleIntensity = Math.min(1, 0.38 + (n / TOTAL_LEVELS) * 0.48 + (boss ? 0.14 : 0));
       const totalTubes = colors + EMPTY_TUBES;
       const targetMoves = Math.round(colors * (boss ? 4.6 : 3.9) + (n % 5) * 1.5);
       const seconds = Math.round(colors * (boss ? 17 : 13) + 15);
@@ -826,7 +844,7 @@
       for (let i = 0; i < ALL_COLORS.length; i++) {
         rotated.push(ALL_COLORS[(startOffset + i) % ALL_COLORS.length]);
       }
-      const pool = rotated.slice(0, Math.min(ALL_COLORS.length, numColors + 3));
+      const pool = rotated.slice(0, Math.min(ALL_COLORS.length, numColors + 2));
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(rng() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -834,7 +852,6 @@
       return pool.slice(0, numColors);
     }
 
-    // Construye tableros evitando rachas obvias del mismo color para que pensar el orden importe más
     function buildEnredadoPool(chosenColors, scrambleIntensity, rng) {
       const pool = [];
       for (const color of chosenColors) {
@@ -843,13 +860,11 @@
         }
       }
 
-      // Mezcla inicial con Fisher-Yates
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(rng() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
 
-      // Pasada de separación para romper pares o triples pegados según scrambleIntensity
       const passes = Math.max(1, Math.round(scrambleIntensity * 4));
       for (let p = 0; p < passes; p++) {
         for (let i = 1; i < pool.length; i++) {
@@ -1375,10 +1390,10 @@
     function getMetrics() {
       const dense = document.body.classList.contains('dense-tubes');
       return {
-        ballSize: dense ? 33 : 39,
+        ballSize: dense ? 31 : 39,
         gap: dense ? 2 : 3,
         bottomPad: dense ? 6 : 7,
-        liftOffset: dense ? -22 : -24
+        liftOffset: dense ? -20 : -24
       };
     }
 
