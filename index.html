@@ -229,25 +229,35 @@
     }
 
     .sample-ball {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       position: relative;
+      overflow: hidden;
     }
 
     .sample-ball.glass-sample {
-      background: linear-gradient(155deg, rgba(224,242,254,.52), rgba(14,165,233,.28) 55%, rgba(3,105,161,.52));
-      border: 1px solid rgba(255,255,255,.65);
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.18) 28%, transparent 55%),
+        linear-gradient(155deg, rgba(224,242,254,.55), rgba(14,165,233,.3) 55%, rgba(3,105,161,.58));
+      border: 1px solid rgba(255,255,255,.72);
+      box-shadow: inset 0 -5px 9px rgba(2, 132, 199, 0.45), 0 4px 10px rgba(0,0,0,0.4);
     }
 
     .sample-ball.rubber-sample {
-      background: radial-gradient(circle at 38% 34%, #fb923c, #9a3412 85%);
-      border: 1.5px solid rgba(255,255,255,.26);
+      background:
+        radial-gradient(circle at 34% 28%, rgba(255,255,255,0.34) 0%, transparent 42%),
+        radial-gradient(circle at 42% 38%, #fb923c, #9a3412 85%);
+      border: 1.5px solid rgba(255,255,255,.28);
+      box-shadow: inset -4px -5px 10px rgba(67, 20, 7, 0.65), 0 5px 10px rgba(0,0,0,0.45);
     }
 
     .sample-ball.jelly-sample {
-      background: radial-gradient(circle at 50% 52%, rgba(110,231,183,.86), rgba(16,185,129,.48) 72%, rgba(4,120,87,.72) 100%);
-      border: 1px solid rgba(255,255,255,.5);
+      background:
+        radial-gradient(circle at 32% 24%, rgba(255,255,255,0.72) 0%, transparent 38%),
+        radial-gradient(circle at 50% 55%, rgba(110,231,183,.9), rgba(16,185,129,.52) 72%, rgba(4,120,87,.78) 100%);
+      border: 1px solid rgba(255,255,255,.58);
+      box-shadow: inset 0 3px 8px rgba(255,255,255,0.38), inset 0 -6px 10px rgba(6, 78, 59, 0.55), 0 5px 12px rgba(16,185,129,0.25);
     }
 
     .mat-tile span {
@@ -366,7 +376,6 @@
     .stats span strong { color: #ffffff; }
     .timer-pill.low strong { color: #fca5a5; }
 
-    /* Zona inferior ergonómica para pulgares en teléfono */
     .thumb-dock {
       display: flex;
       flex-direction: column;
@@ -539,14 +548,14 @@
       gap: var(--ball-gap);
       background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0.04) 20%,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.05) 22%,
         rgba(255, 255, 255, 0.01) 50%,
-        rgba(255, 255, 255, 0.05) 80%,
-        rgba(255, 255, 255, 0.2) 100%
+        rgba(255, 255, 255, 0.05) 78%,
+        rgba(255, 255, 255, 0.22) 100%
       );
-      border: 2px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.58), inset 0 0 8px rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.58), inset 0 0 9px rgba(255, 255, 255, 0.16);
     }
 
     .tube.boss-sealed { border-color: rgba(251, 191, 36, 0.85); }
@@ -559,25 +568,25 @@
       right: -3px;
       height: 7px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.22) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.24) 100%);
       pointer-events: none;
     }
 
     .tube-slot.selected .tube {
       border-color: #7dd3fc;
-      box-shadow: 0 10px 20px rgba(56, 189, 248, 0.28), inset 0 0 10px rgba(125, 211, 252, 0.18);
+      box-shadow: 0 10px 22px rgba(56, 189, 248, 0.34), inset 0 0 11px rgba(125, 211, 252, 0.22);
     }
 
     .tube.completed {
-      border-color: rgba(134, 239, 172, 0.92);
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.28);
+      border-color: rgba(134, 239, 172, 0.95);
+      box-shadow: 0 0 16px rgba(74, 222, 128, 0.34);
       cursor: default;
     }
 
     .tube.flash { animation: tubeFlash 0.45s ease-out; }
     @keyframes tubeFlash {
       0%   { transform: scale(1); }
-      40%  { transform: scale(1.04); box-shadow: 0 0 24px rgba(134, 239, 172, 0.8); }
+      40%  { transform: scale(1.04); box-shadow: 0 0 24px rgba(134, 239, 172, 0.85); }
       100% { transform: scale(1); }
     }
 
@@ -597,25 +606,62 @@
       opacity: 0;
     }
 
+    /* DISEÑO DE BOLITAS CON REFLEJOS Y TEXTURA POR MATERIAL */
     .ball {
       width: var(--ball-sz);
       height: var(--ball-sz);
       border-radius: 50%;
       position: relative;
       flex-shrink: 0;
+      overflow: hidden;
       z-index: 3;
-      transition: transform 0.14s ease, opacity 0.1s ease;
+      transition: transform 0.14s ease, opacity 0.1s ease, box-shadow 0.18s ease;
+    }
+
+    /* Reflejo especular superior compartido para dar volumen en pantalla pequeña */
+    .ball::before,
+    .moving-ball::before {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 16%;
+      width: 44%;
+      height: 26%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.05));
+      transform: rotate(-22deg);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    body[data-mat="rubber"] .ball::before,
+    body[data-mat="rubber"] .moving-ball::before {
+      width: 38%;
+      height: 20%;
+      opacity: 0.42;
+      filter: blur(0.6px);
+    }
+
+    body[data-mat="jelly"] .ball::before,
+    body[data-mat="jelly"] .moving-ball::before {
+      width: 50%;
+      height: 30%;
+      opacity: 0.85;
     }
 
     .ball.c-prism,
     .moving-ball.c-prism {
       background: conic-gradient(from 45deg, #f43f5e, #fb923c, #facc15, #34d399, #38bdf8, #a78bfa, #f472b6, #f43f5e) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.35), inset 0 -4px 8px rgba(0, 0, 0, 0.3) !important;
     }
 
     .ball.mystery {
-      background: radial-gradient(circle at 35% 30%, #475569, #1e293b 82%) !important;
-      border: 1.5px solid rgba(203, 213, 225, 0.55) !important;
+      background:
+        radial-gradient(circle at 32% 26%, rgba(148, 163, 184, 0.45), transparent 48%),
+        radial-gradient(circle at 45% 45%, #475569, #0f172a 88%) !important;
+      border: 1.5px solid rgba(226, 232, 240, 0.65) !important;
+      box-shadow: inset 0 -5px 9px rgba(2, 6, 23, 0.75) !important;
     }
 
     .ball.mystery .mystery-glyph {
@@ -624,9 +670,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 900;
       color: #f8fafc;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
       z-index: 4;
       pointer-events: none;
     }
@@ -642,32 +689,37 @@
       font-size: 0.62rem;
       font-weight: 900;
       color: #ffffff;
-      background: rgba(56, 189, 248, 0.42);
-      border: 1.5px solid rgba(224, 242, 254, 0.9);
+      text-shadow: 0 1px 2px rgba(3, 105, 161, 0.95);
+      background: radial-gradient(circle at 35% 30%, rgba(224, 242, 254, 0.55), rgba(56, 189, 248, 0.42));
+      border: 1.5px solid rgba(224, 242, 254, 0.92);
       z-index: 5;
       pointer-events: none;
     }
 
     .ball.hidden-slot { opacity: 0; }
-    .tube-slot.selected .ball.top-ball { transform: translateY(var(--lift-y)); z-index: 10; }
+    .tube-slot.selected .ball.top-ball {
+      transform: translateY(var(--lift-y)) scale(1.04);
+      z-index: 10;
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.55), 0 0 12px rgba(125, 211, 252, 0.45);
+    }
 
     .ball.land-glass { animation: glassLand 0.2s ease-out; }
     @keyframes glassLand {
-      0%   { transform: translateY(-6px) scale(1.02); }
+      0%   { transform: translateY(-6px) scale(1.03); }
       100% { transform: translateY(0) scale(1); }
     }
 
     .ball.land-rubber { animation: rubberBounce 0.34s ease-out; }
     @keyframes rubberBounce {
       0%   { transform: translateY(-8px) scaleX(0.94) scaleY(1.06); }
-      45%  { transform: translateY(2px) scaleX(1.1) scaleY(0.88); }
+      45%  { transform: translateY(2px) scaleX(1.11) scaleY(0.87); }
       100% { transform: translateY(0) scaleX(1) scaleY(1); }
     }
 
     .ball.land-jelly { animation: jellyWobble 0.44s ease-out; }
     @keyframes jellyWobble {
       0%   { transform: translateY(-7px) scaleX(0.92) scaleY(1.08); }
-      40%  { transform: translateY(2px) scaleX(1.14) scaleY(0.84); }
+      40%  { transform: translateY(2px) scaleX(1.15) scaleY(0.83); }
       100% { transform: translateY(0) scaleX(1) scaleY(1); }
     }
 
@@ -678,6 +730,7 @@
       border-radius: 50%;
       z-index: 60;
       pointer-events: none;
+      overflow: hidden;
       left: 0;
       top: 0;
       transform: translate3d(var(--x0), var(--y0), 0);
@@ -693,30 +746,39 @@
       75%      { transform: translateX(5px); }
     }
 
-    body[data-mat="glass"] .ball, body[data-mat="glass"] .moving-ball { border: 1px solid rgba(255, 255, 255, 0.56); }
-    body[data-mat="rubber"] .ball, body[data-mat="rubber"] .moving-ball { border: 1.5px solid rgba(255, 255, 255, 0.24); }
-    body[data-mat="jelly"] .ball, body[data-mat="jelly"] .moving-ball { border: 1px solid rgba(255, 255, 255, 0.45); }
+    body[data-mat="glass"] .ball, body[data-mat="glass"] .moving-ball {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.32), inset 0 2px 4px rgba(255, 255, 255, 0.35), 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+    body[data-mat="rubber"] .ball, body[data-mat="rubber"] .moving-ball {
+      border: 1.5px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset -4px -5px 9px rgba(0, 0, 0, 0.55), 0 4px 7px rgba(0, 0, 0, 0.42);
+    }
+    body[data-mat="jelly"] .ball, body[data-mat="jelly"] .moving-ball {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 3px 7px rgba(255, 255, 255, 0.36), inset 0 -6px 9px rgba(0, 0, 0, 0.38), 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
 
-    body[data-mat="glass"] .c-cyan    { background: linear-gradient(155deg, rgba(224,242,254,.42), rgba(14,165,233,.24) 55%, rgba(3,105,161,.45)); }
-    body[data-mat="glass"] .c-red     { background: linear-gradient(155deg, rgba(254,226,226,.42), rgba(239,68,68,.26) 55%, rgba(153,27,27,.48)); }
-    body[data-mat="glass"] .c-green   { background: linear-gradient(155deg, rgba(209,250,229,.42), rgba(16,185,129,.25) 55%, rgba(6,95,70,.46)); }
-    body[data-mat="glass"] .c-orange  { background: linear-gradient(155deg, rgba(255,237,213,.42), rgba(249,115,22,.26) 55%, rgba(154,52,18,.48)); }
-    body[data-mat="glass"] .c-pink    { background: linear-gradient(155deg, rgba(250,232,255,.42), rgba(217,70,239,.25) 55%, rgba(112,26,117,.46)); }
-    body[data-mat="glass"] .c-yellow  { background: linear-gradient(155deg, rgba(254,249,195,.44), rgba(234,179,8,.25) 55%, rgba(133,77,14,.46)); }
-    body[data-mat="glass"] .c-blue    { background: linear-gradient(155deg, rgba(219,234,254,.42), rgba(59,130,246,.26) 55%, rgba(30,58,138,.48)); }
-    body[data-mat="glass"] .c-silver  { background: linear-gradient(155deg, rgba(248,250,252,.45), rgba(148,163,184,.24) 55%, rgba(51,65,85,.44)); }
-    body[data-mat="glass"] .c-violet  { background: linear-gradient(155deg, rgba(237,233,254,.42), rgba(139,92,246,.26) 55%, rgba(76,29,149,.48)); }
-    body[data-mat="glass"] .c-lime    { background: linear-gradient(155deg, rgba(236,252,203,.42), rgba(132,204,22,.25) 55%, rgba(63,98,18,.46)); }
-    body[data-mat="glass"] .c-rose    { background: linear-gradient(155deg, rgba(255,228,230,.42), rgba(244,63,94,.26) 55%, rgba(159,18,57,.48)); }
-    body[data-mat="glass"] .c-teal    { background: linear-gradient(155deg, rgba(204,251,241,.42), rgba(20,184,166,.25) 55%, rgba(17,94,89,.46)); }
-    body[data-mat="glass"] .c-amber   { background: linear-gradient(155deg, rgba(254,243,199,.42), rgba(245,158,11,.26) 55%, rgba(146,64,14,.48)); }
-    body[data-mat="glass"] .c-indigo  { background: linear-gradient(155deg, rgba(224,231,255,.42), rgba(99,102,241,.26) 55%, rgba(55,48,163,.48)); }
-    body[data-mat="glass"] .c-coral   { background: linear-gradient(155deg, rgba(255,228,214,.42), rgba(251,113,133,.26) 55%, rgba(190,24,93,.48)); }
-    body[data-mat="glass"] .c-mint    { background: linear-gradient(155deg, rgba(209,250,229,.42), rgba(45,212,191,.25) 55%, rgba(15,118,110,.46)); }
-    body[data-mat="glass"] .c-plum    { background: linear-gradient(155deg, rgba(243,232,255,.42), rgba(168,85,247,.26) 55%, rgba(107,33,168,.48)); }
-    body[data-mat="glass"] .c-gold    { background: linear-gradient(155deg, rgba(254,240,138,.44), rgba(202,138,4,.26) 55%, rgba(113,63,18,.48)); }
-    body[data-mat="glass"] .c-ice     { background: linear-gradient(155deg, rgba(240,249,255,.45), rgba(56,189,248,.24) 55%, rgba(12,74,110,.46)); }
-    body[data-mat="glass"] .c-crimson { background: linear-gradient(155deg, rgba(255,228,230,.42), rgba(225,29,72,.26) 55%, rgba(136,19,55,.48)); }
+    body[data-mat="glass"] .c-cyan    { background: linear-gradient(155deg, rgba(224,242,254,.46), rgba(14,165,233,.28) 55%, rgba(3,105,161,.5)); }
+    body[data-mat="glass"] .c-red     { background: linear-gradient(155deg, rgba(254,226,226,.46), rgba(239,68,68,.3) 55%, rgba(153,27,27,.52)); }
+    body[data-mat="glass"] .c-green   { background: linear-gradient(155deg, rgba(209,250,229,.46), rgba(16,185,129,.28) 55%, rgba(6,95,70,.5)); }
+    body[data-mat="glass"] .c-orange  { background: linear-gradient(155deg, rgba(255,237,213,.46), rgba(249,115,22,.3) 55%, rgba(154,52,18,.52)); }
+    body[data-mat="glass"] .c-pink    { background: linear-gradient(155deg, rgba(250,232,255,.46), rgba(217,70,239,.28) 55%, rgba(112,26,117,.5)); }
+    body[data-mat="glass"] .c-yellow  { background: linear-gradient(155deg, rgba(254,249,195,.48), rgba(234,179,8,.28) 55%, rgba(133,77,14,.5)); }
+    body[data-mat="glass"] .c-blue    { background: linear-gradient(155deg, rgba(219,234,254,.46), rgba(59,130,246,.3) 55%, rgba(30,58,138,.52)); }
+    body[data-mat="glass"] .c-silver  { background: linear-gradient(155deg, rgba(248,250,252,.48), rgba(148,163,184,.28) 55%, rgba(51,65,85,.48)); }
+    body[data-mat="glass"] .c-violet  { background: linear-gradient(155deg, rgba(237,233,254,.46), rgba(139,92,246,.3) 55%, rgba(76,29,149,.52)); }
+    body[data-mat="glass"] .c-lime    { background: linear-gradient(155deg, rgba(236,252,203,.46), rgba(132,204,22,.28) 55%, rgba(63,98,18,.5)); }
+    body[data-mat="glass"] .c-rose    { background: linear-gradient(155deg, rgba(255,228,230,.46), rgba(244,63,94,.3) 55%, rgba(159,18,57,.52)); }
+    body[data-mat="glass"] .c-teal    { background: linear-gradient(155deg, rgba(204,251,241,.46), rgba(20,184,166,.28) 55%, rgba(17,94,89,.5)); }
+    body[data-mat="glass"] .c-amber   { background: linear-gradient(155deg, rgba(254,243,199,.46), rgba(245,158,11,.3) 55%, rgba(146,64,14,.52)); }
+    body[data-mat="glass"] .c-indigo  { background: linear-gradient(155deg, rgba(224,231,255,.46), rgba(99,102,241,.3) 55%, rgba(55,48,163,.52)); }
+    body[data-mat="glass"] .c-coral   { background: linear-gradient(155deg, rgba(255,228,214,.46), rgba(251,113,133,.3) 55%, rgba(190,24,93,.52)); }
+    body[data-mat="glass"] .c-mint    { background: linear-gradient(155deg, rgba(209,250,229,.46), rgba(45,212,191,.28) 55%, rgba(15,118,110,.5)); }
+    body[data-mat="glass"] .c-plum    { background: linear-gradient(155deg, rgba(243,232,255,.46), rgba(168,85,247,.3) 55%, rgba(107,33,168,.52)); }
+    body[data-mat="glass"] .c-gold    { background: linear-gradient(155deg, rgba(254,240,138,.48), rgba(202,138,4,.3) 55%, rgba(113,63,18,.52)); }
+    body[data-mat="glass"] .c-ice     { background: linear-gradient(155deg, rgba(240,249,255,.48), rgba(56,189,248,.28) 55%, rgba(12,74,110,.5)); }
+    body[data-mat="glass"] .c-crimson { background: linear-gradient(155deg, rgba(255,228,230,.46), rgba(225,29,72,.3) 55%, rgba(136,19,55,.52)); }
 
     body[data-mat="rubber"] .c-cyan    { background: radial-gradient(circle at 38% 34%, #38bdf8, #0369a1 85%); }
     body[data-mat="rubber"] .c-red     { background: radial-gradient(circle at 38% 34%, #f87171, #991b1b 85%); }
@@ -739,26 +801,26 @@
     body[data-mat="rubber"] .c-ice     { background: radial-gradient(circle at 38% 34%, #7dd3fc, #075985 85%); }
     body[data-mat="rubber"] .c-crimson { background: radial-gradient(circle at 38% 34%, #fb7185, #881337 85%); }
 
-    body[data-mat="jelly"] .c-cyan    { background: radial-gradient(circle at 50% 52%, rgba(125,211,252,.82), rgba(14,165,233,.46) 72%, rgba(2,132,199,.68) 100%); }
-    body[data-mat="jelly"] .c-red     { background: radial-gradient(circle at 50% 52%, rgba(252,165,165,.82), rgba(239,68,68,.48) 72%, rgba(185,28,28,.7) 100%); }
-    body[data-mat="jelly"] .c-green   { background: radial-gradient(circle at 50% 52%, rgba(110,231,183,.82), rgba(16,185,129,.46) 72%, rgba(4,120,87,.68) 100%); }
-    body[data-mat="jelly"] .c-orange  { background: radial-gradient(circle at 50% 52%, rgba(253,186,116,.82), rgba(249,115,22,.48) 72%, rgba(194,65,12,.7) 100%); }
-    body[data-mat="jelly"] .c-pink    { background: radial-gradient(circle at 50% 52%, rgba(240,171,252,.82), rgba(217,70,239,.46) 72%, rgba(162,28,175,.68) 100%); }
-    body[data-mat="jelly"] .c-yellow  { background: radial-gradient(circle at 50% 52%, rgba(253,224,71,.84), rgba(234,179,8,.46) 72%, rgba(161,98,7,.68) 100%); }
-    body[data-mat="jelly"] .c-blue    { background: radial-gradient(circle at 50% 52%, rgba(147,197,253,.82), rgba(59,130,246,.48) 72%, rgba(29,78,216,.7) 100%); }
-    body[data-mat="jelly"] .c-silver  { background: radial-gradient(circle at 50% 52%, rgba(226,232,240,.84), rgba(148,163,184,.44) 72%, rgba(71,85,105,.64) 100%); }
-    body[data-mat="jelly"] .c-violet  { background: radial-gradient(circle at 50% 52%, rgba(196,181,253,.82), rgba(139,92,246,.48) 72%, rgba(91,33,182,.7) 100%); }
-    body[data-mat="jelly"] .c-lime    { background: radial-gradient(circle at 50% 52%, rgba(190,242,100,.82), rgba(132,204,22,.46) 72%, rgba(77,124,15,.68) 100%); }
-    body[data-mat="jelly"] .c-rose    { background: radial-gradient(circle at 50% 52%, rgba(253,164,175,.82), rgba(244,63,94,.48) 72%, rgba(190,18,60,.7) 100%); }
-    body[data-mat="jelly"] .c-teal    { background: radial-gradient(circle at 50% 52%, rgba(94,234,212,.82), rgba(20,184,166,.46) 72%, rgba(15,118,110,.68) 100%); }
-    body[data-mat="jelly"] .c-amber   { background: radial-gradient(circle at 50% 52%, rgba(252,211,77,.82), rgba(245,158,11,.48) 72%, rgba(180,83,9,.7) 100%); }
-    body[data-mat="jelly"] .c-indigo  { background: radial-gradient(circle at 50% 52%, rgba(165,180,252,.82), rgba(99,102,241,.48) 72%, rgba(67,56,202,.7) 100%); }
-    body[data-mat="jelly"] .c-coral   { background: radial-gradient(circle at 50% 52%, rgba(249,168,212,.82), rgba(244,114,182,.48) 72%, rgba(157,23,77,.7) 100%); }
-    body[data-mat="jelly"] .c-mint    { background: radial-gradient(circle at 50% 52%, rgba(153,246,228,.82), rgba(45,212,191,.46) 72%, rgba(15,118,110,.68) 100%); }
-    body[data-mat="jelly"] .c-plum    { background: radial-gradient(circle at 50% 52%, rgba(216,180,254,.82), rgba(168,85,247,.48) 72%, rgba(126,34,206,.7) 100%); }
-    body[data-mat="jelly"] .c-gold    { background: radial-gradient(circle at 50% 52%, rgba(254,240,138,.84), rgba(202,138,4,.46) 72%, rgba(133,77,14,.68) 100%); }
-    body[data-mat="jelly"] .c-ice     { background: radial-gradient(circle at 50% 52%, rgba(186,230,253,.84), rgba(56,189,248,.46) 72%, rgba(3,105,161,.68) 100%); }
-    body[data-mat="jelly"] .c-crimson { background: radial-gradient(circle at 50% 52%, rgba(254,205,211,.82), rgba(225,29,72,.48) 72%, rgba(159,18,57,.7) 100%); }
+    body[data-mat="jelly"] .c-cyan    { background: radial-gradient(circle at 50% 52%, rgba(125,211,252,.86), rgba(14,165,233,.5) 72%, rgba(2,132,199,.72) 100%); }
+    body[data-mat="jelly"] .c-red     { background: radial-gradient(circle at 50% 52%, rgba(252,165,165,.86), rgba(239,68,68,.52) 72%, rgba(185,28,28,.74) 100%); }
+    body[data-mat="jelly"] .c-green   { background: radial-gradient(circle at 50% 52%, rgba(110,231,183,.86), rgba(16,185,129,.5) 72%, rgba(4,120,87,.72) 100%); }
+    body[data-mat="jelly"] .c-orange  { background: radial-gradient(circle at 50% 52%, rgba(253,186,116,.86), rgba(249,115,22,.52) 72%, rgba(194,65,12,.74) 100%); }
+    body[data-mat="jelly"] .c-pink    { background: radial-gradient(circle at 50% 52%, rgba(240,171,252,.86), rgba(217,70,239,.5) 72%, rgba(162,28,175,.72) 100%); }
+    body[data-mat="jelly"] .c-yellow  { background: radial-gradient(circle at 50% 52%, rgba(253,224,71,.88), rgba(234,179,8,.5) 72%, rgba(161,98,7,.72) 100%); }
+    body[data-mat="jelly"] .c-blue    { background: radial-gradient(circle at 50% 52%, rgba(147,197,253,.86), rgba(59,130,246,.52) 72%, rgba(29,78,216,.74) 100%); }
+    body[data-mat="jelly"] .c-silver  { background: radial-gradient(circle at 50% 52%, rgba(226,232,240,.88), rgba(148,163,184,.48) 72%, rgba(71,85,105,.68) 100%); }
+    body[data-mat="jelly"] .c-violet  { background: radial-gradient(circle at 50% 52%, rgba(196,181,253,.86), rgba(139,92,246,.52) 72%, rgba(91,33,182,.74) 100%); }
+    body[data-mat="jelly"] .c-lime    { background: radial-gradient(circle at 50% 52%, rgba(190,242,100,.86), rgba(132,204,22,.5) 72%, rgba(77,124,15,.72) 100%); }
+    body[data-mat="jelly"] .c-rose    { background: radial-gradient(circle at 50% 52%, rgba(253,164,175,.86), rgba(244,63,94,.52) 72%, rgba(190,18,60,.74) 100%); }
+    body[data-mat="jelly"] .c-teal    { background: radial-gradient(circle at 50% 52%, rgba(94,234,212,.86), rgba(20,184,166,.5) 72%, rgba(15,118,110,.72) 100%); }
+    body[data-mat="jelly"] .c-amber   { background: radial-gradient(circle at 50% 52%, rgba(252,211,77,.86), rgba(245,158,11,.52) 72%, rgba(180,83,9,.74) 100%); }
+    body[data-mat="jelly"] .c-indigo  { background: radial-gradient(circle at 50% 52%, rgba(165,180,252,.86), rgba(99,102,241,.52) 72%, rgba(67,56,202,.74) 100%); }
+    body[data-mat="jelly"] .c-coral   { background: radial-gradient(circle at 50% 52%, rgba(249,168,212,.86), rgba(244,114,182,.52) 72%, rgba(157,23,77,.74) 100%); }
+    body[data-mat="jelly"] .c-mint    { background: radial-gradient(circle at 50% 52%, rgba(153,246,228,.86), rgba(45,212,191,.5) 72%, rgba(15,118,110,.72) 100%); }
+    body[data-mat="jelly"] .c-plum    { background: radial-gradient(circle at 50% 52%, rgba(216,180,254,.86), rgba(168,85,247,.52) 72%, rgba(126,34,206,.74) 100%); }
+    body[data-mat="jelly"] .c-gold    { background: radial-gradient(circle at 50% 52%, rgba(254,240,138,.88), rgba(202,138,4,.5) 72%, rgba(133,77,14,.72) 100%); }
+    body[data-mat="jelly"] .c-ice     { background: radial-gradient(circle at 50% 52%, rgba(186,230,253,.88), rgba(56,189,248,.5) 72%, rgba(3,105,161,.72) 100%); }
+    body[data-mat="jelly"] .c-crimson { background: radial-gradient(circle at 50% 52%, rgba(254,205,211,.86), rgba(225,29,72,.52) 72%, rgba(159,18,57,.74) 100%); }
 
     .deadlock-banner, .win-banner {
       display: none;
@@ -1492,11 +1554,13 @@
       return pieces.every((val, idx) => val === idx);
     }
 
+    /* AUDIO MEJORADO POR MATERIAL (VIDRIO, GOMA Y GELATINA) */
     class MaterialAudio {
       constructor() {
         this.ctx = null;
         this.enabled = true;
         this.material = 'glass';
+        this.lastHitAt = 0;
       }
 
       ensureContext() {
@@ -1509,80 +1573,135 @@
         return this.ctx;
       }
 
-      playGlass(baseFreq = 1850, intensity = 1) {
+      playGlass(step = 1, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
         const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
+        const base = 1480 * Math.pow(1.055, Math.min(10, step));
+        const jitter = 0.985 + Math.random() * 0.03;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(baseFreq, now);
-        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.99, now + 0.12);
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(base * jitter, now);
+        osc1.frequency.exponentialRampToValueAtTime(base * 0.992, now + 0.16);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(base * 2.01 * jitter, now);
+        osc2.frequency.exponentialRampToValueAtTime(base * 1.99, now + 0.06);
+
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.035 * intensity, now);
+        g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.18 * intensity, now + 0.003);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
-        osc.connect(gain);
+        gain.gain.linearRampToValueAtTime(0.14 * intensity, now + 0.002);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+
+        osc1.connect(gain);
+        osc2.connect(g2);
+        g2.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.14);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.18);
+        osc2.stop(now + 0.07);
       }
 
-      playRubber(baseFreq = 260, intensity = 1) {
+      playRubber(step = 1, intensity = 1) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const f0 = 165 * Math.pow(1.04, Math.min(10, step));
+
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f0 * 0.85, now);
+        osc.frequency.exponentialRampToValueAtTime(f0 * 1.38, now + 0.055);
+        osc.frequency.exponentialRampToValueAtTime(f0 * 0.95, now + 0.19);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(680, now);
+        filter.Q.setValueAtTime(2.5, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.2 * intensity, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.21);
+      }
+
+      playJelly(step = 1, intensity = 1) {
+        const ctx = this.ensureContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const f0 = 230 * Math.pow(1.05, Math.min(10, step));
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f0 * 0.68, now);
+        osc.frequency.exponentialRampToValueAtTime(f0 * 1.65, now + 0.065);
+        osc.frequency.exponentialRampToValueAtTime(f0 * 1.15, now + 0.21);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.21 * intensity, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.23);
+      }
+
+      hit(slotOrStep = 1, intensity = 1, comboBoost = 0) {
+        const nowMs = performance.now();
+        if (nowMs - this.lastHitAt < 28) return;
+        this.lastHitAt = nowMs;
+
+        const step = slotOrStep + Math.min(4, comboBoost);
+        if (this.material === 'rubber') this.playRubber(step, intensity);
+        else if (this.material === 'jelly') this.playJelly(step, intensity);
+        else this.playGlass(step, intensity);
+      }
+
+      select() { this.hit(2, 0.85, 0); }
+      deselect() { this.hit(0, 0.6, 0); }
+      deny() {
         const ctx = this.ensureContext();
         if (!ctx) return;
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(baseFreq * 0.7, now);
-        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.5, now + 0.07);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.22 * intensity, now + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.linearRampToValueAtTime(115, now + 0.12);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.19);
-      }
-
-      playJelly(baseFreq = 320, intensity = 1) {
-        const ctx = this.ensureContext();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(baseFreq * 0.6, now);
-        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.4, now + 0.08);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.24 * intensity, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.21);
-      }
-
-      hit(slotOrStep = 1, intensity = 1, comboBoost = 0) {
-        const step = slotOrStep + Math.min(4, comboBoost);
-        if (this.material === 'rubber') this.playRubber(210 + step * 48, intensity);
-        else if (this.material === 'jelly') this.playJelly(260 + step * 65, intensity);
-        else this.playGlass(1520 + step * 220, intensity);
-      }
-
-      select() { this.hit(2, 0.85, 0); }
-      deselect() { this.hit(0, 0.65, 0); }
-      deny() {
-        if (this.material === 'rubber') this.playRubber(135, 0.7);
-        else if (this.material === 'jelly') this.playJelly(155, 0.7);
-        else this.playGlass(560, 0.55);
+        osc.stop(now + 0.14);
       }
       completeTube() {
         this.hit(4, 1.05, 1);
-        setTimeout(() => this.hit(6, 1.0, 2), 80);
+        setTimeout(() => this.hit(7, 1.0, 2), 85);
       }
       win() {
-        [2, 4, 6, 8].forEach((n, i) => setTimeout(() => this.hit(n, 0.95, 2), i * 80));
+        [2, 4, 6, 8].forEach((n, i) => setTimeout(() => this.hit(n, 0.95, 2), i * 85));
       }
     }
 
@@ -2205,7 +2324,7 @@
         slideBall(color, startX, startY, toIdx, destIndex, () => {
           hiddenDestinationSlot = null;
           lastLandedSlot = { tubeIdx: toIdx, slotIdx: destIndex };
-          sound.hit(dst.length + step, 1.1, streak);
+          sound.hit(dst.length + step, 1.12, streak);
           render();
           step += 1;
           nextBall();
