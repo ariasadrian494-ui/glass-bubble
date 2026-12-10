@@ -122,6 +122,29 @@
       100% { transform: translate3d(0, 0, 0); }
     }
 
+    /* [MODO DEUS - QUITAR ANTES DE LANZAR] */
+    .deus-tag {
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: #fde047;
+      background: rgba(147, 51, 234, 0.38);
+      border: 1px solid rgba(250, 204, 21, 0.85);
+      border-radius: 999px;
+      padding: 2px 8px;
+      letter-spacing: 0.4px;
+      display: none;
+    }
+
+    body.deus-active .deus-tag {
+      display: inline-block;
+    }
+
+    button.deus-on {
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.55), rgba(88, 28, 135, 0.8));
+      border-color: rgba(250, 204, 21, 0.9);
+      color: #fef08a;
+    }
+
     .start-screen {
       position: fixed;
       inset: 0;
@@ -410,7 +433,7 @@
 
     .sub-controls {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 5px;
     }
 
@@ -732,7 +755,6 @@
       transition: transform 0.16s ease, opacity 0.1s ease;
     }
 
-    /* Bolita Prisma / Comodín */
     .ball.c-prism,
     .moving-ball.c-prism {
       background: conic-gradient(from 45deg, #f43f5e, #fb923c, #facc15, #34d399, #38bdf8, #a78bfa, #f472b6, #f43f5e) !important;
@@ -740,7 +762,6 @@
       border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
     }
 
-    /* Bolita Misteriosa oculta */
     .ball.mystery {
       background: radial-gradient(circle at 35% 30%, #475569, #1e293b 82%) !important;
       border: 1.5px solid rgba(203, 213, 225, 0.55) !important;
@@ -1298,6 +1319,7 @@
     <div id="topBar" class="top-bar">
       <div class="brand">
         <span>🔮</span> Glass Ball Sort
+        <span class="deus-tag">🛠️ DEUS</span>
         <span id="bossTag" class="boss-tag" style="display:none;">👑 JEFE</span>
         <span id="comboTag" class="combo-tag">🔥 x2</span>
         <span id="cascadeTag" class="cascade-tag">⚡ Cascada x2</span>
@@ -1335,6 +1357,8 @@
       <button id="buyThawBtn" type="button">🔥 Descongelar ($50)</button>
       <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/30)</button>
       <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/7)</button>
+      <!-- [MODO DEUS - QUITAR ANTES DE LANZAR] -->
+      <button id="deusBtn" type="button">🛠️ Deus</button>
     </div>
 
     <div id="bossObjective" class="boss-objective"></div>
@@ -1345,7 +1369,7 @@
 
     <div id="helpBox" class="help-box">
       <strong>Mecánicas Especiales:</strong> <strong>❓ Misteriosa</strong> revela su color al quedar libre; <strong>🌈 Prisma</strong> encaja sobre cualquier color; <strong>🔥 Descongelar ($50)</strong> quita toda la escarcha (<code>❄️</code>); y mover 2+ bolitas iguales activa <strong>⚡ Cascada</strong>.<br />
-      <strong>Atajos:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar · <strong>N</strong> siguiente al ganar · <strong>M</strong> modo reloj.
+      <strong>Atajos:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar · <strong>N</strong> siguiente al ganar · <strong>M</strong> modo reloj · <strong>D</strong> Modo Deus (temporal).
     </div>
 
     <div id="deadlockBanner" class="deadlock-banner">
@@ -1591,11 +1615,13 @@
     }
 
     function saveProgressState() {
+      // [MODO DEUS - QUITAR ANTES DE LANZAR] No sobreescribir el dinero real mientras está activo Deus
+      const moneyToSave = deusMode && savedRealMoney !== null ? savedRealMoney : money;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           unlockedIndex,
           records,
-          money,
+          money: moneyToSave,
           puzzles,
           theme: activeTheme,
           badges: unlockedBadges,
@@ -1787,6 +1813,8 @@
     }
 
     function getUnlockedPuzzleCount() {
+      // [MODO DEUS - QUITAR ANTES DE LANZAR]
+      if (deusMode) return TOTAL_PUZZLES;
       const completedLevels = Object.keys(records).length;
       return Math.min(TOTAL_PUZZLES, Math.floor(completedLevels / 5));
     }
@@ -1949,6 +1977,10 @@
     let unlockedBadges = initialState.badges;
     let bestStreakEver = initialState.bestStreakEver;
 
+    // [MODO DEUS - QUITAR ANTES DE LANZAR]
+    let deusMode = false;
+    let savedRealMoney = null;
+
     let levelIndex = Math.min(unlockedIndex, TOTAL_LEVELS - 1);
     let gameMode = 'normal';
     let remainingSeconds = getLevelSpec(levelIndex).seconds;
@@ -2009,6 +2041,40 @@
     const buyThawBtn = document.getElementById('buyThawBtn');
     const albumCountLabel = document.getElementById('albumCountLabel');
     const badgesCountLabel = document.getElementById('badgesCountLabel');
+    const deusBtn = document.getElementById('deusBtn');
+
+    function getEffectiveMaxLevelIndex() {
+      // [MODO DEUS - QUITAR ANTES DE LANZAR]
+      return deusMode ? TOTAL_LEVELS - 1 : unlockedIndex;
+    }
+
+    function toggleDeusMode() {
+      // [MODO DEUS - QUITAR ANTES DE LANZAR]
+      deusMode = !deusMode;
+      document.body.classList.toggle('deus-active', deusMode);
+      deusBtn.classList.toggle('deus-on', deusMode);
+      deusBtn.textContent = deusMode ? '🛠️ Deus: ON' : '🛠️ Deus';
+
+      if (deusMode) {
+        savedRealMoney = money;
+        money = 9999;
+      } else {
+        if (savedRealMoney !== null) {
+          money = savedRealMoney;
+          savedRealMoney = null;
+        }
+        if (levelIndex > unlockedIndex) {
+          loadLevel(unlockedIndex);
+        }
+      }
+
+      populateLevelSelect();
+      updateHudCounters();
+      if (document.getElementById('albumModal').classList.contains('active')) {
+        renderPuzzleBoard();
+      }
+      sound.completeTube();
+    }
 
     let cascadeTimeout = null;
     function showCascadeBadge(count) {
@@ -2081,10 +2147,11 @@
     }
 
     function populateLevelSelect() {
+      const maxAllowed = getEffectiveMaxLevelIndex();
       levelSelect.innerHTML = '';
       startLevelSelect.innerHTML = '';
       for (let idx = 0; idx < TOTAL_LEVELS; idx++) {
-        const isLocked = idx > unlockedIndex;
+        const isLocked = idx > maxAllowed;
         const rec = records[idx];
         const starsText = rec?.stars ? ` ${formatStars(rec.stars)}` : '';
         const bossPrefix = isBossLevel(idx) ? '👑 ' : '';
@@ -2271,7 +2338,8 @@
     }
 
     function loadLevel(idx) {
-      const safeIdx = Math.max(0, Math.min(unlockedIndex, Number(idx) || 0));
+      const maxAllowed = getEffectiveMaxLevelIndex();
+      const safeIdx = Math.max(0, Math.min(maxAllowed, Number(idx) || 0));
       levelIndex = safeIdx;
       const spec = getLevelSpec(levelIndex);
       levelLabel.textContent = String(levelIndex + 1);
@@ -2414,7 +2482,13 @@
           ? getRewardForStars(stars, spec.boss)
           : 5;
 
-        money += earnedCash;
+        if (deusMode && savedRealMoney !== null) {
+          savedRealMoney += earnedCash;
+          money = 9999;
+        } else {
+          money += earnedCash;
+        }
+
         records[levelIndex] = { bestMoves, stars: bestStars };
         const hasNextLevel = levelIndex + 1 < TOTAL_LEVELS;
         if (hasNextLevel && levelIndex + 1 > unlockedIndex) {
@@ -2750,7 +2824,8 @@
     }
 
     function goNextLevel() {
-      if (isAnimating || levelIndex + 1 > unlockedIndex) return;
+      const maxAllowed = getEffectiveMaxLevelIndex();
+      if (isAnimating || levelIndex + 1 > maxAllowed) return;
       loadLevel(levelIndex + 1);
     }
 
@@ -2908,7 +2983,7 @@
       const completedPuzzlesCount = getSolvedPuzzleCount();
       themeSelector.innerHTML = '';
       THEMES.forEach(t => {
-        const unlocked = completedPuzzlesCount >= t.unlockCount;
+        const unlocked = deusMode || completedPuzzlesCount >= t.unlockCount;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'theme-chip' + (activeTheme === t.id ? ' active' : '');
@@ -2940,7 +3015,12 @@
       const entry = ensurePuzzleEntry(currentPuzzleIdx);
       if (!entry.solved || entry.claimed) return;
       entry.claimed = true;
-      money += PUZZLE_CASH_REWARD;
+      if (deusMode && savedRealMoney !== null) {
+        savedRealMoney += PUZZLE_CASH_REWARD;
+        money = 9999;
+      } else {
+        money += PUZZLE_CASH_REWARD;
+      }
       evaluateBadges();
       saveProgressState();
       updateHudCounters();
@@ -2998,6 +3078,9 @@
       sound.deselect();
     });
 
+    // [MODO DEUS - QUITAR ANTES DE LANZAR]
+    deusBtn.addEventListener('click', toggleDeusMode);
+
     buyHintBtn.addEventListener('click', buyHint);
     buyExtraTubeBtn.addEventListener('click', buyExtraTube);
     buyThawBtn.addEventListener('click', buyThaw);
@@ -3010,8 +3093,9 @@
     });
 
     startLevelSelect.addEventListener('change', () => {
+      const maxAllowed = getEffectiveMaxLevelIndex();
       const requested = Number(startLevelSelect.value);
-      if (requested > unlockedIndex) {
+      if (requested > maxAllowed) {
         startLevelSelect.value = String(levelIndex);
         sound.deny();
         return;
@@ -3027,7 +3111,8 @@
     });
 
     playStartBtn.addEventListener('click', () => {
-      const chosenLevel = Math.min(unlockedIndex, Number(startLevelSelect.value) || 0);
+      const maxAllowed = getEffectiveMaxLevelIndex();
+      const chosenLevel = Math.min(maxAllowed, Number(startLevelSelect.value) || 0);
       gameMode = startModeSelect.value;
       modeSelect.value = gameMode;
       startScreen.classList.add('hidden');
@@ -3049,8 +3134,9 @@
     });
 
     levelSelect.addEventListener('change', () => {
+      const maxAllowed = getEffectiveMaxLevelIndex();
       const requested = Number(levelSelect.value);
-      if (requested > unlockedIndex) {
+      if (requested > maxAllowed) {
         levelSelect.value = String(levelIndex);
         sound.deny();
         return;
@@ -3099,7 +3185,8 @@
       }
       if (key === 'z') undoLastMove();
       else if (key === 'r') restartCurrentLevel();
-      else if (key === 'n' && won && levelIndex + 1 <= unlockedIndex) goNextLevel();
+      else if (key === 'n' && won && levelIndex + 1 <= getEffectiveMaxLevelIndex()) goNextLevel();
+      else if (key === 'd') toggleDeusMode(); // [MODO DEUS - QUITAR ANTES DE LANZAR]
       else if (key === 'm') {
         gameMode = gameMode === 'normal' ? 'timed' : 'normal';
         modeSelect.value = gameMode;
