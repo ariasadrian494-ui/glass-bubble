@@ -67,7 +67,7 @@
       --bg-1: #082f49;
       --bg-2: #040b14;
       --amb-1: rgba(34, 211, 238, 0.3);
-      --amb-2: rgba(244, 114, 282, 0.22);
+      --amb-2: rgba(244, 114, 182, 0.22);
     }
 
     body[data-theme="sunset"] {
@@ -297,7 +297,7 @@
 
     .app {
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -359,6 +359,22 @@
       display: inline-block;
     }
 
+    .cascade-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.34);
+      border: 1px solid rgba(125, 211, 252, 0.75);
+      border-radius: 999px;
+      padding: 2px 7px;
+      display: none;
+    }
+
+    .cascade-tag.active {
+      display: inline-block;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
     .money-pill {
       font-size: 0.76rem;
       font-weight: 900;
@@ -394,16 +410,16 @@
 
     .sub-controls {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 5px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 620px) {
       .controls {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .sub-controls {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -413,7 +429,7 @@
       border: 1px solid var(--glass-border);
       border-radius: 11px;
       padding: 8px 6px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -714,6 +730,40 @@
       flex-shrink: 0;
       z-index: 3;
       transition: transform 0.16s ease, opacity 0.1s ease;
+    }
+
+    /* Bolita Prisma / Comodín */
+    .ball.c-prism,
+    .moving-ball.c-prism {
+      background: conic-gradient(from 45deg, #f43f5e, #fb923c, #facc15, #34d399, #38bdf8, #a78bfa, #f472b6, #f43f5e) !important;
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.75), 0 0 12px rgba(255, 255, 255, 0.45) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+    }
+
+    /* Bolita Misteriosa oculta */
+    .ball.mystery {
+      background: radial-gradient(circle at 35% 30%, #475569, #1e293b 82%) !important;
+      border: 1.5px solid rgba(203, 213, 225, 0.55) !important;
+      box-shadow: inset 0 -4px 8px rgba(2, 6, 23, 0.8), 0 4px 10px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    .ball.mystery::before,
+    .ball.mystery::after {
+      display: none !important;
+    }
+
+    .ball.mystery .mystery-glyph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #f8fafc;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      z-index: 4;
+      pointer-events: none;
     }
 
     .ball.frozen::after {
@@ -1250,6 +1300,7 @@
         <span>🔮</span> Glass Ball Sort
         <span id="bossTag" class="boss-tag" style="display:none;">👑 JEFE</span>
         <span id="comboTag" class="combo-tag">🔥 x2</span>
+        <span id="cascadeTag" class="cascade-tag">⚡ Cascada x2</span>
         <span id="moneyPill" class="money-pill">🪙 $<span id="moneyLabel">20</span></span>
       </div>
       <div class="stats">
@@ -1281,6 +1332,7 @@
     <div class="sub-controls">
       <button id="buyExtraTubeBtn" type="button">🧪 +1 Tubo ($120)</button>
       <button id="buyHintBtn" type="button">💡 Pista ($40)</button>
+      <button id="buyThawBtn" type="button">🔥 Descongelar ($50)</button>
       <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/30)</button>
       <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/7)</button>
     </div>
@@ -1288,11 +1340,11 @@
     <div id="bossObjective" class="boss-objective"></div>
 
     <div style="display:flex; justify-content:flex-end;">
-      <button id="helpBtn" type="button" style="padding:5px 10px; font-size:0.72rem;">❔ Reglas y economía</button>
+      <button id="helpBtn" type="button" style="padding:5px 10px; font-size:0.72rem;">❔ Reglas y mecánicas</button>
     </div>
 
     <div id="helpBox" class="help-box">
-      <strong>Mecánicas y Economía:</strong> Cada nivel paga según estrellas (3★ ≈ 5 niveles para un tubo extra de <code>$120</code>, 2★ ≈ 7–8, 1★ ≈ 10; <code>💡 Pista</code> cuesta <code>$40</code>). Las bolitas <strong>❄️ congeladas</strong> se descongelan tras 2 movimientos, y en <strong>⏱ Reloj</strong> cada tubo completo suma <strong>+4s</strong>.<br />
+      <strong>Mecánicas Especiales:</strong> <strong>❓ Misteriosa</strong> revela su color al quedar libre; <strong>🌈 Prisma</strong> encaja sobre cualquier color; <strong>🔥 Descongelar ($50)</strong> quita toda la escarcha (<code>❄️</code>); y mover 2+ bolitas iguales activa <strong>⚡ Cascada</strong>.<br />
       <strong>Atajos:</strong> <strong>Z</strong> deshacer · <strong>R</strong> reiniciar · <strong>N</strong> siguiente al ganar · <strong>M</strong> modo reloj.
     </div>
 
@@ -1363,9 +1415,10 @@
     const MAX_COLORS = 18;
     const COST_EXTRA_TUBE = 120;
     const COST_HINT = 40;
+    const COST_THAW = 50;
     const PUZZLE_CASH_REWARD = 60;
     const TIMED_TUBE_BONUS_SEC = 4;
-    const STORAGE_KEY = 'glass_ball_sort_records_v12_steady';
+    const STORAGE_KEY = 'glass_ball_sort_records_v13_part1';
 
     const ALL_COLORS = [
       'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
@@ -1378,7 +1431,8 @@
       pink: '#f0abfc', yellow: '#fde047', blue: '#93c5fd', silver: '#e2e8f0',
       violet: '#c4b5fd', lime: '#bef264', rose: '#fda4af', teal: '#5eead4',
       amber: '#fcd34d', indigo: '#a5b4fc', coral: '#f9a8d4', mint: '#99f6e4',
-      plum: '#d8b4fe', gold: '#fef08a', ice: '#bae6fd', crimson: '#fecdd3'
+      plum: '#d8b4fe', gold: '#fef08a', ice: '#bae6fd', crimson: '#fecdd3',
+      prism: '#ffffff'
     };
 
     const CELEBRATION_PALETTE = ['#86efac', '#7dd3fc', '#fde047', '#f0abfc', '#fdba74', '#ffffff'];
@@ -1436,11 +1490,17 @@
       const frozenBallsCount = (n >= 4 || boss)
         ? Math.min(3, (boss ? 2 : 1) + Math.floor(n / 25))
         : 0;
+      const mysteryBallsCount = (n >= 6 || boss)
+        ? Math.min(4, (boss ? 2 : 1) + Math.floor(n / 20))
+        : 0;
+      const prismBallsCount = (n >= 8 || boss)
+        ? Math.min(2, boss ? 1 : Math.floor(n / 22))
+        : 0;
 
       return {
         colors, totalTubes, boss, scrambleIntensity,
         targetMoves, seconds, sealedTubesCount, requiredCompletedToUnseal,
-        frozenBallsCount
+        frozenBallsCount, mysteryBallsCount, prismBallsCount
       };
     }
 
@@ -1469,7 +1529,7 @@
       return pool.slice(0, numColors);
     }
 
-    function buildEnredadoPool(chosenColors, scrambleIntensity, rng) {
+    function buildEnredadoPool(chosenColors, scrambleIntensity, rng, prismCount = 0) {
       const pool = [];
       for (const color of chosenColors) {
         for (let i = 0; i < CAPACITY; i++) {
@@ -1495,6 +1555,12 @@
           }
         }
       }
+
+      for (let pr = 0; pr < prismCount && pool.length > 0; pr++) {
+        const idx = Math.floor(rng() * pool.length);
+        pool[idx] = 'prism';
+      }
+
       return pool;
     }
 
@@ -1555,8 +1621,8 @@
       return `${mins}:${rem}`;
     }
 
-    function buildScrambledLevel(levelIdx) {
-      const { colors: numColors, scrambleIntensity } = getLevelSpec(levelIdx);
+    function buildScrambledLevel(levelIdx, spec) {
+      const { colors: numColors, scrambleIntensity, prismBallsCount } = spec;
       let tubes = [];
       let attempts = 0;
 
@@ -1564,7 +1630,7 @@
         attempts++;
         const rng = createSeededRng((levelIdx + 1) * 104729 + attempts * 8191);
         const chosenColors = pickLevelColors(levelIdx, numColors, rng);
-        const pool = buildEnredadoPool(chosenColors, scrambleIntensity, rng);
+        const pool = buildEnredadoPool(chosenColors, scrambleIntensity, rng, prismBallsCount);
         tubes = [];
 
         for (let t = 0; t < numColors; t++) {
@@ -1599,8 +1665,8 @@
       if (spec.frozenBallsCount <= 0) return map;
       const candidates = [];
       tubesArr.forEach((tube, tIdx) => {
-        tube.forEach((_, bIdx) => {
-          candidates.push(`${tIdx}:${bIdx}`);
+        tube.forEach((color, bIdx) => {
+          if (color !== 'prism') candidates.push(`${tIdx}:${bIdx}`);
         });
       });
       const rng = createSeededRng((levelIdx + 1) * 55001 + 17);
@@ -1615,6 +1681,38 @@
       return map;
     }
 
+    function createMysterySetForLevel(levelIdx, tubesArr, spec) {
+      const set = new Set();
+      if (spec.mysteryBallsCount <= 0) return set;
+      const candidates = [];
+      tubesArr.forEach((tube, tIdx) => {
+        tube.forEach((color, bIdx) => {
+          if (bIdx < tube.length - 1 && color !== 'prism') {
+            candidates.push(`${tIdx}:${bIdx}`);
+          }
+        });
+      });
+      const rng = createSeededRng((levelIdx + 1) * 77003 + 29);
+      for (let i = candidates.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+      }
+      const count = Math.min(spec.mysteryBallsCount, candidates.length);
+      for (let k = 0; k < count; k++) {
+        set.add(candidates[k]);
+      }
+      return set;
+    }
+
+    function revealExposedMysteryBalls() {
+      tubes.forEach((tube, tIdx) => {
+        if (tube.length > 0) {
+          const topKey = `${tIdx}:${tube.length - 1}`;
+          mysteryBalls.delete(topKey);
+        }
+      });
+    }
+
     function cloneFrozenMap(fm) {
       return { ...fm };
     }
@@ -1626,16 +1724,17 @@
       return frozenBalls[key] || 0;
     }
 
+    function hasAnyFrozenBall() {
+      return Object.values(frozenBalls).some(v => v > 0);
+    }
+
     function decrementFrozenBalls() {
-      let changed = false;
       for (const key of Object.keys(frozenBalls)) {
         if (frozenBalls[key] > 0) {
           frozenBalls[key] -= 1;
           if (frozenBalls[key] <= 0) delete frozenBalls[key];
-          changed = true;
         }
       }
-      return changed;
     }
 
     function renderArtToCanvas(canvas, puzzleIndex) {
@@ -1859,6 +1958,7 @@
     let tubes = [];
     let sealedTubes = new Set();
     let frozenBalls = {};
+    let mysteryBalls = new Set();
     let history = [];
     let selectedTube = null;
     let moves = 0;
@@ -1883,6 +1983,7 @@
     const topBar = document.getElementById('topBar');
     const bossTag = document.getElementById('bossTag');
     const comboTag = document.getElementById('comboTag');
+    const cascadeTag = document.getElementById('cascadeTag');
     const moneyLabel = document.getElementById('moneyLabel');
     const bossObjective = document.getElementById('bossObjective');
     const tubesArea = document.getElementById('tubesArea');
@@ -1905,8 +2006,20 @@
     const nextBtn = document.getElementById('nextBtn');
     const buyExtraTubeBtn = document.getElementById('buyExtraTubeBtn');
     const buyHintBtn = document.getElementById('buyHintBtn');
+    const buyThawBtn = document.getElementById('buyThawBtn');
     const albumCountLabel = document.getElementById('albumCountLabel');
     const badgesCountLabel = document.getElementById('badgesCountLabel');
+
+    let cascadeTimeout = null;
+    function showCascadeBadge(count) {
+      if (count < 2) return;
+      cascadeTag.textContent = `⚡ Cascada x${count}`;
+      cascadeTag.classList.add('active');
+      if (cascadeTimeout) clearTimeout(cascadeTimeout);
+      cascadeTimeout = setTimeout(() => {
+        cascadeTag.classList.remove('active');
+      }, 1500);
+    }
 
     function triggerScreenShake() {
       document.body.classList.remove('screen-shake');
@@ -1937,6 +2050,7 @@
       moneyLabel.textContent = String(money);
       buyExtraTubeBtn.disabled = won || timedOut || isAnimating || extraTubeBoughtThisLevel || money < COST_EXTRA_TUBE;
       buyHintBtn.disabled = won || timedOut || isAnimating || money < COST_HINT;
+      buyThawBtn.disabled = won || timedOut || isAnimating || !hasAnyFrozenBall() || money < COST_THAW;
       albumCountLabel.textContent = String(getUnlockedPuzzleCount());
       badgesCountLabel.textContent = String(unlockedBadges.length);
     }
@@ -2095,6 +2209,7 @@
     function isTubeCompleted(tube) {
       if (tube.length !== CAPACITY) return false;
       const first = tube[0];
+      if (first === 'prism') return false;
       return tube.every(c => c === first);
     }
 
@@ -2107,6 +2222,7 @@
       if (src.length === 0 || isTubeCompleted(src)) return false;
       if (dst.length >= CAPACITY || isTubeCompleted(dst)) return false;
       const movingColor = topColor(src);
+      if (movingColor === 'prism') return true;
       if (dst.length === 0) return true;
       return topColor(dst) === movingColor;
     }
@@ -2159,9 +2275,11 @@
       levelIndex = safeIdx;
       const spec = getLevelSpec(levelIndex);
       levelLabel.textContent = String(levelIndex + 1);
-      tubes = buildScrambledLevel(levelIndex);
+      tubes = buildScrambledLevel(levelIndex, spec);
       sealedTubes = new Set();
       frozenBalls = createFrozenMapForLevel(levelIndex, tubes, spec);
+      mysteryBalls = createMysterySetForLevel(levelIndex, tubes, spec);
+      revealExposedMysteryBalls();
 
       if (spec.boss && spec.sealedTubesCount > 0) {
         const candidates = [];
@@ -2187,6 +2305,7 @@
       hiddenDestinationSlot = null;
       lastLandedSlot = null;
       movesLabel.textContent = '0';
+      cascadeTag.classList.remove('active');
       updateStreakUi();
       winBanner.classList.remove('active');
       deadlockBanner.classList.remove('active');
@@ -2379,20 +2498,26 @@
         streak,
         sealedTubes: new Set(sealedTubes),
         frozenBalls: cloneFrozenMap(frozenBalls),
+        mysteryBalls: new Set(mysteryBalls),
         remainingSeconds
       });
 
       const src = tubes[fromIdx];
       const dst = tubes[toIdx];
       const movingColor = topColor(src);
-      const joinedSameColor = dst.length > 0 && topColor(dst) === movingColor;
+      const joinedSameColor = dst.length > 0 && (topColor(dst) === movingColor || movingColor === 'prism' || topColor(dst) === 'prism');
 
       const batch = [];
       while (src.length > 0 && dst.length + batch.length < CAPACITY && topColor(src) === movingColor) {
         const popIdx = src.length - 1;
         const fKey = `${fromIdx}:${popIdx}`;
         if (frozenBalls[fKey]) delete frozenBalls[fKey];
+        mysteryBalls.delete(fKey);
         batch.push(src.pop());
+      }
+
+      if (batch.length >= 2) {
+        showCascadeBadge(batch.length);
       }
 
       const { ballSize, liftOffset } = getMetrics();
@@ -2409,6 +2534,7 @@
           moves += 1;
           movesLabel.textContent = String(moves);
           decrementFrozenBalls();
+          revealExposedMysteryBalls();
 
           const completedNow = isTubeCompleted(dst);
           if (completedNow || joinedSameColor) {
@@ -2563,15 +2689,23 @@
             lastLandedSlot.tubeIdx === tIdx &&
             lastLandedSlot.slotIdx === bIdx;
           const iceVal = frozenBalls[`${tIdx}:${bIdx}`] || 0;
+          const isMystery = !isTop && mysteryBalls.has(`${tIdx}:${bIdx}`);
 
           ball.className =
             `ball c-${color}` +
             (isTop ? ' top-ball' : '') +
             (isHidden ? ' hidden-slot' : '') +
             (justLanded ? ` ${landClass}` : '') +
-            (iceVal > 0 ? ' frozen' : '');
+            (iceVal > 0 ? ' frozen' : '') +
+            (isMystery ? ' mystery' : '');
           if (iceVal > 0) {
             ball.setAttribute('data-ice', String(iceVal));
+          }
+          if (isMystery) {
+            const glyph = document.createElement('span');
+            glyph.className = 'mystery-glyph';
+            glyph.textContent = '?';
+            ball.appendChild(glyph);
           }
           tubeEl.appendChild(ball);
         });
@@ -2593,6 +2727,7 @@
       streak = prev.streak || 0;
       sealedTubes = prev.sealedTubes ? new Set(prev.sealedTubes) : new Set();
       frozenBalls = prev.frozenBalls ? cloneFrozenMap(prev.frozenBalls) : {};
+      mysteryBalls = prev.mysteryBalls ? new Set(prev.mysteryBalls) : new Set();
       if (typeof prev.remainingSeconds === 'number') {
         remainingSeconds = prev.remainingSeconds;
         renderTimerDisplay();
@@ -2652,6 +2787,20 @@
       updateHudCounters();
       sound.select();
       render();
+    }
+
+    function buyThaw() {
+      if (won || timedOut || isAnimating || !hasAnyFrozenBall() || money < COST_THAW) {
+        sound.deny();
+        return;
+      }
+      money -= COST_THAW;
+      frozenBalls = {};
+      saveProgressState();
+      updateHudCounters();
+      sound.completeTube();
+      render();
+      refreshStatusBanners();
     }
 
     const albumModal = document.getElementById('albumModal');
@@ -2851,6 +3000,7 @@
 
     buyHintBtn.addEventListener('click', buyHint);
     buyExtraTubeBtn.addEventListener('click', buyExtraTube);
+    buyThawBtn.addEventListener('click', buyThaw);
 
     document.querySelectorAll('.mat-tile').forEach(tile => {
       tile.addEventListener('click', () => {
