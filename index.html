@@ -17,12 +17,12 @@
       --accent: #38bdf8;
       --auto-scale: 1;
       --tube-w: calc(clamp(30px, 11vw, 50px) * var(--auto-scale));
-      --tube-h: calc(clamp(96px, 20.5dvh, 166px) * var(--auto-scale));
+      --tube-h: calc(clamp(100px, 21dvh, 170px) * var(--auto-scale));
       --ball-sz: calc(clamp(20px, 7.6vw, 34px) * var(--auto-scale));
       --ball-gap: calc(clamp(1.5px, 0.45vw, 3px) * var(--auto-scale));
       --pad-bottom: calc(clamp(3px, 0.7dvh, 6px) * var(--auto-scale));
       --lift-y: calc(-1 * clamp(11px, 2.6dvh, 22px) * var(--auto-scale));
-      --tube-gap-v: calc(clamp(10px, 2dvh, 20px) * var(--auto-scale));
+      --tube-gap-v: calc(clamp(10px, 2.1dvh, 20px) * var(--auto-scale));
       --tube-gap-h: calc(clamp(5px, 2vw, 12px) * var(--auto-scale));
     }
 
@@ -106,16 +106,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: max(5px, env(safe-area-inset-top)) clamp(6px, 2vw, 12px) max(6px, env(safe-area-inset-bottom));
-      gap: clamp(3px, 0.6dvh, 6px);
-    }
-
-    @media (max-height: 660px) {
-      button, select {
-        min-height: 29px;
-        padding: 3px 4px;
-        font-size: 0.64rem;
-      }
+      padding: max(6px, env(safe-area-inset-top)) clamp(8px, 2.2vw, 14px) max(8px, env(safe-area-inset-bottom));
+      gap: clamp(4px, 0.8dvh, 8px);
     }
 
     body.screen-shake {
@@ -177,19 +169,27 @@
 
     .start-card {
       width: 100%;
-      max-width: min(420px, 96vw);
+      max-width: min(430px, 96vw);
       max-height: 94dvh;
       overflow-y: auto;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 20px;
-      padding: clamp(12px, 2.5dvh, 18px) clamp(10px, 3vw, 16px);
+      padding: clamp(12px, 2.4dvh, 18px) clamp(10px, 3vw, 16px);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: clamp(8px, 1.6dvh, 13px);
+      gap: clamp(8px, 1.5dvh, 12px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .start-top-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .studio-badge {
@@ -209,6 +209,11 @@
       font-weight: 900;
       letter-spacing: 0.3px;
       line-height: 1.1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .mat-showcase {
@@ -319,6 +324,13 @@
       gap: 7px;
     }
 
+    .start-extras {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
     .play-cta {
       width: 100%;
       min-height: 42px;
@@ -339,7 +351,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(3px, 0.6dvh, 6px);
+      gap: clamp(4px, 0.7dvh, 7px);
       min-height: 0;
     }
 
@@ -347,11 +359,11 @@
       background: var(--glass-panel);
       border: 1px solid var(--glass-border);
       border-radius: 12px;
-      padding: 5px 8px;
+      padding: 6px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       flex-wrap: wrap;
       backdrop-filter: blur(10px);
       flex-shrink: 0;
@@ -363,10 +375,10 @@
 
     .brand {
       font-weight: 800;
-      font-size: clamp(0.72rem, 2.3vw, 0.84rem);
+      font-size: clamp(0.74rem, 2.3vw, 0.86rem);
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -377,14 +389,14 @@
       background: rgba(220, 38, 38, 0.38);
       border: 1px solid rgba(251, 191, 36, 0.85);
       border-radius: 999px;
-      padding: 1px 5px;
+      padding: 1px 6px;
     }
 
     .combo-tag, .cascade-tag {
       font-size: 0.6rem;
       font-weight: 800;
       border-radius: 999px;
-      padding: 1px 5px;
+      padding: 1px 6px;
       display: none;
     }
 
@@ -405,19 +417,19 @@
     .cascade-tag.active { display: inline-block; }
 
     .money-pill {
-      font-size: clamp(0.64rem, 2vw, 0.7rem);
+      font-size: clamp(0.66rem, 2vw, 0.72rem);
       font-weight: 900;
       color: #fde047;
       background: rgba(202, 138, 4, 0.22);
       border: 1px solid rgba(250, 204, 21, 0.55);
       border-radius: 999px;
-      padding: 1px 6px;
+      padding: 1px 7px;
     }
 
     .stats {
       display: flex;
-      gap: clamp(4px, 1.4vw, 8px);
-      font-size: clamp(0.62rem, 1.95vw, 0.7rem);
+      gap: clamp(5px, 1.5vw, 10px);
+      font-size: clamp(0.64rem, 2vw, 0.72rem);
       font-weight: 700;
       color: var(--muted);
       flex-wrap: wrap;
@@ -429,44 +441,41 @@
     .thumb-dock {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       background: rgba(10, 14, 26, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 13px;
-      padding: 5px;
+      border-radius: 14px;
+      padding: 6px;
       backdrop-filter: blur(10px);
       flex-shrink: 0;
     }
 
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px;
-    }
-
-    .sub-controls {
+    .play-tools {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px;
+      gap: 5px;
     }
 
-    @media (min-width: 640px) {
-      .controls {
-        grid-template-columns: repeat(7, minmax(0, 1fr));
-      }
-      .sub-controls {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+    .play-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    @media (min-width: 600px) {
+      .play-actions {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
     }
 
     button, select {
-      min-height: clamp(31px, 4.3dvh, 38px);
+      min-height: clamp(33px, 4.5dvh, 38px);
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
       color: var(--text);
       border: 1px solid var(--glass-border);
       border-radius: 9px;
-      padding: 4px 4px;
-      font-size: clamp(0.62rem, 1.9vw, 0.7rem);
+      padding: 4px 6px;
+      font-size: clamp(0.64rem, 1.95vw, 0.72rem);
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -511,8 +520,8 @@
       border: 1px solid rgba(125, 211, 252, 0.45);
       border-radius: 11px;
       padding: 5px 9px;
-      font-size: clamp(0.62rem, 1.9vw, 0.7rem);
-      line-height: 1.28;
+      font-size: clamp(0.63rem, 1.9vw, 0.7rem);
+      line-height: 1.3;
       color: #e2e8f0;
       flex-shrink: 0;
     }
@@ -523,8 +532,8 @@
     .tubes-area {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 15px;
-      padding: calc(clamp(14px, 2.5dvh, 24px) * var(--auto-scale) + 4px) clamp(5px, 1.8vw, 12px) calc(clamp(6px, 1.2dvh, 12px) * var(--auto-scale) + 2px);
+      border-radius: 16px;
+      padding: calc(clamp(16px, 2.8dvh, 26px) * var(--auto-scale) + 4px) clamp(6px, 2vw, 14px) calc(clamp(6px, 1.2dvh, 12px) * var(--auto-scale) + 2px);
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -1135,11 +1144,18 @@
   </style>
 </head>
 <body data-mat="glass" data-theme="default">
-  <!-- PANTALLA DE PRESENTACIÓN -->
+  <!-- PANTALLA DE INICIO CON EXTRAS, LOGROS, ÁLBUM Y DEUS -->
   <section id="startScreen" class="start-screen" aria-label="Pantalla de inicio">
     <div class="start-card">
-      <div class="studio-badge">GASTER STUDIO BY AEAT</div>
-      <h1 class="hero-title">🔮 Glass Ball Sort</h1>
+      <div class="start-top-row">
+        <div class="studio-badge">GASTER STUDIO BY AEAT</div>
+        <span class="money-pill">🪙 $<span id="startMoneyLabel">20</span></span>
+      </div>
+
+      <h1 class="hero-title">
+        <span>🔮 Glass Ball Sort</span>
+        <span class="deus-tag">🛠️ DEUS</span>
+      </h1>
 
       <div class="mat-showcase" role="group" aria-label="Elegir material">
         <button type="button" class="mat-tile active" data-mat-choice="glass">
@@ -1164,11 +1180,18 @@
         </select>
       </div>
 
+      <div class="start-extras">
+        <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/30)</button>
+        <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/7)</button>
+        <!-- [MODO DEUS - QUITAR ANTES DE LANZAR] -->
+        <button id="deusBtn" type="button">🛠️ Deus</button>
+      </div>
+
       <button id="playStartBtn" type="button" class="play-cta">▶ Jugar</button>
     </div>
   </section>
 
-  <!-- INTERFAZ DEL JUEGO -->
+  <!-- INTERFAZ DEL JUEGO LIMPIA Y CENTRADA EN EL TABLERO -->
   <div class="app">
     <div id="topBar" class="top-bar">
       <div class="brand">
@@ -1191,7 +1214,7 @@
     <div id="bossObjective" class="boss-objective"></div>
 
     <div id="helpBox" class="help-box">
-      <strong>Mecánicas:</strong> <strong>❓ Misteriosa</strong> revela su color al quedar libre; <strong>🌈 Prisma</strong> encaja sobre cualquier color; <strong>🔥 Descongelar ($50)</strong> quita <code>❄️</code>; 2+ iguales activan <strong>⚡ Cascada</strong>. Atajos: <strong>Z</strong> atrás, <strong>R</strong> reiniciar, <strong>N</strong> siguiente, <strong>M</strong> reloj, <strong>D</strong> Deus.
+      <strong>Mecánicas:</strong> <strong>❓ Misteriosa</strong> revela su color al quedar libre; <strong>🌈 Prisma</strong> encaja sobre cualquier color; <strong>🔥 Descongelar ($50)</strong> quita <code>❄️</code>; 2+ iguales activan <strong>⚡ Cascada</strong>. Atajos: <strong>Z</strong> atrás, <strong>R</strong> reiniciar, <strong>N</strong> siguiente, <strong>M</strong> reloj.
     </div>
 
     <div id="deadlockBanner" class="deadlock-banner">
@@ -1212,39 +1235,26 @@
 
     <div id="tubesArea" class="tubes-area"></div>
 
-    <!-- DOCK INFERIOR ERGONÓMICO PARA PULGARES -->
+    <!-- DOCK DE JUEGO ESENCIAL -->
     <div class="thumb-dock">
-      <div class="sub-controls">
+      <div class="play-tools">
         <button id="buyExtraTubeBtn" type="button">🧪 +1 Tubo ($120)</button>
         <button id="buyHintBtn" type="button">💡 Pista ($40)</button>
         <button id="buyThawBtn" type="button">🔥 Descongelar ($50)</button>
-        <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/30)</button>
-        <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/7)</button>
-        <!-- [MODO DEUS - QUITAR ANTES DE LANZAR] -->
-        <button id="deusBtn" type="button">🛠️ Deus</button>
       </div>
 
-      <div class="controls">
+      <div class="play-actions">
         <button id="homeBtn" type="button">🏠 Inicio</button>
-        <select id="levelSelect" aria-label="Seleccionar nivel"></select>
-        <select id="modeSelect" aria-label="Modo de juego">
-          <option value="normal" selected>🧘 Normal</option>
-          <option value="timed">⏱ Reloj</option>
-        </select>
-        <select id="materialSelect" aria-label="Material">
-          <option value="glass" selected>🔮 Vidrio</option>
-          <option value="rubber">🏀 Goma</option>
-          <option value="jelly">🍮 Gelatina</option>
-        </select>
         <button id="undoBtn" type="button">↩ Atrás</button>
         <button id="resetBtn" type="button">↻ Reiniciar</button>
         <button id="soundBtn" type="button">🔊 Audio</button>
+        <button id="helpBtn" type="button">❔ Reglas</button>
       </div>
     </div>
 
     <div class="bottom-meta">
       <span class="studio-footer">GASTER STUDIO BY AEAT</span>
-      <button id="helpBtn" type="button" style="min-height:24px; padding:1px 7px; font-size:0.62rem;">❔ Reglas</button>
+      <span id="matIndicator" class="studio-footer"></span>
     </div>
   </div>
 
@@ -1641,7 +1651,6 @@
       return pieces.every((val, idx) => val === idx);
     }
 
-    /* AUDIO REFINADO PARA VIDRIO, GOMA Y GELATINA */
     class MaterialAudio {
       constructor() {
         this.ctx = null;
@@ -1835,6 +1844,7 @@
     const startScreen = document.getElementById('startScreen');
     const startLevelSelect = document.getElementById('startLevelSelect');
     const startModeSelect = document.getElementById('startModeSelect');
+    const startMoneyLabel = document.getElementById('startMoneyLabel');
     const playStartBtn = document.getElementById('playStartBtn');
     const homeBtn = document.getElementById('homeBtn');
 
@@ -1845,9 +1855,6 @@
     const moneyLabel = document.getElementById('moneyLabel');
     const bossObjective = document.getElementById('bossObjective');
     const tubesArea = document.getElementById('tubesArea');
-    const levelSelect = document.getElementById('levelSelect');
-    const modeSelect = document.getElementById('modeSelect');
-    const materialSelect = document.getElementById('materialSelect');
     const levelLabel = document.getElementById('levelLabel');
     const tubesCountLabel = document.getElementById('tubesCountLabel');
     const movesLabel = document.getElementById('movesLabel');
@@ -1867,6 +1874,7 @@
     const buyThawBtn = document.getElementById('buyThawBtn');
     const albumCountLabel = document.getElementById('albumCountLabel');
     const badgesCountLabel = document.getElementById('badgesCountLabel');
+    const matIndicator = document.getElementById('matIndicator');
     const deusBtn = document.getElementById('deusBtn');
 
     function applyAutoViewportScale() {
@@ -1879,14 +1887,14 @@
       else if (count >= 8) densityScale = 0.92;
 
       const areaRect = tubesArea.getBoundingClientRect();
-      const availH = areaRect.height > 80 ? areaRect.height : window.innerHeight * 0.52;
+      const availH = areaRect.height > 80 ? areaRect.height : window.innerHeight * 0.56;
       const estCols = Math.max(4, Math.floor((areaRect.width || window.innerWidth) / 42));
       const estRows = Math.max(1, Math.ceil(count / estCols));
       const neededRowBudget = estRows * (118 * densityScale + 14);
       const heightRatio = neededRowBudget > availH ? Math.max(0.68, availH / neededRowBudget) : 1;
 
       const vhRatio = window.innerHeight < 680 ? Math.max(0.78, window.innerHeight / 680) : 1;
-      const finalScale = Math.max(0.56, Math.min(1.05, densityScale * heightRatio * vhRatio));
+      const finalScale = Math.max(0.56, Math.min(1.06, densityScale * heightRatio * vhRatio));
       document.documentElement.style.setProperty('--auto-scale', finalScale.toFixed(3));
     }
 
@@ -1955,6 +1963,7 @@
 
     function updateHudCounters() {
       moneyLabel.textContent = String(money);
+      startMoneyLabel.textContent = String(money);
       buyExtraTubeBtn.disabled = won || timedOut || isAnimating || extraTubeBoughtThisLevel || money < COST_EXTRA_TUBE;
       buyHintBtn.disabled = won || timedOut || isAnimating || money < COST_HINT;
       buyThawBtn.disabled = won || timedOut || isAnimating || !hasAnyFrozenBall() || money < COST_THAW;
@@ -1981,15 +1990,15 @@
     function syncMaterial(mat) {
       sound.material = mat;
       document.body.setAttribute('data-mat', mat);
-      materialSelect.value = mat;
       document.querySelectorAll('.mat-tile').forEach(tile => {
         tile.classList.toggle('active', tile.dataset.matChoice === mat);
       });
+      const matNames = { glass: 'VIDRIO', rubber: 'GOMA', jelly: 'GELATINA' };
+      matIndicator.textContent = matNames[mat] || 'VIDRIO';
     }
 
     function populateLevelSelect() {
       const maxAllowed = getEffectiveMaxLevelIndex();
-      levelSelect.innerHTML = '';
       startLevelSelect.innerHTML = '';
       for (let idx = 0; idx < TOTAL_LEVELS; idx++) {
         const isLocked = idx > maxAllowed;
@@ -1998,19 +2007,12 @@
         const bossPrefix = isBossLevel(idx) ? '👑 ' : '';
         const label = isLocked ? `🔒 ${bossPrefix}Nv ${idx + 1}` : `${bossPrefix}Nv ${idx + 1}${starsText}`;
 
-        const opt1 = document.createElement('option');
-        opt1.value = String(idx);
-        opt1.textContent = label;
-        opt1.disabled = isLocked;
-        levelSelect.appendChild(opt1);
-
-        const opt2 = document.createElement('option');
-        opt2.value = String(idx);
-        opt2.textContent = label;
-        opt2.disabled = isLocked;
-        startLevelSelect.appendChild(opt2);
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = label;
+        opt.disabled = isLocked;
+        startLevelSelect.appendChild(opt);
       }
-      levelSelect.value = String(levelIndex);
       startLevelSelect.value = String(levelIndex);
     }
 
@@ -2862,6 +2864,8 @@
       tile.addEventListener('click', () => {
         syncMaterial(tile.dataset.matChoice);
         sound.select();
+        if (!startScreen.classList.contains('hidden')) return;
+        render();
       });
     });
 
@@ -2878,7 +2882,6 @@
 
     startModeSelect.addEventListener('change', () => {
       gameMode = startModeSelect.value;
-      modeSelect.value = gameMode;
       renderTimerDisplay();
       sound.select();
     });
@@ -2887,7 +2890,6 @@
       const maxAllowed = getEffectiveMaxLevelIndex();
       const chosenLevel = Math.min(maxAllowed, Number(startLevelSelect.value) || 0);
       gameMode = startModeSelect.value;
-      modeSelect.value = gameMode;
       startScreen.classList.add('hidden');
       sound.select();
       if (chosenLevel !== levelIndex || moves > 0 || won || timedOut) loadLevel(chosenLevel);
@@ -2901,33 +2903,9 @@
       stopTimer();
       populateLevelSelect();
       startModeSelect.value = gameMode;
+      updateHudCounters();
       startScreen.classList.remove('hidden');
       sound.deselect();
-    });
-
-    levelSelect.addEventListener('change', () => {
-      const maxAllowed = getEffectiveMaxLevelIndex();
-      const requested = Number(levelSelect.value);
-      if (requested > maxAllowed) {
-        levelSelect.value = String(levelIndex);
-        sound.deny();
-        return;
-      }
-      loadLevel(requested);
-    });
-
-    modeSelect.addEventListener('change', () => {
-      gameMode = modeSelect.value;
-      startModeSelect.value = gameMode;
-      sound.select();
-      startTimerForLevel();
-      refreshStatusBanners();
-    });
-
-    materialSelect.addEventListener('change', () => {
-      syncMaterial(materialSelect.value);
-      sound.select();
-      render();
     });
 
     document.getElementById('undoBtn').addEventListener('click', undoLastMove);
@@ -2966,7 +2944,6 @@
       else if (key === 'd') toggleDeusMode(); // [MODO DEUS - QUITAR ANTES DE LANZAR]
       else if (key === 'm') {
         gameMode = gameMode === 'normal' ? 'timed' : 'normal';
-        modeSelect.value = gameMode;
         startModeSelect.value = gameMode;
         sound.select();
         startTimerForLevel();
