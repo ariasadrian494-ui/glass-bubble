@@ -1009,6 +1009,24 @@
 
     .modal-title { font-size: 0.9rem; font-weight: 900; }
 
+    .puzzle-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.65rem;
+      color: #cbd5e1;
+    }
+
+    .puzzle-cat-pill {
+      font-weight: 800;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
     .album-strip {
       display: flex;
       gap: 5px;
@@ -1040,8 +1058,8 @@
     }
 
     .puzzle-grid {
-      width: min(210px, 56vw);
-      height: min(210px, 56vw);
+      width: min(216px, 58vw);
+      height: min(216px, 58vw);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
@@ -1181,7 +1199,7 @@
       </div>
 
       <div class="start-extras">
-        <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/30)</button>
+        <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/15)</button>
         <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/7)</button>
         <!-- [MODO DEUS - QUITAR ANTES DE LANZAR] -->
         <button id="deusBtn" type="button">🛠️ Deus</button>
@@ -1262,8 +1280,13 @@
   <div id="albumModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Álbum y rompecabezas">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">🧩 Álbum de Láminas (cada 5 niveles)</div>
+        <div class="modal-title">🧩 Álbum de 15 Láminas</div>
         <button id="closeAlbumBtn" type="button" style="min-height:30px; padding:2px 8px;">✕</button>
+      </div>
+
+      <div class="puzzle-meta">
+        <span id="puzzleCategoryPill" class="puzzle-cat-pill">Naturaleza</span>
+        <span>Desbloqueo cada 5 niveles</span>
       </div>
 
       <div id="albumStrip" class="album-strip"></div>
@@ -1300,14 +1323,34 @@
     const CAPACITY = 4;
     const EMPTY_TUBES = 2;
     const TOTAL_LEVELS = 150;
-    const TOTAL_PUZZLES = 30;
+    const TOTAL_PUZZLES = 15;
     const MAX_COLORS = 18;
     const COST_EXTRA_TUBE = 120;
     const COST_HINT = 40;
     const COST_THAW = 50;
     const PUZZLE_CASH_REWARD = 60;
     const TIMED_TUBE_BONUS_SEC = 4;
-    const STORAGE_KEY = 'glass_ball_sort_records_v13_part1';
+    const PUZZLE_IMAGE_BASE = './assets/puzzles';
+    const STORAGE_KEY = 'glass_ball_sort_records_v14_puzzles15';
+
+    // 15 rompecabezas reconocibles con composición clara y alto contraste
+    const PUZZLE_DEFS = [
+      { id: 1,  category: 'Naturaleza',        title: 'Amanecer en montañas',   scene: 'sunrise_mountains' },
+      { id: 2,  category: 'Naturaleza',        title: 'Faro junto al mar',      scene: 'lighthouse_sea' },
+      { id: 3,  category: 'Naturaleza',        title: 'Árbol en pradera',       scene: 'tree_meadow' },
+      { id: 4,  category: 'Naturaleza',        title: 'Cascada en la selva',    scene: 'jungle_waterfall' },
+      { id: 5,  category: 'Naturaleza',        title: 'Laguna con reflejos',    scene: 'crystal_lagoon' },
+      { id: 6,  category: 'Objetos y escenas', title: 'Taza de café caliente',  scene: 'coffee_cup' },
+      { id: 7,  category: 'Objetos y escenas', title: 'Bicicleta urbana',       scene: 'bicycle' },
+      { id: 8,  category: 'Objetos y escenas', title: 'Frutas tropicales',      scene: 'tropical_fruits' },
+      { id: 9,  category: 'Objetos y escenas', title: 'Cabaña al atardecer',    scene: 'sunset_cabin' },
+      { id: 10, category: 'Objetos y escenas', title: 'Reloj de arena',         scene: 'hourglass' },
+      { id: 11, category: 'Fauna y juego',     title: 'Zorro en primer plano',  scene: 'fox_portrait' },
+      { id: 12, category: 'Fauna y juego',     title: 'Tortuga marina',         scene: 'sea_turtle' },
+      { id: 13, category: 'Fauna y juego',     title: 'Mariposa simétrica',    scene: 'butterfly' },
+      { id: 14, category: 'Fauna y juego',     title: 'Esfera de cristal',      scene: 'crystal_orb' },
+      { id: 15, category: 'Fauna y juego',     title: 'Isla flotante',          scene: 'floating_island' }
+    ];
 
     const ALL_COLORS = [
       'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
@@ -1334,6 +1377,32 @@
       { id: 'three_stars',  name: '★★★ Precisión',       desc: 'Consigue 3 estrellas en cualquier nivel.' },
       { id: 'veteran_15', name: '🚀 Camino Avanzado',  desc: 'Desbloquea el nivel 15 o superior.' }
     ];
+
+    const externalImageCache = new Map();
+
+    function getExternalPuzzleImage(puzzleIndex, onReady) {
+      const def = PUZZLE_DEFS[puzzleIndex];
+      if (!def) return null;
+      const numStr = String(def.id).padStart(2, '0');
+      const url = `${PUZZLE_IMAGE_BASE}/${numStr}.webp`;
+
+      if (externalImageCache.has(url)) {
+        const cached = externalImageCache.get(url);
+        return cached.status === 'loaded' ? cached.img : null;
+      }
+
+      const entry = { status: 'loading', img: new Image() };
+      entry.img.onload = () => {
+        entry.status = 'loaded';
+        if (typeof onReady === 'function') onReady();
+      };
+      entry.img.onerror = () => {
+        entry.status = 'error';
+      };
+      entry.img.src = url;
+      externalImageCache.set(url, entry);
+      return null;
+    }
 
     function createSeededRng(seed) {
       let state = seed >>> 0;
@@ -1587,41 +1656,371 @@
       }
     }
 
-    function renderArtToCanvas(canvas, puzzleIndex) {
+    // Dibuja composiciones claras y reconocibles para cada una de las 15 láminas
+    function drawFallbackScene(ctx, w, h, sceneId) {
+      ctx.clearRect(0, 0, w, h);
+
+      if (sceneId === 'sunrise_mountains') {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.65);
+        sky.addColorStop(0, '#1e3a8a');
+        sky.addColorStop(0.55, '#f97316');
+        sky.addColorStop(1, '#fde047');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#fffbeb';
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.44, w * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#312e81';
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.72);
+        ctx.lineTo(w * 0.28, h * 0.42);
+        ctx.lineTo(w * 0.58, h * 0.72);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.42, h * 0.72);
+        ctx.lineTo(w * 0.75, h * 0.36);
+        ctx.lineTo(w, h * 0.72);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#090d16';
+        ctx.fillRect(0, h * 0.72, w, h * 0.28);
+      } else if (sceneId === 'lighthouse_sea') {
+        ctx.fillStyle = '#0ea5e9';
+        ctx.fillRect(0, 0, w, h * 0.64);
+        ctx.fillStyle = '#0369a1';
+        ctx.fillRect(0, h * 0.64, w, h * 0.36);
+
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(w * 0.22, h * 0.22, w * 0.09, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.58, h * 0.26);
+        ctx.lineTo(w * 0.72, h * 0.26);
+        ctx.lineTo(w * 0.76, h * 0.66);
+        ctx.lineTo(w * 0.54, h * 0.66);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(w * 0.56, h * 0.42, w * 0.18, h * 0.09);
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.56, h * 0.26);
+        ctx.lineTo(w * 0.65, h * 0.16);
+        ctx.lineTo(w * 0.74, h * 0.26);
+        ctx.closePath();
+        ctx.fill();
+      } else if (sceneId === 'tree_meadow') {
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(0, 0, w, h * 0.65);
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(0, h * 0.65, w, h * 0.35);
+
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(w * 0.45, h * 0.48, w * 0.1, h * 0.24);
+
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.36, w * 0.2, 0, Math.PI * 2);
+        ctx.arc(w * 0.36, h * 0.44, w * 0.14, 0, Math.PI * 2);
+        ctx.arc(w * 0.64, h * 0.44, w * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (sceneId === 'jungle_waterfall') {
+        ctx.fillStyle = '#14532d';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#166534';
+        ctx.fillRect(0, 0, w * 0.34, h);
+        ctx.fillRect(w * 0.66, 0, w * 0.34, h);
+
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fillRect(w * 0.38, h * 0.12, w * 0.24, h * 0.68);
+        ctx.fillStyle = '#e0f2fe';
+        ctx.fillRect(w * 0.44, h * 0.12, w * 0.12, h * 0.68);
+
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(0, h * 0.76, w, h * 0.24);
+      } else if (sceneId === 'crystal_lagoon') {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h * 0.5);
+        ctx.fillStyle = '#06b6d4';
+        ctx.fillRect(0, h * 0.5, w, h * 0.5);
+
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.48, w * 0.36, h * 0.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#a7f3d0';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.64, w * 0.28, h * 0.08, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (sceneId === 'coffee_cup') {
+        ctx.fillStyle = '#451a03';
+        ctx.fillRect(0, 0, w, h * 0.62);
+        ctx.fillStyle = '#92400e';
+        ctx.fillRect(0, h * 0.62, w, h * 0.38);
+
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = w * 0.05;
+        ctx.beginPath();
+        ctx.arc(w * 0.72, h * 0.52, w * 0.1, -Math.PI / 2, Math.PI / 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.roundRect(w * 0.26, h * 0.38, w * 0.44, h * 0.34, [6, 6, 26, 26]);
+        ctx.fill();
+
+        ctx.fillStyle = '#3b1c0a';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.48, h * 0.41, w * 0.18, h * 0.05, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (sceneId === 'bicycle') {
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(0, 0, w, h * 0.72);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = w * 0.035;
+        ctx.beginPath();
+        ctx.arc(w * 0.28, h * 0.62, w * 0.14, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(w * 0.72, h * 0.62, w * 0.14, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.28, h * 0.62);
+        ctx.lineTo(w * 0.46, h * 0.44);
+        ctx.lineTo(w * 0.72, h * 0.62);
+        ctx.lineTo(w * 0.62, h * 0.38);
+        ctx.lineTo(w * 0.44, h * 0.44);
+        ctx.stroke();
+      } else if (sceneId === 'tropical_fruits') {
+        ctx.fillStyle = '#0f766e';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.32, h * 0.56, w * 0.16, h * 0.22, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.24, h * 0.36);
+        ctx.lineTo(w * 0.32, h * 0.18);
+        ctx.lineTo(w * 0.4, h * 0.36);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(w * 0.68, h * 0.58, w * 0.18, 0, Math.PI);
+        ctx.fill();
+        ctx.strokeStyle = '#86efac';
+        ctx.lineWidth = w * 0.03;
+        ctx.beginPath();
+        ctx.arc(w * 0.68, h * 0.58, w * 0.18, 0, Math.PI);
+        ctx.stroke();
+      } else if (sceneId === 'sunset_cabin') {
+        ctx.fillStyle = '#7c2d12';
+        ctx.fillRect(0, 0, w, h * 0.66);
+        ctx.fillStyle = '#14532d';
+        ctx.fillRect(0, h * 0.66, w, h * 0.34);
+
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(w * 0.28, h * 0.46, w * 0.44, h * 0.24);
+
+        ctx.fillStyle = '#451a03';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.22, h * 0.46);
+        ctx.lineTo(w * 0.5, h * 0.24);
+        ctx.lineTo(w * 0.78, h * 0.46);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(w * 0.36, h * 0.52, w * 0.1, h * 0.1);
+        ctx.fillRect(w * 0.54, h * 0.52, w * 0.1, h * 0.1);
+      } else if (sceneId === 'hourglass') {
+        ctx.fillStyle = '#1e1b4b';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(w * 0.26, h * 0.2, w * 0.48, h * 0.06);
+        ctx.fillRect(w * 0.26, h * 0.74, w * 0.48, h * 0.06);
+
+        ctx.strokeStyle = '#e0f2fe';
+        ctx.lineWidth = w * 0.03;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.32, h * 0.26);
+        ctx.lineTo(w * 0.68, h * 0.74);
+        ctx.moveTo(w * 0.68, h * 0.26);
+        ctx.lineTo(w * 0.32, h * 0.74);
+        ctx.stroke();
+
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.36, h * 0.32);
+        ctx.lineTo(w * 0.64, h * 0.32);
+        ctx.lineTo(w * 0.5, h * 0.48);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5, h * 0.54);
+        ctx.lineTo(w * 0.36, h * 0.72);
+        ctx.lineTo(w * 0.64, h * 0.72);
+        ctx.closePath();
+        ctx.fill();
+      } else if (sceneId === 'fox_portrait') {
+        ctx.fillStyle = '#064e3b';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#ea580c';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.22, h * 0.44);
+        ctx.lineTo(w * 0.28, h * 0.16);
+        ctx.lineTo(w * 0.44, h * 0.34);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(w * 0.78, h * 0.44);
+        ctx.lineTo(w * 0.72, h * 0.16);
+        ctx.lineTo(w * 0.56, h * 0.34);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(w * 0.18, h * 0.42);
+        ctx.lineTo(w * 0.82, h * 0.42);
+        ctx.lineTo(w * 0.5, h * 0.84);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#fff7ed';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.28, h * 0.64);
+        ctx.lineTo(w * 0.72, h * 0.64);
+        ctx.lineTo(w * 0.5, h * 0.84);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(w * 0.38, h * 0.52, w * 0.045, 0, Math.PI * 2);
+        ctx.arc(w * 0.62, h * 0.52, w * 0.045, 0, Math.PI * 2);
+        ctx.arc(w * 0.5, h * 0.78, w * 0.05, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (sceneId === 'sea_turtle') {
+        ctx.fillStyle = '#0369a1';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.22, h * 0.5, w * 0.11, h * 0.08, 0, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.42, h * 0.26, w * 0.12, h * 0.06, -0.5, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.42, h * 0.74, w * 0.12, h * 0.06, 0.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#047857';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.54, h * 0.5, w * 0.24, h * 0.19, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#a7f3d0';
+        ctx.lineWidth = w * 0.02;
+        ctx.strokeRect(w * 0.44, h * 0.4, w * 0.2, h * 0.2);
+      } else if (sceneId === 'butterfly') {
+        ctx.fillStyle = '#1e1b4b';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#ec4899';
+        ctx.beginPath();
+        ctx.arc(w * 0.34, h * 0.38, w * 0.16, 0, Math.PI * 2);
+        ctx.arc(w * 0.66, h * 0.38, w * 0.16, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#a855f7';
+        ctx.beginPath();
+        ctx.arc(w * 0.36, h * 0.62, w * 0.12, 0, Math.PI * 2);
+        ctx.arc(w * 0.64, h * 0.62, w * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(w * 0.47, h * 0.26, w * 0.06, h * 0.48);
+      } else if (sceneId === 'crystal_orb') {
+        const bg = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.05, w * 0.5, h * 0.5, w * 0.55);
+        bg.addColorStop(0, '#1e293b');
+        bg.addColorStop(1, '#090d16');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const orb = ctx.createRadialGradient(w * 0.38, h * 0.34, w * 0.04, w * 0.5, h * 0.52, w * 0.32);
+        orb.addColorStop(0, '#e0f2fe');
+        orb.addColorStop(0.5, '#38bdf8');
+        orb.addColorStop(1, '#1d4ed8');
+        ctx.fillStyle = orb;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.5, w * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.38, h * 0.35, w * 0.09, h * 0.045, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // floating_island
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.44, w * 0.32, h * 0.08, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#92400e';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.22, h * 0.46);
+        ctx.lineTo(w * 0.78, h * 0.46);
+        ctx.lineTo(w * 0.5, h * 0.84);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(w * 0.56, h * 0.46, w * 0.09, h * 0.34);
+      }
+    }
+
+    function renderArtToCanvas(canvas, puzzleIndex, onImageLoaded) {
       const w = canvas.width;
       const h = canvas.height;
       const ctx = canvas.getContext('2d');
-      const rng = createSeededRng((puzzleIndex + 1) * 99991);
+      const def = PUZZLE_DEFS[puzzleIndex] || PUZZLE_DEFS[0];
 
-      const palettes = [
-        ['#0f172a', '#38bdf8', '#c084fc', '#f472b6'],
-        ['#111827', '#34d399', '#22d3ee', '#fde047'],
-        ['#1e1b4b', '#fb7185', '#fbbf24', '#818cf8'],
-        ['#042f2e', '#2dd4bf', '#a3e635', '#38bdf8'],
-        ['#27091b', '#f43f5e', '#f97316', '#e879f9']
-      ];
-      const pal = palettes[puzzleIndex % palettes.length];
-
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, pal[0]);
-      grad.addColorStop(0.55, pal[1] + '44');
-      grad.addColorStop(1, pal[2] + '55');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      for (let i = 0; i < 12; i++) {
-        const cx = rng() * w;
-        const cy = rng() * h;
-        const r = 12 + rng() * 32;
-        const c = pal[1 + (i % (pal.length - 1))];
-        ctx.beginPath();
-        ctx.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx.fillStyle = c + '55';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
+      const extImg = getExternalPuzzleImage(puzzleIndex, onImageLoaded);
+      if (extImg) {
+        ctx.clearRect(0, 0, w, h);
+        const side = Math.min(extImg.naturalWidth || w, extImg.naturalHeight || h);
+        const sx = Math.max(0, ((extImg.naturalWidth || w) - side) / 2);
+        const sy = Math.max(0, ((extImg.naturalHeight || h) - side) / 2);
+        ctx.drawImage(extImg, sx, sy, side, side, 0, 0, w, h);
+        return;
       }
+
+      drawFallbackScene(ctx, w, h, def.scene);
     }
 
     function getUnlockedPuzzleCount() {
@@ -2657,6 +3056,7 @@
 
     const albumModal = document.getElementById('albumModal');
     const albumStrip = document.getElementById('albumStrip');
+    const puzzleCategoryPill = document.getElementById('puzzleCategoryPill');
     const puzzleGrid = document.getElementById('puzzleGrid');
     const puzzleStatus = document.getElementById('puzzleStatus');
     const shufflePuzzleBtn = document.getElementById('shufflePuzzleBtn');
@@ -2667,13 +3067,14 @@
       const unlockedCount = getUnlockedPuzzleCount();
       albumStrip.innerHTML = '';
       for (let i = 0; i < TOTAL_PUZZLES; i++) {
+        const def = PUZZLE_DEFS[i];
         const isUnlocked = i < unlockedCount;
         const pData = puzzles[i];
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'album-tab' + (currentPuzzleIdx === i ? ' active' : '');
         const star = pData?.claimed ? ' ✅' : (pData?.solved ? ' 🧩' : '');
-        btn.textContent = isUnlocked ? `Lámina #${i + 1}${star}` : `🔒 #${i + 1} (Nv ${(i + 1) * 5})`;
+        btn.textContent = isUnlocked ? `#${def.id} ${def.title}${star}` : `🔒 #${def.id} (Nv ${def.id * 5})`;
         btn.disabled = !isUnlocked;
         btn.addEventListener('click', () => {
           currentPuzzleIdx = i;
@@ -2687,14 +3088,20 @@
     function renderPuzzleBoard() {
       renderAlbumStrip();
       const unlockedCount = getUnlockedPuzzleCount();
+      const activeDef = PUZZLE_DEFS[Math.max(0, Math.min(TOTAL_PUZZLES - 1, currentPuzzleIdx))];
+      puzzleCategoryPill.textContent = activeDef.category;
+
       if (unlockedCount === 0) {
-        puzzleStatus.textContent = 'Completa el Nivel 5 para desbloquear tu primera lámina.';
+        puzzleStatus.textContent = `Completa el Nivel 5 para abrir "${activeDef.title}".`;
         puzzleGrid.innerHTML = '';
         claimPuzzleRewardBtn.disabled = true;
         return;
       }
 
       if (currentPuzzleIdx >= unlockedCount) currentPuzzleIdx = unlockedCount - 1;
+      const def = PUZZLE_DEFS[currentPuzzleIdx];
+      puzzleCategoryPill.textContent = def.category;
+
       const entry = ensurePuzzleEntry(currentPuzzleIdx);
       const solvedNow = isPuzzleSolved(entry.pieces);
       if (solvedNow && !entry.solved) {
@@ -2705,8 +3112,8 @@
       }
 
       puzzleStatus.textContent = entry.solved
-        ? `✨ Lámina #${currentPuzzleIdx + 1} armada` + (entry.claimed ? ' · Reclamada' : ' · ¡Lista!')
-        : `Intercambia dos piezas de la Lámina #${currentPuzzleIdx + 1}.`;
+        ? `✨ "${def.title}" armada` + (entry.claimed ? ' · Reclamada' : ' · ¡Lista!')
+        : `"${def.title}" · Toca dos piezas para intercambiar.`;
 
       claimPuzzleRewardBtn.disabled = !entry.solved || entry.claimed;
       claimPuzzleRewardBtn.textContent = entry.claimed ? '✅ Reclamado' : `🎁 Reclamar (+$${PUZZLE_CASH_REWARD})`;
@@ -2714,7 +3121,9 @@
       const fullCanvas = document.createElement('canvas');
       fullCanvas.width = 240;
       fullCanvas.height = 240;
-      renderArtToCanvas(fullCanvas, currentPuzzleIdx);
+      renderArtToCanvas(fullCanvas, currentPuzzleIdx, () => {
+        if (albumModal.classList.contains('active')) renderPuzzleBoard();
+      });
 
       puzzleGrid.innerHTML = '';
       entry.pieces.forEach((origIdx, slotIdx) => {
@@ -2827,7 +3236,7 @@
         <span>Ganados: <strong>${clearedCount}</strong></span>
         <span>Estrellas: <strong>${totalStars}</strong></span>
         <span>Racha máx: <strong>x${Math.max(1, bestStreakEver)}</strong></span>
-        <span>Láminas: <strong>${getSolvedPuzzleCount()}/30</strong></span>
+        <span>Láminas: <strong>${getSolvedPuzzleCount()}/${TOTAL_PUZZLES}</strong></span>
       `;
       badgesList.innerHTML = '';
       BADGES_DEF.forEach(b => {
