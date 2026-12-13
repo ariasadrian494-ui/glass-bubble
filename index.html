@@ -3,81 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Aero Ball Sort · Frutiger Aero · GASTER STUDIO BY AEAT</title>
+  <title>Ball Sort · GASTER STUDIO BY AEAT</title>
   <style>
     :root {
-      --bg-1: #0b4f6c;
-      --bg-2: #061826;
-      --amb-1: rgba(45, 212, 191, 0.34);
-      --amb-2: rgba(56, 189, 248, 0.32);
-      --glass-panel: rgba(255, 255, 255, 0.11);
-      --glass-border: rgba(255, 255, 255, 0.34);
+      --bg-1: #161b22;
+      --bg-2: #0d1117;
+      --pattern-stroke: rgba(255, 255, 255, 0.032);
+      --glass-panel: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.22);
       --text: #f8fafc;
-      --muted: #bae6fd;
-      --accent: #38bdf8;
+      --muted: #94a3b8;
       --auto-scale: 1;
-      --tube-w: calc(clamp(30px, 11vw, 50px) * var(--auto-scale));
-      --tube-h: calc(clamp(100px, 21dvh, 170px) * var(--auto-scale));
-      --ball-sz: calc(clamp(20px, 7.6vw, 34px) * var(--auto-scale));
-      --ball-gap: calc(clamp(1.5px, 0.45vw, 3px) * var(--auto-scale));
+      --tube-w: calc(clamp(32px, 11.5vw, 52px) * var(--auto-scale));
+      --tube-h: calc(clamp(108px, 22dvh, 178px) * var(--auto-scale));
+      --ball-sz: calc(clamp(22px, 8vw, 35px) * var(--auto-scale));
+      --ball-gap: calc(clamp(2px, 0.5vw, 3.5px) * var(--auto-scale));
       --pad-bottom: calc(clamp(3px, 0.7dvh, 6px) * var(--auto-scale));
-      --lift-y: calc(-1 * clamp(11px, 2.6dvh, 22px) * var(--auto-scale));
-      --tube-gap-v: calc(clamp(10px, 2.1dvh, 20px) * var(--auto-scale));
-      --tube-gap-h: calc(clamp(5px, 2vw, 12px) * var(--auto-scale));
+      --lift-y: calc(-1 * clamp(12px, 2.7dvh, 22px) * var(--auto-scale));
+      --tube-gap-v: calc(clamp(12px, 2.4dvh, 22px) * var(--auto-scale));
+      --tube-gap-h: calc(clamp(6px, 2.2vw, 14px) * var(--auto-scale));
     }
 
-    body[data-mat="glass"] {
-      --glass-border: rgba(255, 255, 255, 0.4);
-    }
-
-    body[data-mat="rubber"] {
-      --glass-border: rgba(254, 215, 170, 0.32);
-    }
-
-    body[data-mat="jelly"] {
-      --glass-border: rgba(167, 243, 208, 0.38);
-    }
-
-    /* Fondos temáticos Frutiger Aero */
     body[data-theme="default"],
-    body[data-theme="aqua"] {
-      --bg-1: #0b4f6c;
-      --bg-2: #061826;
-      --amb-1: rgba(45, 212, 191, 0.34);
-      --amb-2: rgba(56, 189, 248, 0.32);
+    body[data-theme="slate"] {
+      --bg-1: #1b2028;
+      --bg-2: #0f1318;
+      --pattern-stroke: rgba(255, 255, 255, 0.035);
+      --muted: #cbd5e1;
+    }
+
+    body[data-theme="ocean"] {
+      --bg-1: #0c3b52;
+      --bg-2: #071926;
+      --pattern-stroke: rgba(125, 211, 252, 0.045);
       --muted: #bae6fd;
     }
 
-    body[data-theme="emerald"] {
-      --bg-1: #065f46;
-      --bg-2: #041b16;
-      --amb-1: rgba(52, 211, 153, 0.34);
-      --amb-2: rgba(34, 211, 238, 0.24);
+    body[data-theme="forest"] {
+      --bg-1: #103b2e;
+      --bg-2: #081c16;
+      --pattern-stroke: rgba(110, 231, 183, 0.045);
       --muted: #a7f3d0;
     }
 
-    body[data-theme="sky"] {
-      --bg-1: #1d4ed8;
-      --bg-2: #091534;
-      --amb-1: rgba(125, 211, 252, 0.38);
-      --amb-2: rgba(196, 181, 253, 0.26);
-      --muted: #dbeafe;
+    body[data-theme="plum"] {
+      --bg-1: #2b193d;
+      --bg-2: #12091c;
+      --pattern-stroke: rgba(216, 180, 254, 0.045);
+      --muted: #e9d5ff;
     }
 
     body[data-theme="sunset"] {
-      --bg-1: #6d2838;
-      --bg-2: #140814;
-      --amb-1: rgba(251, 146, 60, 0.32);
-      --amb-2: rgba(56, 189, 248, 0.2);
+      --bg-1: #472026;
+      --bg-2: #190b10;
+      --pattern-stroke: rgba(253, 186, 116, 0.045);
       --muted: #fed7aa;
-    }
-
-    body[data-theme="abyss"] {
-      --bg-1: #132238;
-      --bg-2: #050912;
-      --amb-1: rgba(34, 211, 238, 0.24);
-      --amb-2: rgba(129, 140, 248, 0.22);
-      --muted: #93c5fd;
     }
 
     * {
@@ -99,11 +79,12 @@
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: var(--text);
-      background:
-        radial-gradient(circle at 18% 12%, var(--amb-1) 0%, transparent 48%),
-        radial-gradient(circle at 84% 20%, var(--amb-2) 0%, transparent 48%),
-        linear-gradient(175deg, var(--bg-1) 0%, var(--bg-2) 100%);
-      transition: background 0.35s ease, color 0.25s ease;
+      background-color: var(--bg-2);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.032)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 24h20v16H30v-8h6'/%3E%3Cpath d='M72 72H52V56h14v8h-6'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      background-size: 96px 96px, 100% 100%;
+      transition: background-color 0.3s ease, color 0.25s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -137,9 +118,7 @@
       display: none;
     }
 
-    body.deus-active .deus-tag {
-      display: inline-block;
-    }
+    body.deus-active .deus-tag { display: inline-block; }
 
     button.deus-on {
       background: linear-gradient(180deg, rgba(168, 85, 247, 0.58), rgba(88, 28, 135, 0.85));
@@ -154,13 +133,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      background:
-        radial-gradient(circle at 22% 16%, rgba(45, 212, 191, 0.34), transparent 48%),
-        radial-gradient(circle at 82% 76%, rgba(56, 189, 248, 0.28), transparent 52%),
-        rgba(5, 14, 24, 0.92);
-      backdrop-filter: blur(14px);
-      transition: opacity 0.24s ease, visibility 0.24s ease;
+      padding: 14px;
+      background-color: rgba(10, 14, 20, 0.94);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.032)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 24h20v16H30v-8h6'/%3E%3Cpath d='M72 72H52V56h14v8h-6'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+      backdrop-filter: blur(8px);
+      transition: opacity 0.22s ease, visibility 0.22s ease;
     }
 
     .start-screen.hidden {
@@ -171,19 +150,19 @@
 
     .start-card {
       width: 100%;
-      max-width: min(430px, 96vw);
+      max-width: min(410px, 95vw);
       max-height: 94dvh;
       overflow-y: auto;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 22px;
-      padding: clamp(12px, 2.4dvh, 18px) clamp(10px, 3vw, 16px);
+      padding: clamp(14px, 2.5dvh, 20px) clamp(12px, 3vw, 18px);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: clamp(8px, 1.5dvh, 12px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      gap: clamp(9px, 1.6dvh, 13px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
     }
 
     .start-top-row {
@@ -197,41 +176,40 @@
     .studio-badge {
       font-size: 0.6rem;
       font-weight: 800;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: #e0f2fe;
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.14));
-      border: 1px solid rgba(186, 230, 253, 0.48);
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
       padding: 3px 10px;
     }
 
     .hero-title {
-      font-size: clamp(1.32rem, 5vw, 1.68rem);
+      font-size: clamp(1.42rem, 5.5vw, 1.82rem);
       font-weight: 900;
-      letter-spacing: 0.3px;
-      line-height: 1.1;
+      letter-spacing: 0.4px;
+      line-height: 1.12;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
-      text-shadow: 0 2px 12px rgba(56, 189, 248, 0.35);
     }
 
     .mat-showcase {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
+      gap: 8px;
     }
 
     .mat-tile {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       padding: 8px 6px;
-      min-height: clamp(64px, 10dvh, 78px);
+      min-height: clamp(66px, 10dvh, 80px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -241,9 +219,8 @@
     }
 
     .mat-tile.active {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.12));
-      border-color: #bae6fd;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #7dd3fc;
     }
 
     .sample-ball {
@@ -268,11 +245,9 @@
     }
 
     .sample-ball.glass-sample {
-      background:
-        radial-gradient(circle at 72% 76%, rgba(255,255,255,0.36), transparent 36%),
-        linear-gradient(155deg, rgba(224,242,254,.62), rgba(14,165,233,.34) 55%, rgba(3,105,161,.64));
-      border: 1px solid rgba(255,255,255,.78);
-      box-shadow: inset 0 -5px 9px rgba(2, 132, 199, 0.48), 0 4px 10px rgba(0,0,0,0.42);
+      background: linear-gradient(155deg, rgba(224,242,254,.55), rgba(14,165,233,.32) 55%, rgba(3,105,161,.58));
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: inset 0 -5px 9px rgba(2, 132, 199, 0.45), 0 4px 10px rgba(0,0,0,0.4);
     }
 
     .sample-ball.glass-sample::after {
@@ -283,17 +258,15 @@
       width: 24%;
       height: 14%;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.44);
+      background: rgba(255, 255, 255, 0.42);
       transform: rotate(-22deg);
       z-index: 2;
     }
 
     .sample-ball.rubber-sample {
-      background:
-        radial-gradient(circle at 34% 28%, rgba(255,255,255,0.28) 0%, transparent 40%),
-        radial-gradient(circle at 42% 38%, #fb923c, #9a3412 85%);
-      border: 1.5px solid rgba(255,255,255,.28);
-      box-shadow: inset -4px -5px 10px rgba(67, 20, 7, 0.72), 0 5px 10px rgba(0,0,0,0.45);
+      background: radial-gradient(circle at 38% 34%, #fb923c, #9a3412 85%);
+      border: 1.5px solid rgba(255,255,255,.26);
+      box-shadow: inset -4px -5px 10px rgba(67, 20, 7, 0.7), 0 5px 10px rgba(0,0,0,0.45);
     }
 
     .sample-ball.rubber-sample::before {
@@ -304,10 +277,9 @@
     }
 
     .sample-ball.jelly-sample {
-      background:
-        radial-gradient(circle at 50% 56%, rgba(167,243,208,.95), rgba(16,185,129,.55) 70%, rgba(4,120,87,.82) 100%);
-      border: 1px solid rgba(255,255,255,.65);
-      box-shadow: inset 0 3px 8px rgba(255,255,255,0.45), inset 0 -6px 10px rgba(6, 78, 59, 0.6), 0 5px 12px rgba(16,185,129,0.28);
+      background: radial-gradient(circle at 50% 56%, rgba(167,243,208,.92), rgba(16,185,129,.52) 70%, rgba(4,120,87,.78) 100%);
+      border: 1px solid rgba(255,255,255,.62);
+      box-shadow: inset 0 3px 8px rgba(255,255,255,0.45), inset 0 -6px 10px rgba(6, 78, 59, 0.58), 0 5px 12px rgba(16,185,129,0.25);
     }
 
     .sample-ball.jelly-sample::before {
@@ -325,19 +297,7 @@
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
-    .start-accessibility {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-
-    .symbol-toggle.active {
-      background: linear-gradient(180deg, rgba(45, 212, 191, 0.34), rgba(13, 148, 136, 0.22));
-      border-color: #99f6e4;
-      color: #f0fdfa;
+      gap: 8px;
     }
 
     .start-extras {
@@ -349,14 +309,14 @@
 
     .play-cta {
       width: 100%;
-      min-height: 42px;
+      min-height: 44px;
       padding: 10px 14px;
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       font-weight: 900;
       border-radius: 14px;
-      background: linear-gradient(180deg, rgba(125, 211, 252, 0.55), rgba(2, 132, 199, 0.82));
-      border: 1px solid rgba(224, 242, 254, 0.95);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 18px rgba(2, 132, 199, 0.35);
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+      border: 1px solid rgba(191, 219, 254, 0.85);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
       color: #ffffff;
     }
 
@@ -368,28 +328,26 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(4px, 0.7dvh, 7px);
+      gap: clamp(4px, 0.8dvh, 8px);
       min-height: 0;
     }
 
+    /* Barra superior limpia tipo captura 2 */
     .top-bar {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+      background: rgba(15, 20, 28, 0.72);
       border: 1px solid var(--glass-border);
       border-radius: 13px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      backdrop-filter: blur(10px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
       flex-shrink: 0;
     }
 
-    .top-bar.boss-bar {
-      border-color: rgba(251, 191, 36, 0.85);
-    }
+    .top-bar.boss-bar { border-color: rgba(251, 191, 36, 0.85); }
 
     .brand {
       font-weight: 800;
@@ -423,7 +381,6 @@
       background: rgba(234, 88, 12, 0.32);
       border: 1px solid rgba(251, 146, 60, 0.75);
     }
-
     .combo-tag.active { display: inline-block; }
 
     .cascade-tag {
@@ -431,7 +388,6 @@
       background: rgba(2, 132, 199, 0.34);
       border: 1px solid rgba(125, 211, 252, 0.75);
     }
-
     .cascade-tag.active { display: inline-block; }
 
     .money-pill {
@@ -456,43 +412,20 @@
     .stats span strong { color: #ffffff; }
     .timer-pill.low strong { color: #fca5a5; }
 
-    .thumb-dock {
-      display: flex;
-      flex-direction: column;
+    /* Fila compacta de controles en partida */
+    .play-controls {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 5px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(6, 16, 28, 0.76));
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 15px;
-      padding: 6px;
-      backdrop-filter: blur(10px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
       flex-shrink: 0;
     }
 
-    .play-tools {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5px;
-    }
-
-    .play-actions {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
-    }
-
-    @media (min-width: 600px) {
-      .play-actions {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-    }
-
     button, select {
-      min-height: clamp(33px, 4.5dvh, 38px);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 100%);
+      min-height: clamp(34px, 4.6dvh, 38px);
+      background: rgba(30, 41, 59, 0.82);
       color: var(--text);
       border: 1px solid var(--glass-border);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 4px 6px;
       font-size: clamp(0.64rem, 1.95vw, 0.72rem);
       font-weight: 700;
@@ -501,7 +434,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
       transition: transform 0.1s ease, border-color 0.18s ease;
     }
 
@@ -511,7 +444,7 @@
     }
 
     select option {
-      background: #081826;
+      background: #0f172a;
       color: #f8fafc;
     }
 
@@ -521,7 +454,7 @@
 
     .boss-objective {
       display: none;
-      background: rgba(120, 53, 15, 0.38);
+      background: rgba(120, 53, 15, 0.42);
       border: 1px solid rgba(251, 191, 36, 0.68);
       border-radius: 10px;
       padding: 4px 8px;
@@ -531,13 +464,12 @@
       text-align: center;
       flex-shrink: 0;
     }
-
     .boss-objective.active { display: block; }
 
     .help-box {
       display: none;
-      background: rgba(8, 20, 34, 0.94);
-      border: 1px solid rgba(186, 230, 253, 0.5);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 11px;
       padding: 5px 9px;
       font-size: clamp(0.63rem, 1.9vw, 0.7rem);
@@ -545,14 +477,11 @@
       color: #e2e8f0;
       flex-shrink: 0;
     }
-
     .help-box.active { display: block; }
-    .help-box strong { color: #7dd3fc; }
+    .help-box strong { color: #93c5fd; }
 
+    /* Área de tubos limpia sobre el patrón del fondo */
     .tubes-area {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 18px;
       padding: calc(clamp(16px, 2.8dvh, 26px) * var(--auto-scale) + 4px) clamp(6px, 2vw, 14px) calc(clamp(6px, 1.2dvh, 12px) * var(--auto-scale) + 2px);
       display: flex;
       flex-wrap: wrap;
@@ -564,11 +493,6 @@
       align-content: center;
       align-items: center;
       position: relative;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 22px rgba(0, 0, 0, 0.36);
-    }
-
-    .tubes-area.boss-arena {
-      border-color: rgba(251, 191, 36, 0.65);
     }
 
     .tube-slot {
@@ -624,7 +548,7 @@
     .tube {
       width: var(--tube-w);
       height: var(--tube-h);
-      border-radius: 7px 7px calc(var(--tube-w) / 2) calc(var(--tube-w) / 2);
+      border-radius: 8px 8px calc(var(--tube-w) / 2) calc(var(--tube-w) / 2);
       position: relative;
       display: flex;
       flex-direction: column-reverse;
@@ -634,14 +558,14 @@
       gap: var(--ball-gap);
       background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.3) 0%,
-        rgba(255, 255, 255, 0.08) 22%,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.06) 24%,
         rgba(255, 255, 255, 0.02) 50%,
-        rgba(255, 255, 255, 0.08) 78%,
-        rgba(255, 255, 255, 0.26) 100%
+        rgba(255, 255, 255, 0.06) 76%,
+        rgba(255, 255, 255, 0.2) 100%
       );
-      border: 2px solid rgba(255, 255, 255, 0.82);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 10px rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(226, 232, 240, 0.65);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 8px rgba(255, 255, 255, 0.14);
     }
 
     .tube.boss-sealed { border-color: rgba(251, 191, 36, 0.88); }
@@ -654,18 +578,18 @@
       right: -3px;
       height: 5px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.28) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.25) 100%);
       pointer-events: none;
     }
 
     .tube-slot.selected .tube {
-      border-color: #e0f2fe;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.42), inset 0 0 12px rgba(186, 230, 253, 0.28);
+      border-color: #fde047;
+      box-shadow: 0 8px 20px rgba(253, 224, 71, 0.28), inset 0 0 10px rgba(255, 255, 255, 0.22);
     }
 
     .tube.completed {
-      border-color: rgba(134, 239, 172, 0.95);
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.36);
+      border-color: rgba(134, 239, 172, 0.92);
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.34);
       cursor: default;
     }
 
@@ -692,7 +616,7 @@
       opacity: 0;
     }
 
-    /* DISEÑO DE BOLITAS POR MATERIAL */
+    /* BOLITAS LIMPIAS SIN SÍMBOLOS */
     .ball {
       width: var(--ball-sz);
       height: var(--ball-sz);
@@ -747,24 +671,6 @@
       width: 52%;
       height: 30%;
       opacity: 0.88;
-    }
-
-    .ball-symbol {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-size: calc(var(--ball-sz) * 0.38);
-      font-weight: 900;
-      color: rgba(255, 255, 255, 0.92);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    body.show-symbols .ball:not(.mystery):not(.frozen) .ball-symbol {
-      display: flex;
     }
 
     .ball.c-prism,
@@ -824,7 +730,7 @@
     .tube-slot.selected .ball.top-ball {
       transform: translateY(var(--lift-y)) scale(1.04);
       z-index: 10;
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(125, 211, 252, 0.45);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(253, 224, 71, 0.35);
     }
 
     .ball.land-glass { animation: glassLand 0.2s ease-out; }
@@ -1005,6 +911,34 @@
       flex-shrink: 0;
     }
 
+    /* Acceso inferior discreto para +1 Tubo como en la captura 2 */
+    .bottom-dock {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 0 2px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .studio-footer {
+      font-size: clamp(0.58rem, 1.7vw, 0.64rem);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: rgba(248, 250, 252, 0.52);
+    }
+
+    .extra-tube-chip {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.7);
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1014,7 +948,7 @@
       justify-content: center;
       padding: 12px;
       background: rgba(5, 7, 15, 0.86);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
       opacity: 0;
       transition: opacity 0.18s ease;
     }
@@ -1029,14 +963,13 @@
       max-width: min(460px, 96vw);
       max-height: 88dvh;
       overflow-y: auto;
-      background: linear-gradient(180deg, rgba(16, 42, 66, 0.96) 0%, rgba(7, 19, 32, 0.99) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.96) 0%, rgba(15, 23, 42, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 18px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .modal-header {
@@ -1059,9 +992,9 @@
 
     .puzzle-cat-pill {
       font-weight: 800;
-      color: #bae6fd;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(125, 211, 252, 0.38);
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
       padding: 2px 8px;
     }
@@ -1182,35 +1115,19 @@
     .badge-item.locked { opacity: 0.52; }
     .badge-name { font-size: 0.72rem; font-weight: 800; }
     .badge-desc { font-size: 0.64rem; color: #cbd5e1; }
-
-    .bottom-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      padding: 0 3px;
-      flex-shrink: 0;
-    }
-
-    .studio-footer {
-      font-size: clamp(0.58rem, 1.7vw, 0.64rem);
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: rgba(248, 250, 252, 0.56);
-    }
   </style>
 </head>
-<body data-mat="glass" data-theme="aqua">
-  <!-- PANTALLA DE INICIO CON EXTRAS, LOGROS, ÁLBUM Y DEUS -->
+<body data-mat="glass" data-theme="slate">
+  <!-- PANTALLA DE INICIO -->
   <section id="startScreen" class="start-screen" aria-label="Pantalla de inicio">
     <div class="start-card">
       <div class="start-top-row">
-        <div class="studio-badge">FRUTIGER AERO · GASTER STUDIO BY AEAT</div>
+        <div class="studio-badge">GASTER STUDIO BY AEAT</div>
         <span class="money-pill">🪙 $<span id="startMoneyLabel">20</span></span>
       </div>
 
       <h1 class="hero-title">
-        <span>🫧 Aero Ball Sort</span>
+        <span>Ball Sort</span>
         <span class="deus-tag">🛠️ DEUS</span>
       </h1>
 
@@ -1237,10 +1154,6 @@
         </select>
       </div>
 
-      <div class="start-accessibility">
-        <button id="symbolsToggleBtn" type="button" class="symbol-toggle" style="width:100%;">✦ Símbolos de contraste: OFF</button>
-      </div>
-
       <div class="start-extras">
         <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/15)</button>
         <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/7)</button>
@@ -1252,11 +1165,11 @@
     </div>
   </section>
 
-  <!-- INTERFAZ DEL JUEGO LIMPIA Y CENTRADA EN EL TABLERO -->
+  <!-- INTERFAZ DE JUEGO LIMPIA -->
   <div class="app">
     <div id="topBar" class="top-bar">
       <div class="brand">
-        <span>🫧</span> Aero Ball Sort
+        <span>Ball Sort</span>
         <span class="deus-tag">🛠️ DEUS</span>
         <span id="bossTag" class="boss-tag" style="display:none;">👑 JEFE</span>
         <span id="comboTag" class="combo-tag">🔥 x2</span>
@@ -1272,10 +1185,19 @@
       </div>
     </div>
 
+    <div class="play-controls">
+      <button id="homeBtn" type="button">🏠 Inicio</button>
+      <button id="undoBtn" type="button">↩ Atrás</button>
+      <button id="buyHintBtn" type="button">💡 $<span id="hintCostLabel">40</span></button>
+      <button id="buyThawBtn" type="button">🔥 $<span id="thawCostLabel">50</span></button>
+      <button id="resetBtn" type="button">↻ Reiniciar</button>
+      <button id="soundBtn" type="button">🔊 Audio</button>
+    </div>
+
     <div id="bossObjective" class="boss-objective"></div>
 
     <div id="helpBox" class="help-box">
-      <strong>Mecánicas:</strong> <strong>❓ Misteriosa</strong> revela su color al quedar libre; <strong>🌈 Prisma</strong> encaja sobre cualquier color; <strong>🔥 Descongelar ($50)</strong> quita <code>❄️</code>; 2+ iguales activan <strong>⚡ Cascada</strong>. Atajos: <strong>Z</strong> atrás, <strong>R</strong> reiniciar, <strong>N</strong> siguiente, <strong>M</strong> reloj.
+      <strong>Mecánicas:</strong> <strong>❓ Misteriosa</strong> revela su color al quedar libre; <strong>🌈 Prisma</strong> encaja sobre cualquier color; <strong>🔥</strong> descongela <code>❄️</code>; 2+ iguales activan <strong>⚡ Cascada</strong>. Atajos: <strong>Z</strong> atrás, <strong>R</strong> reiniciar, <strong>N</strong> siguiente, <strong>M</strong> reloj.
     </div>
 
     <div id="deadlockBanner" class="deadlock-banner">
@@ -1296,26 +1218,12 @@
 
     <div id="tubesArea" class="tubes-area"></div>
 
-    <!-- DOCK DE JUEGO ESENCIAL -->
-    <div class="thumb-dock">
-      <div class="play-tools">
-        <button id="buyExtraTubeBtn" type="button">🧪 +1 Tubo ($120)</button>
-        <button id="buyHintBtn" type="button">💡 Pista ($40)</button>
-        <button id="buyThawBtn" type="button">🔥 Descongelar ($50)</button>
+    <div class="bottom-dock">
+      <span class="studio-footer">GASTER STUDIO BY AEAT</span>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button id="helpBtn" type="button" style="min-height:32px; padding:3px 8px;">❔</button>
+        <button id="buyExtraTubeBtn" type="button" class="extra-tube-chip">🧪 +1 Tubo · $120</button>
       </div>
-
-      <div class="play-actions">
-        <button id="homeBtn" type="button">🏠 Inicio</button>
-        <button id="undoBtn" type="button">↩ Atrás</button>
-        <button id="resetBtn" type="button">↻ Reiniciar</button>
-        <button id="soundBtn" type="button">🔊 Audio</button>
-        <button id="helpBtn" type="button">❔ Reglas</button>
-      </div>
-    </div>
-
-    <div class="bottom-meta">
-      <span class="studio-footer">FRUTIGER AERO · GASTER STUDIO BY AEAT</span>
-      <span id="matIndicator" class="studio-footer"></span>
     </div>
   </div>
 
@@ -1344,7 +1252,7 @@
       </div>
 
       <div style="display:flex; flex-direction:column; gap:5px; align-items:center;">
-        <div style="font-size:0.68rem; font-weight:800; color:#cbd5e1;">Fondos Frutiger Aero desbloqueables</div>
+        <div style="font-size:0.68rem; font-weight:800; color:#cbd5e1;">Fondos desbloqueables</div>
         <div id="themeSelector" class="theme-selector"></div>
       </div>
     </div>
@@ -1374,7 +1282,7 @@
     const PUZZLE_CASH_REWARD = 60;
     const TIMED_TUBE_BONUS_SEC = 4;
     const PUZZLE_IMAGE_BASE = './assets/puzzles';
-    const STORAGE_KEY = 'aero_ball_sort_records_v15_frutiger';
+    const STORAGE_KEY = 'aero_ball_sort_records_v16_clean';
 
     const PUZZLE_DEFS = [
       { id: 1,  category: 'Naturaleza',        title: 'Amanecer en montañas',   scene: 'sunrise_mountains' },
@@ -1394,28 +1302,20 @@
       { id: 15, category: 'Fauna y juego',     title: 'Isla flotante',          scene: 'floating_island' }
     ];
 
-    // Ordenados priorizando contraste alto entre tonos cercanos para evitar confusiones
     const ALL_COLORS = [
       'cyan', 'orange', 'green', 'violet', 'yellow', 'rose', 'blue',
       'lime', 'coral', 'teal', 'plum', 'amber', 'mint', 'crimson',
       'indigo', 'gold', 'silver', 'pink', 'ice', 'red'
     ];
 
-    const COLOR_SYMBOLS = {
-      cyan: '◆', orange: '▲', green: '●', violet: '★', yellow: '■',
-      rose: '✦', blue: '⬟', lime: '✚', coral: '◈', teal: '⬠',
-      plum: '❖', amber: '⬢', mint: '✧', crimson: '▼', indigo: '⬡',
-      gold: '☀', silver: '◐', pink: '✿', ice: '❄', red: '♦'
-    };
-
     const CELEBRATION_PALETTE = ['#86efac', '#7dd3fc', '#fde047', '#f0abfc', '#fdba74', '#ffffff'];
 
     const THEMES = [
-      { id: 'aqua',    label: '🫧 Aqua Aero',  unlockCount: 0 },
-      { id: 'emerald', label: '🌿 Brisa',      unlockCount: 1 },
-      { id: 'sky',     label: '☁️ Cielo',      unlockCount: 2 },
-      { id: 'sunset',  label: '🌅 Ocaso Aero', unlockCount: 3 },
-      { id: 'abyss',   label: '🌊 Abismo',     unlockCount: 4 }
+      { id: 'slate',  label: '🌑 Pizarra',  unlockCount: 0 },
+      { id: 'ocean',  label: '🌊 Océano',   unlockCount: 1 },
+      { id: 'forest', label: '🌿 Bosque',   unlockCount: 2 },
+      { id: 'plum',   label: '🍇 Morado',   unlockCount: 3 },
+      { id: 'sunset', label: '🌅 Atardecer',unlockCount: 4 }
     ];
 
     const BADGES_DEF = [
@@ -1558,10 +1458,9 @@
             records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
             money: typeof parsed.money === 'number' ? Math.max(0, parsed.money) : 20,
             puzzles: parsed.puzzles && typeof parsed.puzzles === 'object' ? parsed.puzzles : {},
-            theme: typeof parsed.theme === 'string' ? parsed.theme : 'aqua',
+            theme: typeof parsed.theme === 'string' ? parsed.theme : 'slate',
             badges: Array.isArray(parsed.badges) ? parsed.badges : [],
-            bestStreakEver: typeof parsed.bestStreakEver === 'number' ? Math.max(0, parsed.bestStreakEver) : 0,
-            showSymbols: Boolean(parsed.showSymbols)
+            bestStreakEver: typeof parsed.bestStreakEver === 'number' ? Math.max(0, parsed.bestStreakEver) : 0
           };
         }
       } catch {}
@@ -1570,10 +1469,9 @@
         records: {},
         money: 20,
         puzzles: {},
-        theme: 'aqua',
+        theme: 'slate',
         badges: [],
-        bestStreakEver: 0,
-        showSymbols: false
+        bestStreakEver: 0
       };
     }
 
@@ -1588,8 +1486,7 @@
           puzzles,
           theme: activeTheme,
           badges: unlockedBadges,
-          bestStreakEver,
-          showSymbols
+          bestStreakEver
         }));
       } catch {}
     }
@@ -2261,7 +2158,6 @@
     let activeTheme = initialState.theme;
     let unlockedBadges = initialState.badges;
     let bestStreakEver = initialState.bestStreakEver;
-    let showSymbols = initialState.showSymbols;
 
     // [MODO DEUS - QUITAR ANTES DE LANZAR]
     let deusMode = false;
@@ -2296,7 +2192,6 @@
     const startLevelSelect = document.getElementById('startLevelSelect');
     const startModeSelect = document.getElementById('startModeSelect');
     const startMoneyLabel = document.getElementById('startMoneyLabel');
-    const symbolsToggleBtn = document.getElementById('symbolsToggleBtn');
     const playStartBtn = document.getElementById('playStartBtn');
     const homeBtn = document.getElementById('homeBtn');
 
@@ -2326,14 +2221,7 @@
     const buyThawBtn = document.getElementById('buyThawBtn');
     const albumCountLabel = document.getElementById('albumCountLabel');
     const badgesCountLabel = document.getElementById('badgesCountLabel');
-    const matIndicator = document.getElementById('matIndicator');
     const deusBtn = document.getElementById('deusBtn');
-
-    function syncSymbolsUi() {
-      document.body.classList.toggle('show-symbols', showSymbols);
-      symbolsToggleBtn.classList.toggle('active', showSymbols);
-      symbolsToggleBtn.textContent = showSymbols ? '✦ Símbolos de contraste: ON' : '✦ Símbolos de contraste: OFF';
-    }
 
     function applyAutoViewportScale() {
       const count = Math.max(1, tubes.length || 7);
@@ -2345,10 +2233,10 @@
       else if (count >= 8) densityScale = 0.92;
 
       const areaRect = tubesArea.getBoundingClientRect();
-      const availH = areaRect.height > 80 ? areaRect.height : window.innerHeight * 0.56;
-      const estCols = Math.max(4, Math.floor((areaRect.width || window.innerWidth) / 42));
+      const availH = areaRect.height > 80 ? areaRect.height : window.innerHeight * 0.62;
+      const estCols = Math.max(4, Math.floor((areaRect.width || window.innerWidth) / 44));
       const estRows = Math.max(1, Math.ceil(count / estCols));
-      const neededRowBudget = estRows * (118 * densityScale + 14);
+      const neededRowBudget = estRows * (122 * densityScale + 16);
       const heightRatio = neededRowBudget > availH ? Math.max(0.68, availH / neededRowBudget) : 1;
 
       const vhRatio = window.innerHeight < 680 ? Math.max(0.78, window.innerHeight / 680) : 1;
@@ -2451,8 +2339,6 @@
       document.querySelectorAll('.mat-tile').forEach(tile => {
         tile.classList.toggle('active', tile.dataset.matChoice === mat);
       });
-      const matNames = { glass: 'VIDRIO', rubber: 'GOMA', jelly: 'GELATINA' };
-      matIndicator.textContent = matNames[mat] || 'VIDRIO';
     }
 
     function populateLevelSelect() {
@@ -3015,11 +2901,6 @@
             glyph.className = 'mystery-glyph';
             glyph.textContent = '?';
             ball.appendChild(glyph);
-          } else if (COLOR_SYMBOLS[color]) {
-            const sym = document.createElement('span');
-            sym.className = 'ball-symbol';
-            sym.textContent = COLOR_SYMBOLS[color];
-            ball.appendChild(sym);
           }
           tubeEl.appendChild(ball);
         });
@@ -3326,14 +3207,6 @@
       sound.deselect();
     });
 
-    symbolsToggleBtn.addEventListener('click', () => {
-      showSymbols = !showSymbols;
-      syncSymbolsUi();
-      saveProgressState();
-      sound.select();
-      render();
-    });
-
     // [MODO DEUS - QUITAR ANTES DE LANZAR]
     deusBtn.addEventListener('click', toggleDeusMode);
 
@@ -3433,7 +3306,6 @@
     });
 
     syncMaterial('glass');
-    syncSymbolsUi();
     applyTheme(activeTheme);
     evaluateBadges();
     updateHudCounters();
