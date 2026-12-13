@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Glass Ball Sort · GASTER STUDIO BY AEAT</title>
+  <title>Aero Ball Sort · Frutiger Aero · GASTER STUDIO BY AEAT</title>
   <style>
     :root {
-      --bg-1: #160926;
-      --bg-2: #070912;
-      --amb-1: rgba(139, 92, 246, 0.28);
-      --amb-2: rgba(14, 165, 233, 0.2);
-      --glass-panel: rgba(255, 255, 255, 0.06);
-      --glass-border: rgba(255, 255, 255, 0.24);
+      --bg-1: #0b4f6c;
+      --bg-2: #061826;
+      --amb-1: rgba(45, 212, 191, 0.34);
+      --amb-2: rgba(56, 189, 248, 0.32);
+      --glass-panel: rgba(255, 255, 255, 0.11);
+      --glass-border: rgba(255, 255, 255, 0.34);
       --text: #f8fafc;
-      --muted: #a5b4fc;
+      --muted: #bae6fd;
       --accent: #38bdf8;
       --auto-scale: 1;
       --tube-w: calc(clamp(30px, 11vw, 50px) * var(--auto-scale));
@@ -27,55 +27,57 @@
     }
 
     body[data-mat="glass"] {
-      --bg-1: #160926;
-      --bg-2: #070912;
-      --amb-1: rgba(139, 92, 246, 0.28);
-      --amb-2: rgba(14, 165, 233, 0.2);
-      --muted: #a5b4fc;
+      --glass-border: rgba(255, 255, 255, 0.4);
     }
 
     body[data-mat="rubber"] {
-      --bg-1: #241208;
-      --bg-2: #0d0806;
-      --amb-1: rgba(249, 115, 22, 0.24);
-      --amb-2: rgba(234, 179, 8, 0.16);
-      --muted: #fed7aa;
+      --glass-border: rgba(254, 215, 170, 0.32);
     }
 
     body[data-mat="jelly"] {
-      --bg-1: #07221c;
-      --bg-2: #050d12;
-      --amb-1: rgba(16, 185, 129, 0.25);
-      --amb-2: rgba(56, 189, 248, 0.18);
+      --glass-border: rgba(167, 243, 208, 0.38);
+    }
+
+    /* Fondos temáticos Frutiger Aero */
+    body[data-theme="default"],
+    body[data-theme="aqua"] {
+      --bg-1: #0b4f6c;
+      --bg-2: #061826;
+      --amb-1: rgba(45, 212, 191, 0.34);
+      --amb-2: rgba(56, 189, 248, 0.32);
+      --muted: #bae6fd;
+    }
+
+    body[data-theme="emerald"] {
+      --bg-1: #065f46;
+      --bg-2: #041b16;
+      --amb-1: rgba(52, 211, 153, 0.34);
+      --amb-2: rgba(34, 211, 238, 0.24);
       --muted: #a7f3d0;
     }
 
-    body[data-theme="cosmos"] {
-      --bg-1: #1e1b4b;
-      --bg-2: #090616;
-      --amb-1: rgba(192, 132, 252, 0.32);
-      --amb-2: rgba(56, 189, 248, 0.26);
-    }
-
-    body[data-theme="neon"] {
-      --bg-1: #082f49;
-      --bg-2: #040b14;
-      --amb-1: rgba(34, 211, 238, 0.3);
-      --amb-2: rgba(244, 114, 182, 0.22);
+    body[data-theme="sky"] {
+      --bg-1: #1d4ed8;
+      --bg-2: #091534;
+      --amb-1: rgba(125, 211, 252, 0.38);
+      --amb-2: rgba(196, 181, 253, 0.26);
+      --muted: #dbeafe;
     }
 
     body[data-theme="sunset"] {
-      --bg-1: #3b0d29;
-      --bg-2: #12060e;
-      --amb-1: rgba(251, 146, 60, 0.28);
-      --amb-2: rgba(244, 63, 94, 0.24);
+      --bg-1: #6d2838;
+      --bg-2: #140814;
+      --amb-1: rgba(251, 146, 60, 0.32);
+      --amb-2: rgba(56, 189, 248, 0.2);
+      --muted: #fed7aa;
     }
 
-    body[data-theme="aurora"] {
-      --bg-1: #062c24;
-      --bg-2: #040d10;
-      --amb-1: rgba(52, 211, 153, 0.28);
+    body[data-theme="abyss"] {
+      --bg-1: #132238;
+      --bg-2: #050912;
+      --amb-1: rgba(34, 211, 238, 0.24);
       --amb-2: rgba(129, 140, 248, 0.22);
+      --muted: #93c5fd;
     }
 
     * {
@@ -98,8 +100,8 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 20% 15%, var(--amb-1) 0%, transparent 45%),
-        radial-gradient(circle at 85% 25%, var(--amb-2) 0%, transparent 45%),
+        radial-gradient(circle at 18% 12%, var(--amb-1) 0%, transparent 48%),
+        radial-gradient(circle at 84% 20%, var(--amb-2) 0%, transparent 48%),
         linear-gradient(175deg, var(--bg-1) 0%, var(--bg-2) 100%);
       transition: background 0.35s ease, color 0.25s ease;
       display: flex;
@@ -154,9 +156,9 @@
       justify-content: center;
       padding: 12px;
       background:
-        radial-gradient(circle at 25% 18%, rgba(139, 92, 246, 0.34), transparent 48%),
-        radial-gradient(circle at 80% 78%, rgba(14, 165, 233, 0.24), transparent 50%),
-        rgba(6, 8, 18, 0.94);
+        radial-gradient(circle at 22% 16%, rgba(45, 212, 191, 0.34), transparent 48%),
+        radial-gradient(circle at 82% 76%, rgba(56, 189, 248, 0.28), transparent 52%),
+        rgba(5, 14, 24, 0.92);
       backdrop-filter: blur(14px);
       transition: opacity 0.24s ease, visibility 0.24s ease;
     }
@@ -172,16 +174,16 @@
       max-width: min(430px, 96vw);
       max-height: 94dvh;
       overflow-y: auto;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 22px;
       padding: clamp(12px, 2.4dvh, 18px) clamp(10px, 3vw, 16px);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: clamp(8px, 1.5dvh, 12px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .start-top-row {
@@ -193,19 +195,19 @@
     }
 
     .studio-badge {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      color: #bae6fd;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(125, 211, 252, 0.38);
+      color: #e0f2fe;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.14));
+      border: 1px solid rgba(186, 230, 253, 0.48);
       border-radius: 999px;
       padding: 3px 10px;
     }
 
     .hero-title {
-      font-size: clamp(1.35rem, 5vw, 1.7rem);
+      font-size: clamp(1.32rem, 5vw, 1.68rem);
       font-weight: 900;
       letter-spacing: 0.3px;
       line-height: 1.1;
@@ -214,6 +216,7 @@
       justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
+      text-shadow: 0 2px 12px rgba(56, 189, 248, 0.35);
     }
 
     .mat-showcase {
@@ -224,8 +227,8 @@
     }
 
     .mat-tile {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 14px;
       padding: 8px 6px;
       min-height: clamp(64px, 10dvh, 78px);
@@ -238,8 +241,9 @@
     }
 
     .mat-tile.active {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: #7dd3fc;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.12));
+      border-color: #bae6fd;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .sample-ball {
@@ -258,16 +262,16 @@
       width: 44%;
       height: 25%;
       border-radius: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.06));
+      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.06));
       transform: rotate(-22deg);
       z-index: 2;
     }
 
     .sample-ball.glass-sample {
       background:
-        radial-gradient(circle at 72% 76%, rgba(255,255,255,0.34), transparent 36%),
-        linear-gradient(155deg, rgba(224,242,254,.58), rgba(14,165,233,.32) 55%, rgba(3,105,161,.62));
-      border: 1px solid rgba(255,255,255,.75);
+        radial-gradient(circle at 72% 76%, rgba(255,255,255,0.36), transparent 36%),
+        linear-gradient(155deg, rgba(224,242,254,.62), rgba(14,165,233,.34) 55%, rgba(3,105,161,.64));
+      border: 1px solid rgba(255,255,255,.78);
       box-shadow: inset 0 -5px 9px rgba(2, 132, 199, 0.48), 0 4px 10px rgba(0,0,0,0.42);
     }
 
@@ -279,7 +283,7 @@
       width: 24%;
       height: 14%;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.44);
       transform: rotate(-22deg);
       z-index: 2;
     }
@@ -302,7 +306,7 @@
     .sample-ball.jelly-sample {
       background:
         radial-gradient(circle at 50% 56%, rgba(167,243,208,.95), rgba(16,185,129,.55) 70%, rgba(4,120,87,.82) 100%);
-      border: 1px solid rgba(255,255,255,.62);
+      border: 1px solid rgba(255,255,255,.65);
       box-shadow: inset 0 3px 8px rgba(255,255,255,0.45), inset 0 -6px 10px rgba(6, 78, 59, 0.6), 0 5px 12px rgba(16,185,129,0.28);
     }
 
@@ -324,6 +328,18 @@
       gap: 7px;
     }
 
+    .start-accessibility {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .symbol-toggle.active {
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.34), rgba(13, 148, 136, 0.22));
+      border-color: #99f6e4;
+      color: #f0fdfa;
+    }
+
     .start-extras {
       width: 100%;
       display: grid;
@@ -338,8 +354,9 @@
       font-size: 0.92rem;
       font-weight: 900;
       border-radius: 14px;
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.55), rgba(2, 132, 199, 0.78));
-      border: 1px solid rgba(186, 230, 253, 0.9);
+      background: linear-gradient(180deg, rgba(125, 211, 252, 0.55), rgba(2, 132, 199, 0.82));
+      border: 1px solid rgba(224, 242, 254, 0.95);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 18px rgba(2, 132, 199, 0.35);
       color: #ffffff;
     }
 
@@ -356,9 +373,9 @@
     }
 
     .top-bar {
-      background: var(--glass-panel);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
       border: 1px solid var(--glass-border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 6px 10px;
       display: flex;
       justify-content: space-between;
@@ -366,11 +383,12 @@
       gap: 6px;
       flex-wrap: wrap;
       backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
       flex-shrink: 0;
     }
 
     .top-bar.boss-bar {
-      border-color: rgba(251, 191, 36, 0.82);
+      border-color: rgba(251, 191, 36, 0.85);
     }
 
     .brand {
@@ -442,11 +460,12 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      background: rgba(10, 14, 26, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(6, 16, 28, 0.76));
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 15px;
       padding: 6px;
       backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
       flex-shrink: 0;
     }
 
@@ -470,7 +489,7 @@
 
     button, select {
       min-height: clamp(33px, 4.5dvh, 38px);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 100%);
       color: var(--text);
       border: 1px solid var(--glass-border);
       border-radius: 9px;
@@ -482,6 +501,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transition: transform 0.1s ease, border-color 0.18s ease;
     }
 
@@ -491,7 +511,7 @@
     }
 
     select option {
-      background: #0f172a;
+      background: #081826;
       color: #f8fafc;
     }
 
@@ -501,8 +521,8 @@
 
     .boss-objective {
       display: none;
-      background: rgba(120, 53, 15, 0.36);
-      border: 1px solid rgba(251, 191, 36, 0.65);
+      background: rgba(120, 53, 15, 0.38);
+      border: 1px solid rgba(251, 191, 36, 0.68);
       border-radius: 10px;
       padding: 4px 8px;
       font-size: clamp(0.64rem, 2vw, 0.7rem);
@@ -516,8 +536,8 @@
 
     .help-box {
       display: none;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: rgba(8, 20, 34, 0.94);
+      border: 1px solid rgba(186, 230, 253, 0.5);
       border-radius: 11px;
       padding: 5px 9px;
       font-size: clamp(0.63rem, 1.9vw, 0.7rem);
@@ -530,9 +550,9 @@
     .help-box strong { color: #7dd3fc; }
 
     .tubes-area {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
       padding: calc(clamp(16px, 2.8dvh, 26px) * var(--auto-scale) + 4px) clamp(6px, 2vw, 14px) calc(clamp(6px, 1.2dvh, 12px) * var(--auto-scale) + 2px);
       display: flex;
       flex-wrap: wrap;
@@ -544,11 +564,11 @@
       align-content: center;
       align-items: center;
       position: relative;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 22px rgba(0, 0, 0, 0.36);
     }
 
     .tubes-area.boss-arena {
-      border-color: rgba(251, 191, 36, 0.55);
+      border-color: rgba(251, 191, 36, 0.65);
     }
 
     .tube-slot {
@@ -614,17 +634,17 @@
       gap: var(--ball-gap);
       background: linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(255, 255, 255, 0.05) 22%,
-        rgba(255, 255, 255, 0.01) 50%,
-        rgba(255, 255, 255, 0.05) 78%,
-        rgba(255, 255, 255, 0.22) 100%
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.08) 22%,
+        rgba(255, 255, 255, 0.02) 50%,
+        rgba(255, 255, 255, 0.08) 78%,
+        rgba(255, 255, 255, 0.26) 100%
       );
-      border: 2px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.58), inset 0 0 8px rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 10px rgba(255, 255, 255, 0.22);
     }
 
-    .tube.boss-sealed { border-color: rgba(251, 191, 36, 0.85); }
+    .tube.boss-sealed { border-color: rgba(251, 191, 36, 0.88); }
 
     .tube::before {
       content: "";
@@ -634,18 +654,18 @@
       right: -3px;
       height: 5px;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.24) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.28) 100%);
       pointer-events: none;
     }
 
     .tube-slot.selected .tube {
-      border-color: #7dd3fc;
-      box-shadow: 0 8px 18px rgba(56, 189, 248, 0.34), inset 0 0 10px rgba(125, 211, 252, 0.22);
+      border-color: #e0f2fe;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.42), inset 0 0 12px rgba(186, 230, 253, 0.28);
     }
 
     .tube.completed {
       border-color: rgba(134, 239, 172, 0.95);
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.34);
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.36);
       cursor: default;
     }
 
@@ -693,7 +713,7 @@
       width: 44%;
       height: 25%;
       border-radius: 50%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.05));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.05));
       transform: rotate(-22deg);
       pointer-events: none;
       z-index: 2;
@@ -708,7 +728,7 @@
       width: 24%;
       height: 14%;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.42);
       transform: rotate(-22deg);
       pointer-events: none;
       z-index: 2;
@@ -727,6 +747,24 @@
       width: 52%;
       height: 30%;
       opacity: 0.88;
+    }
+
+    .ball-symbol {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: calc(var(--ball-sz) * 0.38);
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    body.show-symbols .ball:not(.mystery):not(.frozen) .ball-symbol {
+      display: flex;
     }
 
     .ball.c-prism,
@@ -833,16 +871,16 @@
     }
 
     body[data-mat="glass"] .ball, body[data-mat="glass"] .moving-ball {
-      border: 1px solid rgba(255, 255, 255, 0.68);
-      box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.34), inset 0 2px 4px rgba(255, 255, 255, 0.38), 0 3px 6px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.34), inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 3px 6px rgba(0, 0, 0, 0.35);
     }
     body[data-mat="rubber"] .ball, body[data-mat="rubber"] .moving-ball {
       border: 1.5px solid rgba(255, 255, 255, 0.26);
       box-shadow: inset -4px -5px 9px rgba(0, 0, 0, 0.6), 0 4px 7px rgba(0, 0, 0, 0.44);
     }
     body[data-mat="jelly"] .ball, body[data-mat="jelly"] .moving-ball {
-      border: 1px solid rgba(255, 255, 255, 0.58);
-      box-shadow: inset 0 3px 7px rgba(255, 255, 255, 0.4), inset 0 -6px 9px rgba(0, 0, 0, 0.42), 0 4px 10px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      box-shadow: inset 0 3px 7px rgba(255, 255, 255, 0.42), inset 0 -6px 9px rgba(0, 0, 0, 0.42), 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     body[data-mat="glass"] .c-cyan    { background: linear-gradient(155deg, rgba(224,242,254,.46), rgba(14,165,233,.28) 55%, rgba(3,105,161,.5)); }
@@ -991,13 +1029,14 @@
       max-width: min(460px, 96vw);
       max-height: 88dvh;
       overflow-y: auto;
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.96) 0%, rgba(15, 23, 42, 0.99) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(180deg, rgba(16, 42, 66, 0.96) 0%, rgba(7, 19, 32, 0.99) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 18px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .modal-header {
@@ -1021,8 +1060,8 @@
     .puzzle-cat-pill {
       font-weight: 800;
       color: #bae6fd;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.38);
       border-radius: 999px;
       padding: 2px 8px;
     }
@@ -1052,7 +1091,7 @@
       align-items: center;
       gap: 8px;
       background: rgba(2, 6, 23, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       padding: 10px;
     }
@@ -1099,12 +1138,12 @@
 
     .theme-chip.active {
       border-color: #86efac;
-      background: rgba(34, 197, 94, 0.22);
+      background: rgba(34, 197, 94, 0.24);
     }
 
     .badges-summary {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(125, 211, 252, 0.3);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.34);
       border-radius: 10px;
       padding: 7px 9px;
       font-size: 0.68rem;
@@ -1126,8 +1165,8 @@
     }
 
     .badge-item {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       padding: 7px;
       display: flex;
@@ -1136,8 +1175,8 @@
     }
 
     .badge-item.unlocked {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(134, 239, 172, 0.55);
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(134, 239, 172, 0.58);
     }
 
     .badge-item.locked { opacity: 0.52; }
@@ -1157,21 +1196,21 @@
       font-size: clamp(0.58rem, 1.7vw, 0.64rem);
       font-weight: 700;
       letter-spacing: 0.6px;
-      color: rgba(248, 250, 252, 0.5);
+      color: rgba(248, 250, 252, 0.56);
     }
   </style>
 </head>
-<body data-mat="glass" data-theme="default">
+<body data-mat="glass" data-theme="aqua">
   <!-- PANTALLA DE INICIO CON EXTRAS, LOGROS, ÁLBUM Y DEUS -->
   <section id="startScreen" class="start-screen" aria-label="Pantalla de inicio">
     <div class="start-card">
       <div class="start-top-row">
-        <div class="studio-badge">GASTER STUDIO BY AEAT</div>
+        <div class="studio-badge">FRUTIGER AERO · GASTER STUDIO BY AEAT</div>
         <span class="money-pill">🪙 $<span id="startMoneyLabel">20</span></span>
       </div>
 
       <h1 class="hero-title">
-        <span>🔮 Glass Ball Sort</span>
+        <span>🫧 Aero Ball Sort</span>
         <span class="deus-tag">🛠️ DEUS</span>
       </h1>
 
@@ -1198,6 +1237,10 @@
         </select>
       </div>
 
+      <div class="start-accessibility">
+        <button id="symbolsToggleBtn" type="button" class="symbol-toggle" style="width:100%;">✦ Símbolos de contraste: OFF</button>
+      </div>
+
       <div class="start-extras">
         <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/15)</button>
         <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/7)</button>
@@ -1213,7 +1256,7 @@
   <div class="app">
     <div id="topBar" class="top-bar">
       <div class="brand">
-        <span>🔮</span> Glass Ball Sort
+        <span>🫧</span> Aero Ball Sort
         <span class="deus-tag">🛠️ DEUS</span>
         <span id="bossTag" class="boss-tag" style="display:none;">👑 JEFE</span>
         <span id="comboTag" class="combo-tag">🔥 x2</span>
@@ -1271,7 +1314,7 @@
     </div>
 
     <div class="bottom-meta">
-      <span class="studio-footer">GASTER STUDIO BY AEAT</span>
+      <span class="studio-footer">FRUTIGER AERO · GASTER STUDIO BY AEAT</span>
       <span id="matIndicator" class="studio-footer"></span>
     </div>
   </div>
@@ -1301,7 +1344,7 @@
       </div>
 
       <div style="display:flex; flex-direction:column; gap:5px; align-items:center;">
-        <div style="font-size:0.68rem; font-weight:800; color:#cbd5e1;">Fondos desbloqueables</div>
+        <div style="font-size:0.68rem; font-weight:800; color:#cbd5e1;">Fondos Frutiger Aero desbloqueables</div>
         <div id="themeSelector" class="theme-selector"></div>
       </div>
     </div>
@@ -1331,9 +1374,8 @@
     const PUZZLE_CASH_REWARD = 60;
     const TIMED_TUBE_BONUS_SEC = 4;
     const PUZZLE_IMAGE_BASE = './assets/puzzles';
-    const STORAGE_KEY = 'glass_ball_sort_records_v14_puzzles15';
+    const STORAGE_KEY = 'aero_ball_sort_records_v15_frutiger';
 
-    // 15 rompecabezas reconocibles con composición clara y alto contraste
     const PUZZLE_DEFS = [
       { id: 1,  category: 'Naturaleza',        title: 'Amanecer en montañas',   scene: 'sunrise_mountains' },
       { id: 2,  category: 'Naturaleza',        title: 'Faro junto al mar',      scene: 'lighthouse_sea' },
@@ -1352,20 +1394,28 @@
       { id: 15, category: 'Fauna y juego',     title: 'Isla flotante',          scene: 'floating_island' }
     ];
 
+    // Ordenados priorizando contraste alto entre tonos cercanos para evitar confusiones
     const ALL_COLORS = [
-      'cyan', 'red', 'green', 'orange', 'pink', 'yellow', 'blue',
-      'silver', 'violet', 'lime', 'rose', 'teal', 'amber', 'indigo',
-      'coral', 'mint', 'plum', 'gold', 'ice', 'crimson'
+      'cyan', 'orange', 'green', 'violet', 'yellow', 'rose', 'blue',
+      'lime', 'coral', 'teal', 'plum', 'amber', 'mint', 'crimson',
+      'indigo', 'gold', 'silver', 'pink', 'ice', 'red'
     ];
+
+    const COLOR_SYMBOLS = {
+      cyan: '◆', orange: '▲', green: '●', violet: '★', yellow: '■',
+      rose: '✦', blue: '⬟', lime: '✚', coral: '◈', teal: '⬠',
+      plum: '❖', amber: '⬢', mint: '✧', crimson: '▼', indigo: '⬡',
+      gold: '☀', silver: '◐', pink: '✿', ice: '❄', red: '♦'
+    };
 
     const CELEBRATION_PALETTE = ['#86efac', '#7dd3fc', '#fde047', '#f0abfc', '#fdba74', '#ffffff'];
 
     const THEMES = [
-      { id: 'default', label: '✨ Clásico', unlockCount: 0 },
-      { id: 'cosmos',  label: '🌌 Cosmos',  unlockCount: 1 },
-      { id: 'neon',    label: '💎 Neón',    unlockCount: 2 },
-      { id: 'sunset',  label: '🌅 Ocaso',   unlockCount: 3 },
-      { id: 'aurora',  label: '🌿 Aurora',  unlockCount: 4 }
+      { id: 'aqua',    label: '🫧 Aqua Aero',  unlockCount: 0 },
+      { id: 'emerald', label: '🌿 Brisa',      unlockCount: 1 },
+      { id: 'sky',     label: '☁️ Cielo',      unlockCount: 2 },
+      { id: 'sunset',  label: '🌅 Ocaso Aero', unlockCount: 3 },
+      { id: 'abyss',   label: '🌊 Abismo',     unlockCount: 4 }
     ];
 
     const BADGES_DEF = [
@@ -1453,7 +1503,7 @@
     }
 
     function pickLevelColors(levelIdx, numColors, rng) {
-      const startOffset = (levelIdx * 7) % ALL_COLORS.length;
+      const startOffset = (levelIdx * 5) % ALL_COLORS.length;
       const rotated = [];
       for (let i = 0; i < ALL_COLORS.length; i++) {
         rotated.push(ALL_COLORS[(startOffset + i) % ALL_COLORS.length]);
@@ -1508,9 +1558,10 @@
             records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
             money: typeof parsed.money === 'number' ? Math.max(0, parsed.money) : 20,
             puzzles: parsed.puzzles && typeof parsed.puzzles === 'object' ? parsed.puzzles : {},
-            theme: typeof parsed.theme === 'string' ? parsed.theme : 'default',
+            theme: typeof parsed.theme === 'string' ? parsed.theme : 'aqua',
             badges: Array.isArray(parsed.badges) ? parsed.badges : [],
-            bestStreakEver: typeof parsed.bestStreakEver === 'number' ? Math.max(0, parsed.bestStreakEver) : 0
+            bestStreakEver: typeof parsed.bestStreakEver === 'number' ? Math.max(0, parsed.bestStreakEver) : 0,
+            showSymbols: Boolean(parsed.showSymbols)
           };
         }
       } catch {}
@@ -1519,9 +1570,10 @@
         records: {},
         money: 20,
         puzzles: {},
-        theme: 'default',
+        theme: 'aqua',
         badges: [],
-        bestStreakEver: 0
+        bestStreakEver: 0,
+        showSymbols: false
       };
     }
 
@@ -1536,7 +1588,8 @@
           puzzles,
           theme: activeTheme,
           badges: unlockedBadges,
-          bestStreakEver
+          bestStreakEver,
+          showSymbols
         }));
       } catch {}
     }
@@ -1656,7 +1709,6 @@
       }
     }
 
-    // Dibuja composiciones claras y reconocibles para cada una de las 15 láminas
     function drawFallbackScene(ctx, w, h, sceneId) {
       ctx.clearRect(0, 0, w, h);
 
@@ -1982,7 +2034,6 @@
         ctx.ellipse(w * 0.38, h * 0.35, w * 0.09, h * 0.045, -0.5, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // floating_island
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(0, 0, w, h);
 
@@ -2210,6 +2261,7 @@
     let activeTheme = initialState.theme;
     let unlockedBadges = initialState.badges;
     let bestStreakEver = initialState.bestStreakEver;
+    let showSymbols = initialState.showSymbols;
 
     // [MODO DEUS - QUITAR ANTES DE LANZAR]
     let deusMode = false;
@@ -2244,6 +2296,7 @@
     const startLevelSelect = document.getElementById('startLevelSelect');
     const startModeSelect = document.getElementById('startModeSelect');
     const startMoneyLabel = document.getElementById('startMoneyLabel');
+    const symbolsToggleBtn = document.getElementById('symbolsToggleBtn');
     const playStartBtn = document.getElementById('playStartBtn');
     const homeBtn = document.getElementById('homeBtn');
 
@@ -2275,6 +2328,12 @@
     const badgesCountLabel = document.getElementById('badgesCountLabel');
     const matIndicator = document.getElementById('matIndicator');
     const deusBtn = document.getElementById('deusBtn');
+
+    function syncSymbolsUi() {
+      document.body.classList.toggle('show-symbols', showSymbols);
+      symbolsToggleBtn.classList.toggle('active', showSymbols);
+      symbolsToggleBtn.textContent = showSymbols ? '✦ Símbolos de contraste: ON' : '✦ Símbolos de contraste: OFF';
+    }
 
     function applyAutoViewportScale() {
       const count = Math.max(1, tubes.length || 7);
@@ -2956,6 +3015,11 @@
             glyph.className = 'mystery-glyph';
             glyph.textContent = '?';
             ball.appendChild(glyph);
+          } else if (COLOR_SYMBOLS[color]) {
+            const sym = document.createElement('span');
+            sym.className = 'ball-symbol';
+            sym.textContent = COLOR_SYMBOLS[color];
+            ball.appendChild(sym);
           }
           tubeEl.appendChild(ball);
         });
@@ -3262,6 +3326,14 @@
       sound.deselect();
     });
 
+    symbolsToggleBtn.addEventListener('click', () => {
+      showSymbols = !showSymbols;
+      syncSymbolsUi();
+      saveProgressState();
+      sound.select();
+      render();
+    });
+
     // [MODO DEUS - QUITAR ANTES DE LANZAR]
     deusBtn.addEventListener('click', toggleDeusMode);
 
@@ -3361,6 +3433,7 @@
     });
 
     syncMaterial('glass');
+    syncSymbolsUi();
     applyTheme(activeTheme);
     evaluateBadges();
     updateHudCounters();
