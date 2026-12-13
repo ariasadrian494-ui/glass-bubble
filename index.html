@@ -139,7 +139,7 @@
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.032)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 24h20v16H30v-8h6'/%3E%3Cpath d='M72 72H52V56h14v8h-6'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 96px 96px;
       backdrop-filter: blur(8px);
-      transition: opacity 0.22s ease, visibility 0.22s ease;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
     .start-screen.hidden {
@@ -216,11 +216,13 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
 
     .mat-tile.active {
-      background: rgba(56, 189, 248, 0.2);
+      background: rgba(56, 189, 248, 0.22);
       border-color: #7dd3fc;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.24);
     }
 
     .sample-ball {
@@ -333,7 +335,7 @@
     }
 
     .top-bar {
-      background: rgba(15, 20, 28, 0.72);
+      background: rgba(15, 20, 28, 0.76);
       border: 1px solid var(--glass-border);
       border-radius: 13px;
       padding: 6px 9px;
@@ -346,7 +348,10 @@
       flex-shrink: 0;
     }
 
-    .top-bar.boss-bar { border-color: rgba(251, 191, 36, 0.85); }
+    .top-bar.boss-bar {
+      border-color: rgba(251, 191, 36, 0.88);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.14);
+    }
 
     .brand {
       font-weight: 800;
@@ -420,7 +425,7 @@
 
     button, select {
       min-height: clamp(34px, 4.6dvh, 38px);
-      background: rgba(30, 41, 59, 0.82);
+      background: rgba(30, 41, 59, 0.84);
       color: var(--text);
       border: 1px solid var(--glass-border);
       border-radius: 10px;
@@ -452,7 +457,7 @@
 
     .boss-objective {
       display: none;
-      background: rgba(120, 53, 15, 0.42);
+      background: rgba(120, 53, 15, 0.45);
       border: 1px solid rgba(251, 191, 36, 0.68);
       border-radius: 10px;
       padding: 4px 8px;
@@ -490,6 +495,11 @@
       align-content: center;
       align-items: center;
       position: relative;
+      border-radius: 16px;
+    }
+
+    .tubes-area.boss-arena {
+      background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.06), transparent 72%);
     }
 
     .tube-slot {
@@ -563,6 +573,7 @@
       );
       border: 2px solid rgba(226, 232, 240, 0.65);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 8px rgba(255, 255, 255, 0.14);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
     }
 
     .tube.boss-sealed { border-color: rgba(251, 191, 36, 0.88); }
@@ -879,8 +890,9 @@
     .deadlock-btn { padding: 4px 7px; font-size: 0.64rem; min-height: 28px; }
 
     .win-banner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.22));
-      border: 1px solid rgba(134, 239, 172, 0.65);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(56, 189, 248, 0.24));
+      border: 1px solid rgba(134, 239, 172, 0.72);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.16);
     }
     .win-banner.active { display: flex; }
 
@@ -921,7 +933,7 @@
       font-size: clamp(0.58rem, 1.7vw, 0.64rem);
       font-weight: 700;
       letter-spacing: 0.6px;
-      color: rgba(248, 250, 252, 0.52);
+      color: rgba(248, 250, 252, 0.56);
     }
 
     .extra-tube-chip {
@@ -1046,6 +1058,23 @@
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55), 0 10px 24px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .puzzle-board-frame.celebrate-sweep::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.48) 50%, transparent 80%);
+      transform: translateX(-130%);
+      animation: puzzleSheenSweep 0.75s ease-out forwards;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    @keyframes puzzleSheenSweep {
+      0%   { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
     }
 
     .puzzle-grid {
@@ -1056,6 +1085,7 @@
       grid-template-rows: repeat(3, 1fr);
       gap: 5px;
       border-radius: 11px;
+      transition: gap 0.25s ease;
     }
 
     .puzzle-grid.solved-board {
@@ -1071,6 +1101,15 @@
       border: 2px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.35);
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .puzzle-piece.snap-pulse {
+      animation: pieceSnapPulse 0.34s ease-out;
+    }
+
+    @keyframes pieceSnapPulse {
+      0%   { transform: scale(1.06); box-shadow: 0 0 16px rgba(134, 239, 172, 0.9); }
+      100% { transform: scale(1); }
     }
 
     .puzzle-grid.solved-board .puzzle-piece {
@@ -1118,6 +1157,14 @@
       opacity: 1;
     }
 
+    .puzzle-preview-overlay.poster-mode {
+      inset: 0;
+      border-radius: 15px;
+      border-color: rgba(134, 239, 172, 0.85);
+      pointer-events: auto;
+      cursor: zoom-out;
+    }
+
     .puzzle-preview-overlay canvas {
       width: 100%;
       height: 100%;
@@ -1126,7 +1173,7 @@
 
     .puzzle-actions {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: center;
       width: 100%;
@@ -1134,7 +1181,7 @@
 
     .puzzle-actions button {
       min-height: 34px;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 11px;
     }
 
@@ -1312,7 +1359,7 @@
     </div>
   </div>
 
-  <!-- MODAL ÁLBUM Y ROMPECABEZAS REFINADO -->
+  <!-- MODAL ÁLBUM Y ROMPECABEZAS -->
   <div id="albumModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Álbum y rompecabezas">
     <div class="modal-card">
       <div class="modal-header">
@@ -1331,7 +1378,7 @@
       <div id="puzzleStage" class="puzzle-stage">
         <div id="puzzleStatus" style="font-size:0.72rem; font-weight:700; color:#e0f2fe; text-align:center;"></div>
 
-        <div class="puzzle-board-frame">
+        <div id="puzzleBoardFrame" class="puzzle-board-frame">
           <div id="puzzleGrid" class="puzzle-grid"></div>
           <div id="puzzlePreviewOverlay" class="puzzle-preview-overlay" aria-hidden="true">
             <canvas id="puzzlePreviewCanvas" width="240" height="240"></canvas>
@@ -1339,7 +1386,9 @@
         </div>
 
         <div class="puzzle-actions">
-          <button id="previewPuzzleBtn" type="button">👁️ Ver guía</button>
+          <button id="previewPuzzleBtn" type="button">👁️ Guía</button>
+          <button id="posterPuzzleBtn" type="button" disabled>🖼️ Póster</button>
+          <button id="autoPlacePieceBtn" type="button" disabled>🧩 +1 Pieza · $<span id="autoPieceCostLabel">35</span></button>
           <button id="shufflePuzzleBtn" type="button">🔀 Mezclar</button>
           <button id="claimPuzzleRewardBtn" type="button" class="puzzle-claim-btn" disabled>🎁 Reclamar (+$60)</button>
         </div>
@@ -1373,6 +1422,7 @@
     const COST_EXTRA_TUBE = 120;
     const COST_HINT = 40;
     const COST_THAW = 50;
+    const COST_AUTO_PIECE = 35;
     const PUZZLE_CASH_REWARD = 60;
     const TIMED_TUBE_BONUS_SEC = 4;
     const PUZZLE_IMAGE_BASE = './assets/puzzles';
@@ -1700,7 +1750,6 @@
       }
     }
 
-    /* ILUSTRACIONES DETALLADAS Y REFINADAS (PASADA 2) */
     function drawStarfield(ctx, w, h, count, seed, maxYRatio = 0.55) {
       const rng = createSeededRng(seed);
       for (let i = 0; i < count; i++) {
@@ -2188,7 +2237,6 @@
         ctx.fillStyle = table;
         ctx.fillRect(0, h * 0.66, w, h * 0.34);
 
-        // Veta sutil de madera
         ctx.strokeStyle = 'rgba(254, 215, 170, 0.09)';
         ctx.lineWidth = 1.2;
         [0.75, 0.84, 0.93].forEach(ty => {
@@ -2260,7 +2308,6 @@
         ctx.fillStyle = '#334155';
         ctx.fillRect(0, h * 0.74, w, h * 0.26);
 
-        // Sombra bajo la bicicleta
         ctx.fillStyle = 'rgba(2, 6, 23, 0.45)';
         ctx.beginPath();
         ctx.ellipse(w * 0.5, h * 0.77, w * 0.34, h * 0.022, 0, 0, Math.PI * 2);
@@ -2302,7 +2349,6 @@
           ctx.fill();
         });
 
-        // Cadena entre plato y piñón trasero
         ctx.strokeStyle = '#94a3b8';
         ctx.lineWidth = 1.4;
         ctx.beginPath();
@@ -2520,7 +2566,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Brillo lateral del cristal
         ctx.strokeStyle = 'rgba(224, 242, 254, 0.45)';
         ctx.lineWidth = 1.4;
         ctx.beginPath();
@@ -2635,7 +2680,6 @@
           ctx.fill();
         });
 
-        // Burbujas submarinas
         ctx.strokeStyle = 'rgba(224, 242, 254, 0.45)';
         ctx.lineWidth = 1.2;
         [[0.91, 0.36, 0.018], [0.94, 0.26, 0.012], [0.88, 0.18, 0.015]].forEach(([bx, by, br]) => {
@@ -2713,7 +2757,6 @@
           ctx.closePath();
           ctx.fill();
 
-          // Nervaduras sutiles
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -2765,7 +2808,6 @@
         ctx.fillRect(0, 0, w, h);
         drawStarfield(ctx, w, h, 24, 303, 0.9);
 
-        // Resplandor detrás de la esfera
         const aura = ctx.createRadialGradient(w * 0.5, h * 0.49, w * 0.18, w * 0.5, h * 0.49, w * 0.42);
         aura.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
         aura.addColorStop(1, 'rgba(56, 189, 248, 0)');
@@ -2827,7 +2869,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Raíces colgantes finas
         ctx.strokeStyle = 'rgba(134, 239, 172, 0.35)';
         ctx.lineWidth = 1.2;
         [0.27, 0.34, 0.73].forEach((rx, idx) => {
@@ -3105,6 +3146,8 @@
     let lastLandedSlot = null;
     let currentPuzzleIdx = 0;
     let selectedPuzzlePiece = null;
+    let snappedPuzzleSlots = new Set();
+    let posterModeActive = false;
 
     const startScreen = document.getElementById('startScreen');
     const startLevelSelect = document.getElementById('startLevelSelect');
@@ -3267,7 +3310,10 @@
         const rec = records[idx];
         const starsText = rec?.stars ? ` ${formatStars(rec.stars)}` : '';
         const bossPrefix = isBossLevel(idx) ? '👑 ' : '';
-        const label = isLocked ? `🔒 ${bossPrefix}Nv ${idx + 1}` : `${bossPrefix}Nv ${idx + 1}${starsText}`;
+        const puzzleTag = (idx + 1) % 5 === 0 ? ' 🧩' : '';
+        const label = isLocked
+          ? `🔒 ${bossPrefix}Nv ${idx + 1}${puzzleTag}`
+          : `${bossPrefix}Nv ${idx + 1}${puzzleTag}${starsText}`;
 
         const opt = document.createElement('option');
         opt.value = String(idx);
@@ -3343,7 +3389,7 @@
       timedOut = false;
       renderTimerDisplay();
 
-      if (gameMode !== 'timed' || !startScreen.classList.contains('hidden')) return;
+      if (gameMode !== 'timed' || !startScreen.classList.contains('hidden') || won) return;
 
       timerId = setInterval(() => {
         if (won || timedOut) {
@@ -3360,6 +3406,7 @@
           render();
           deadlockText.textContent = '⏰ ¡Tiempo agotado!';
           deadlockBanner.classList.add('active');
+          updateHudCounters();
           sound.deny();
         }
       }, 1000);
@@ -3921,17 +3968,28 @@
     const albumStrip = document.getElementById('albumStrip');
     const puzzleCategoryPill = document.getElementById('puzzleCategoryPill');
     const puzzleProgressPill = document.getElementById('puzzleProgressPill');
+    const puzzleBoardFrame = document.getElementById('puzzleBoardFrame');
     const puzzleGrid = document.getElementById('puzzleGrid');
     const puzzleStatus = document.getElementById('puzzleStatus');
     const puzzlePreviewOverlay = document.getElementById('puzzlePreviewOverlay');
     const puzzlePreviewCanvas = document.getElementById('puzzlePreviewCanvas');
     const previewPuzzleBtn = document.getElementById('previewPuzzleBtn');
+    const posterPuzzleBtn = document.getElementById('posterPuzzleBtn');
+    const autoPlacePieceBtn = document.getElementById('autoPlacePieceBtn');
     const shufflePuzzleBtn = document.getElementById('shufflePuzzleBtn');
     const claimPuzzleRewardBtn = document.getElementById('claimPuzzleRewardBtn');
     const themeSelector = document.getElementById('themeSelector');
 
-    function setPreviewVisible(show) {
+    function setPreviewVisible(show, isPoster = false) {
+      posterModeActive = Boolean(show) && Boolean(isPoster);
+      puzzlePreviewOverlay.classList.toggle('poster-mode', posterModeActive);
       puzzlePreviewOverlay.classList.toggle('visible', Boolean(show) && getUnlockedPuzzleCount() > 0);
+    }
+
+    function triggerPuzzleSolvedSweep() {
+      puzzleBoardFrame.classList.remove('celebrate-sweep');
+      void puzzleBoardFrame.offsetWidth;
+      puzzleBoardFrame.classList.add('celebrate-sweep');
     }
 
     function renderAlbumStrip() {
@@ -3944,12 +4002,14 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'album-tab' + (currentPuzzleIdx === i ? ' active' : '');
-        const star = pData?.claimed ? ' ✅' : (pData?.solved ? ' 🧩' : '');
-        btn.textContent = isUnlocked ? `#${def.id} ${def.title}${star}` : `🔒 #${def.id} (Nv ${def.id * 5})`;
+        const correctCnt = pData?.pieces ? countCorrectPieces(pData.pieces) : 0;
+        const statusSuffix = pData?.claimed ? ' ✅' : (pData?.solved ? ' 🧩' : (isUnlocked && correctCnt > 0 ? ` (${correctCnt}/9)` : ''));
+        btn.textContent = isUnlocked ? `#${def.id} ${def.title}${statusSuffix}` : `🔒 #${def.id} (Nv ${def.id * 5})`;
         btn.disabled = !isUnlocked;
         btn.addEventListener('click', () => {
           currentPuzzleIdx = i;
           selectedPuzzlePiece = null;
+          snappedPuzzleSlots.clear();
           setPreviewVisible(false);
           renderPuzzleBoard();
         });
@@ -3970,6 +4030,8 @@
         puzzleGrid.classList.remove('solved-board');
         claimPuzzleRewardBtn.disabled = true;
         previewPuzzleBtn.disabled = true;
+        posterPuzzleBtn.disabled = true;
+        autoPlacePieceBtn.disabled = true;
         shufflePuzzleBtn.disabled = true;
         return;
       }
@@ -3988,11 +4050,14 @@
         evaluateBadges();
         saveProgressState();
         updateHudCounters();
+        triggerPuzzleSolvedSweep();
       }
 
       const correctCount = countCorrectPieces(entry.pieces);
       puzzleProgressPill.textContent = `${correctCount} / 9 piezas`;
       puzzleGrid.classList.toggle('solved-board', Boolean(entry.solved));
+      posterPuzzleBtn.disabled = !entry.solved;
+      autoPlacePieceBtn.disabled = Boolean(entry.solved) || money < COST_AUTO_PIECE;
 
       puzzleStatus.textContent = entry.solved
         ? `✨ "${def.title}" armada` + (entry.claimed ? ' · Recompensa reclamada' : ' · ¡Lista para reclamar!')
@@ -4015,11 +4080,13 @@
       puzzleGrid.innerHTML = '';
       entry.pieces.forEach((origIdx, slotIdx) => {
         const isCorrectSlot = origIdx === slotIdx;
+        const justSnapped = snappedPuzzleSlots.has(slotIdx);
         const tile = document.createElement('div');
         tile.className =
           'puzzle-piece' +
           (selectedPuzzlePiece === slotIdx ? ' selected' : '') +
           (isCorrectSlot && !entry.solved ? ' correct-slot' : '') +
+          (justSnapped ? ' snap-pulse' : '') +
           (entry.solved ? ' locked-piece' : '');
 
         const pieceCanvas = document.createElement('canvas');
@@ -4040,13 +4107,30 @@
             sound.deselect();
             renderPuzzleBoard();
           } else {
-            const tmp = entry.pieces[selectedPuzzlePiece];
-            entry.pieces[selectedPuzzlePiece] = entry.pieces[slotIdx];
+            const firstIdx = selectedPuzzlePiece;
+            const tmp = entry.pieces[firstIdx];
+            entry.pieces[firstIdx] = entry.pieces[slotIdx];
             entry.pieces[slotIdx] = tmp;
             selectedPuzzlePiece = null;
+
+            snappedPuzzleSlots.clear();
+            if (entry.pieces[firstIdx] === firstIdx) snappedPuzzleSlots.add(firstIdx);
+            if (entry.pieces[slotIdx] === slotIdx) snappedPuzzleSlots.add(slotIdx);
+
+            const nowCompleted = isPuzzleSolved(entry.pieces);
             saveProgressState();
-            sound.hit(3, 0.9, 1);
+            if (nowCompleted) {
+              sound.completeTube();
+              triggerPuzzleSolvedSweep();
+            } else if (snappedPuzzleSlots.size > 0) {
+              sound.hit(5, 1.05, 2);
+            } else {
+              sound.hit(3, 0.9, 1);
+            }
             renderPuzzleBoard();
+            setTimeout(() => {
+              snappedPuzzleSlots.clear();
+            }, 360);
           }
         });
         puzzleGrid.appendChild(tile);
@@ -4074,11 +4158,65 @@
     }
 
     previewPuzzleBtn.addEventListener('pointerdown', () => {
-      setPreviewVisible(true);
+      setPreviewVisible(true, false);
       sound.select();
     });
-    window.addEventListener('pointerup', () => setPreviewVisible(false));
-    previewPuzzleBtn.addEventListener('pointerleave', () => setPreviewVisible(false));
+    window.addEventListener('pointerup', () => {
+      if (!posterModeActive) setPreviewVisible(false, false);
+    });
+    previewPuzzleBtn.addEventListener('pointerleave', () => {
+      if (!posterModeActive) setPreviewVisible(false, false);
+    });
+
+    posterPuzzleBtn.addEventListener('click', () => {
+      const entry = puzzles[currentPuzzleIdx];
+      if (!entry || !entry.solved) return;
+      setPreviewVisible(!posterModeActive, true);
+      sound.select();
+    });
+
+    puzzlePreviewOverlay.addEventListener('click', () => {
+      if (posterModeActive) {
+        setPreviewVisible(false, false);
+        sound.deselect();
+      }
+    });
+
+    autoPlacePieceBtn.addEventListener('click', () => {
+      if (getUnlockedPuzzleCount() === 0 || money < COST_AUTO_PIECE) {
+        sound.deny();
+        return;
+      }
+      const entry = ensurePuzzleEntry(currentPuzzleIdx);
+      if (entry.solved) return;
+
+      const wrongSlot = entry.pieces.findIndex((val, idx) => val !== idx);
+      if (wrongSlot === -1) return;
+
+      const rightPieceSlot = entry.pieces.indexOf(wrongSlot);
+      if (rightPieceSlot !== -1) {
+        entry.pieces[rightPieceSlot] = entry.pieces[wrongSlot];
+        entry.pieces[wrongSlot] = wrongSlot;
+      }
+
+      if (deusMode && savedRealMoney !== null) {
+        savedRealMoney = Math.max(0, savedRealMoney - COST_AUTO_PIECE);
+        money = 9999;
+      } else {
+        money = Math.max(0, money - COST_AUTO_PIECE);
+      }
+
+      selectedPuzzlePiece = null;
+      snappedPuzzleSlots.clear();
+      snappedPuzzleSlots.add(wrongSlot);
+      saveProgressState();
+      updateHudCounters();
+      sound.hit(6, 1.05, 2);
+      renderPuzzleBoard();
+      setTimeout(() => {
+        snappedPuzzleSlots.clear();
+      }, 360);
+    });
 
     shufflePuzzleBtn.addEventListener('click', () => {
       if (getUnlockedPuzzleCount() === 0) return;
@@ -4089,6 +4227,8 @@
       }
       entry.solved = isPuzzleSolved(entry.pieces);
       selectedPuzzlePiece = null;
+      snappedPuzzleSlots.clear();
+      setPreviewVisible(false, false);
       saveProgressState();
       sound.select();
       renderPuzzleBoard();
@@ -4113,14 +4253,15 @@
 
     document.getElementById('albumBtn').addEventListener('click', () => {
       selectedPuzzlePiece = null;
-      setPreviewVisible(false);
+      snappedPuzzleSlots.clear();
+      setPreviewVisible(false, false);
       renderPuzzleBoard();
       albumModal.classList.add('active');
       sound.select();
     });
 
     document.getElementById('closeAlbumBtn').addEventListener('click', () => {
-      setPreviewVisible(false);
+      setPreviewVisible(false, false);
       albumModal.classList.remove('active');
       sound.deselect();
     });
