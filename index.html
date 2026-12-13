@@ -8,6 +8,8 @@
     :root {
       --bg-1: #161b22;
       --bg-2: #0d1117;
+      --orb-a: rgba(56, 189, 248, 0.14);
+      --orb-b: rgba(167, 139, 250, 0.12);
       --pattern-stroke: rgba(255, 255, 255, 0.032);
       --glass-panel: rgba(255, 255, 255, 0.08);
       --glass-border: rgba(255, 255, 255, 0.22);
@@ -28,6 +30,8 @@
     body[data-theme="slate"] {
       --bg-1: #1b2028;
       --bg-2: #0f1318;
+      --orb-a: rgba(125, 211, 252, 0.14);
+      --orb-b: rgba(148, 163, 184, 0.12);
       --pattern-stroke: rgba(255, 255, 255, 0.035);
       --muted: #cbd5e1;
     }
@@ -35,6 +39,8 @@
     body[data-theme="ocean"] {
       --bg-1: #0c3b52;
       --bg-2: #071926;
+      --orb-a: rgba(34, 211, 238, 0.18);
+      --orb-b: rgba(56, 189, 248, 0.14);
       --pattern-stroke: rgba(125, 211, 252, 0.045);
       --muted: #bae6fd;
     }
@@ -42,6 +48,8 @@
     body[data-theme="forest"] {
       --bg-1: #103b2e;
       --bg-2: #081c16;
+      --orb-a: rgba(52, 211, 153, 0.18);
+      --orb-b: rgba(163, 230, 53, 0.11);
       --pattern-stroke: rgba(110, 231, 183, 0.045);
       --muted: #a7f3d0;
     }
@@ -49,6 +57,8 @@
     body[data-theme="plum"] {
       --bg-1: #2b193d;
       --bg-2: #12091c;
+      --orb-a: rgba(192, 132, 252, 0.18);
+      --orb-b: rgba(244, 114, 182, 0.13);
       --pattern-stroke: rgba(216, 180, 254, 0.045);
       --muted: #e9d5ff;
     }
@@ -56,6 +66,8 @@
     body[data-theme="sunset"] {
       --bg-1: #472026;
       --bg-2: #190b10;
+      --orb-a: rgba(251, 146, 60, 0.18);
+      --orb-b: rgba(244, 63, 94, 0.14);
       --pattern-stroke: rgba(253, 186, 116, 0.045);
       --muted: #fed7aa;
     }
@@ -91,6 +103,46 @@
       justify-content: space-between;
       padding: max(6px, env(safe-area-inset-top)) clamp(8px, 2.2vw, 14px) max(8px, env(safe-area-inset-bottom));
       gap: clamp(4px, 0.8dvh, 8px);
+      position: relative;
+    }
+
+    /* Punto 1: Orbes ambientales Frutiger Aero */
+    .aero-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .aero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      transition: background 0.45s ease;
+      animation: orbFloat 11s ease-in-out infinite alternate;
+    }
+
+    .aero-orb.orb-1 {
+      width: clamp(190px, 46vw, 320px);
+      height: clamp(190px, 46vw, 320px);
+      top: -6%;
+      left: -8%;
+      background: radial-gradient(circle, var(--orb-a), transparent 72%);
+    }
+
+    .aero-orb.orb-2 {
+      width: clamp(210px, 50vw, 340px);
+      height: clamp(210px, 50vw, 340px);
+      bottom: -8%;
+      right: -10%;
+      background: radial-gradient(circle, var(--orb-b), transparent 72%);
+      animation-delay: -5s;
+    }
+
+    @keyframes orbFloat {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(16px, -12px, 0) scale(1.08); }
     }
 
     body.screen-shake {
@@ -134,7 +186,7 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
-      background-color: rgba(10, 14, 20, 0.94);
+      background-color: rgba(10, 14, 20, 0.92);
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.032)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 24h20v16H30v-8h6'/%3E%3Cpath d='M72 72H52V56h14v8h-6'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 96px 96px;
@@ -153,16 +205,16 @@
       max-width: min(410px, 95vw);
       max-height: 94dvh;
       overflow-y: auto;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 22px;
       padding: clamp(14px, 2.5dvh, 20px) clamp(12px, 3vw, 18px);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: clamp(9px, 1.6dvh, 13px);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+      gap: clamp(8px, 1.4dvh, 12px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.25);
     }
 
     .start-top-row {
@@ -183,6 +235,25 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
       padding: 3px 10px;
+    }
+
+    /* Punto 2: Resumen de progreso en inicio */
+    .start-progress-strip {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .start-progress-strip strong {
+      color: #f8fafc;
     }
 
     .hero-title {
@@ -332,6 +403,8 @@
       justify-content: space-between;
       gap: clamp(4px, 0.8dvh, 8px);
       min-height: 0;
+      position: relative;
+      z-index: 1;
     }
 
     .top-bar {
@@ -441,6 +514,12 @@
       transition: transform 0.1s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
+    button.confirm-armed {
+      border-color: #fbbf24;
+      background: rgba(180, 83, 9, 0.55);
+      color: #fef08a;
+    }
+
     button:disabled {
       opacity: 0.4;
       cursor: not-allowed;
@@ -525,6 +604,12 @@
     .tube-slot.hint-to .tube {
       border-color: #fde047;
       box-shadow: 0 0 14px rgba(253, 224, 71, 0.65);
+    }
+
+    /* Punto 1: Resplandor sutil cuando un tubo está casi listo */
+    .tube.nearly-done {
+      border-color: rgba(167, 243, 208, 0.72);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42), 0 0 10px rgba(52, 211, 153, 0.2);
     }
 
     .seal-badge, .lock-badge {
@@ -621,6 +706,26 @@
 
     .win-particle.go {
       transform: translate3d(var(--wx1), var(--wy1), 0) scale(1);
+      opacity: 0;
+    }
+
+    /* Punto 1: Micro-partículas al romper hielo o destapar misterio */
+    .fx-spark {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 72;
+      background: var(--fx-color, #7dd3fc);
+      box-shadow: 0 0 6px var(--fx-color, #7dd3fc);
+      transform: translate3d(var(--fx0), var(--fy0), 0) scale(1);
+      opacity: 0.95;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease-out;
+    }
+
+    .fx-spark.burst {
+      transform: translate3d(var(--fx1), var(--fy1), 0) scale(0.2);
       opacity: 0;
     }
 
@@ -738,6 +843,24 @@
       transform: translateY(var(--lift-y)) scale(1.04);
       z-index: 10;
       box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(253, 224, 71, 0.35);
+    }
+
+    /* Punto 2: Contador de batch al seleccionar varias esferas iguales */
+    .batch-chip {
+      position: absolute;
+      top: calc(var(--lift-y) - 11px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.85);
+      border-radius: 999px;
+      padding: 0 5px;
+      font-size: clamp(0.54rem, 1.6vw, 0.62rem);
+      font-weight: 900;
+      z-index: 12;
+      pointer-events: none;
+      white-space: nowrap;
     }
 
     .ball.land-glass { animation: glassLand 0.2s ease-out; }
@@ -1250,6 +1373,11 @@
   </style>
 </head>
 <body data-mat="glass" data-theme="slate">
+  <div class="aero-ambient" aria-hidden="true">
+    <div class="aero-orb orb-1"></div>
+    <div class="aero-orb orb-2"></div>
+  </div>
+
   <!-- PANTALLA DE INICIO -->
   <section id="startScreen" class="start-screen" aria-label="Pantalla de inicio">
     <div class="start-card">
@@ -1262,6 +1390,11 @@
         <span>Ball Sort</span>
         <span class="deus-tag">🛠️ DEUS</span>
       </h1>
+
+      <div class="start-progress-strip">
+        <span>Avance: <strong id="startProgressLabel">Nv 1/150</strong></span>
+        <span>Estrellas: <strong id="startStarsLabel">★ 0</strong></span>
+      </div>
 
       <div class="mat-showcase" role="group" aria-label="Elegir material">
         <button type="button" class="mat-tile active" data-mat-choice="glass">
@@ -1722,9 +1855,16 @@
     }
 
     function revealExposedMysteryBalls() {
+      const revealed = [];
       tubes.forEach((tube, tIdx) => {
-        if (tube.length > 0) mysteryBalls.delete(`${tIdx}:${tube.length - 1}`);
+        if (tube.length > 0) {
+          const topKey = `${tIdx}:${tube.length - 1}`;
+          if (mysteryBalls.delete(topKey)) {
+            revealed.push({ tubeIdx: tIdx, slotIdx: tube.length - 1 });
+          }
+        }
       });
+      return revealed;
     }
 
     function cloneFrozenMap(fm) {
@@ -1742,12 +1882,18 @@
     }
 
     function decrementFrozenBalls() {
+      const thawedSlots = [];
       for (const key of Object.keys(frozenBalls)) {
         if (frozenBalls[key] > 0) {
           frozenBalls[key] -= 1;
-          if (frozenBalls[key] <= 0) delete frozenBalls[key];
+          if (frozenBalls[key] <= 0) {
+            delete frozenBalls[key];
+            const [tStr, bStr] = key.split(':');
+            thawedSlots.push({ tubeIdx: Number(tStr), slotIdx: Number(bStr) });
+          }
         }
       }
+      return thawedSlots;
     }
 
     function drawStarfield(ctx, w, h, count, seed, maxYRatio = 0.55) {
@@ -2975,6 +3121,13 @@
         return this.ctx;
       }
 
+      vibrate(pattern) {
+        if (!this.enabled) return;
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          try { navigator.vibrate(pattern); } catch {}
+        }
+      }
+
       playGlass(step = 1, intensity = 1) {
         const ctx = this.ensureContext();
         if (!ctx) return;
@@ -3083,6 +3236,7 @@
       select() { this.hit(2, 0.85, 0); }
       deselect() { this.hit(0, 0.6, 0); }
       deny() {
+        this.vibrate(14);
         const ctx = this.ensureContext();
         if (!ctx) return;
         const now = ctx.currentTime;
@@ -3101,6 +3255,10 @@
       completeTube() {
         this.hit(4, 1.05, 1);
         setTimeout(() => this.hit(7, 1.0, 2), 85);
+      }
+      sealBreak() {
+        this.vibrate([12, 24, 16]);
+        [3, 6, 9].forEach((n, i) => setTimeout(() => this.hit(n, 1.05, 2), i * 65));
       }
       win() {
         [2, 4, 6, 8].forEach((n, i) => setTimeout(() => this.hit(n, 0.95, 2), i * 85));
@@ -3139,6 +3297,7 @@
     let maxStreakInRun = 0;
     let extraTubeBoughtThisLevel = false;
     let hintPair = null;
+    let resetConfirmArmed = false;
     let won = false;
     let isAnimating = false;
     let animateLevelEntrance = false;
@@ -3153,6 +3312,8 @@
     const startLevelSelect = document.getElementById('startLevelSelect');
     const startModeSelect = document.getElementById('startModeSelect');
     const startMoneyLabel = document.getElementById('startMoneyLabel');
+    const startProgressLabel = document.getElementById('startProgressLabel');
+    const startStarsLabel = document.getElementById('startStarsLabel');
     const playStartBtn = document.getElementById('playStartBtn');
     const homeBtn = document.getElementById('homeBtn');
 
@@ -3174,6 +3335,7 @@
     const winDetail = document.getElementById('winDetail');
     const deadlockBanner = document.getElementById('deadlockBanner');
     const deadlockText = document.getElementById('deadlockText');
+    const resetBtn = document.getElementById('resetBtn');
     const soundBtn = document.getElementById('soundBtn');
     const helpBox = document.getElementById('helpBox');
     const nextBtn = document.getElementById('nextBtn');
@@ -3183,6 +3345,12 @@
     const albumCountLabel = document.getElementById('albumCountLabel');
     const badgesCountLabel = document.getElementById('badgesCountLabel');
     const deusBtn = document.getElementById('deusBtn');
+
+    function disarmResetConfirm() {
+      resetConfirmArmed = false;
+      resetBtn.classList.remove('confirm-armed');
+      resetBtn.textContent = '↻ Reiniciar';
+    }
 
     function applyAutoViewportScale() {
       const count = Math.max(1, tubes.length || 7);
@@ -3250,6 +3418,36 @@
       setTimeout(() => document.body.classList.remove('screen-shake'), 350);
     }
 
+    /* Punto 1: Micro-partículas al romper hielo o revelar misterio */
+    function spawnSlotBurst(tubeIdx, slotIdx, kind = 'ice') {
+      const tubeEl = tubesArea.children[tubeIdx]?.querySelector('.tube');
+      if (!tubeEl) return;
+      const rect = tubeEl.getBoundingClientRect();
+      const { ballSize, gap, bottomPad } = getMetrics();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.bottom - bottomPad - ballSize / 2 - slotIdx * (ballSize + gap);
+      const color = kind === 'ice' ? '#7dd3fc' : '#fde047';
+
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2 + 0.25;
+        const dist = 16 + Math.random() * 12;
+        const dx = Math.cos(ang) * dist;
+        const dy = Math.sin(ang) * dist;
+
+        const spark = document.createElement('div');
+        spark.className = 'fx-spark';
+        spark.style.setProperty('--fx-color', color);
+        spark.style.setProperty('--fx0', `${cx - 3}px`);
+        spark.style.setProperty('--fy0', `${cy - 3}px`);
+        spark.style.setProperty('--fx1', `${cx - 3 + dx}px`);
+        spark.style.setProperty('--fy1', `${cy - 3 + dy}px`);
+        document.body.appendChild(spark);
+
+        requestAnimationFrame(() => requestAnimationFrame(() => spark.classList.add('burst')));
+        setTimeout(() => spark.remove(), 450);
+      }
+    }
+
     function unlockBadge(id) {
       if (!unlockedBadges.includes(id)) {
         unlockedBadges.push(id);
@@ -3271,6 +3469,9 @@
     function updateHudCounters() {
       moneyLabel.textContent = String(money);
       startMoneyLabel.textContent = String(money);
+      const totalStars = Object.values(records).reduce((acc, r) => acc + (r?.stars || 0), 0);
+      startProgressLabel.textContent = `Nv ${Math.min(TOTAL_LEVELS, unlockedIndex + 1)}/${TOTAL_LEVELS}`;
+      startStarsLabel.textContent = `★ ${totalStars}`;
       buyExtraTubeBtn.disabled = won || timedOut || isAnimating || extraTubeBoughtThisLevel || money < COST_EXTRA_TUBE;
       buyHintBtn.disabled = won || timedOut || isAnimating || money < COST_HINT;
       buyThawBtn.disabled = won || timedOut || isAnimating || !hasAnyFrozenBall() || money < COST_THAW;
@@ -3361,7 +3562,7 @@
     function unsealAllBossTubes() {
       if (sealedTubes.size > 0) {
         sealedTubes.clear();
-        sound.completeTube();
+        sound.sealBreak();
       }
     }
 
@@ -3403,6 +3604,7 @@
           stopTimer();
           timedOut = true;
           selectedTube = null;
+          disarmResetConfirm();
           render();
           deadlockText.textContent = '⏰ ¡Tiempo agotado!';
           deadlockBanner.classList.add('active');
@@ -3425,6 +3627,28 @@
       const first = tube[0];
       if (first === 'prism') return false;
       return tube.every(c => c === first);
+    }
+
+    /* Punto 1: Tubo casi listo (3 o 4 iguales sin bloqueos en el tope) */
+    function isTubeNearlyDone(tube, tIdx) {
+      if (tube.length < 3 || isTubeCompleted(tube)) return false;
+      if (getTopBallIce(tIdx) > 0) return false;
+      const first = tube[0];
+      if (first === 'prism') return false;
+      return tube.every(c => c === first);
+    }
+
+    /* Punto 2: Cuántas esferas saldrán juntas si se mueve este tubo */
+    function getMovableBatchCount(fromIdx) {
+      const src = tubes[fromIdx];
+      if (!src || src.length === 0 || isTubeCompleted(src) || getTopBallIce(fromIdx) > 0) return 0;
+      const movingColor = topColor(src);
+      let count = 0;
+      for (let i = src.length - 1; i >= 0; i--) {
+        if (src[i] === movingColor) count++;
+        else break;
+      }
+      return count;
     }
 
     function canMove(fromIdx, toIdx) {
@@ -3483,6 +3707,7 @@
     }
 
     function loadLevel(idx) {
+      disarmResetConfirm();
       const maxAllowed = getEffectiveMaxLevelIndex();
       levelIndex = Math.max(0, Math.min(maxAllowed, Number(idx) || 0));
       const spec = getLevelSpec(levelIndex);
@@ -3571,6 +3796,7 @@
       const allSorted = tubes.every(tube => tube.length === 0 || isTubeCompleted(tube));
       if (allSorted && !won && !timedOut) {
         won = true;
+        disarmResetConfirm();
         stopTimer();
         renderTimerDisplay();
         selectedTube = null;
@@ -3662,6 +3888,7 @@
     }
 
     function performMove(fromIdx, toIdx) {
+      disarmResetConfirm();
       isAnimating = true;
       hintPair = null;
       history.push({
@@ -3703,8 +3930,8 @@
         if (step >= batch.length) {
           moves += 1;
           movesLabel.textContent = String(moves);
-          decrementFrozenBalls();
-          revealExposedMysteryBalls();
+          const thawedSlots = decrementFrozenBalls();
+          const revealedSlots = revealExposedMysteryBalls();
 
           const completedNow = isTubeCompleted(dst);
           if (completedNow || joinedSameColor) {
@@ -3727,6 +3954,9 @@
           hiddenDestinationSlot = null;
           isAnimating = false;
           render();
+
+          thawedSlots.forEach(s => spawnSlotBurst(s.tubeIdx, s.slotIdx, 'ice'));
+          revealedSlots.forEach(s => spawnSlotBurst(s.tubeIdx, s.slotIdx, 'mystery'));
 
           if (completedNow) {
             triggerTubeFlash(toIdx);
@@ -3769,6 +3999,7 @@
     }
 
     function handleTubeClick(idx) {
+      disarmResetConfirm();
       if (won || timedOut || isAnimating) return;
       if (sealedTubes.has(idx)) {
         sound.deny();
@@ -3816,16 +4047,18 @@
 
       tubes.forEach((tube, tIdx) => {
         const completed = isTubeCompleted(tube);
+        const nearlyDone = isTubeNearlyDone(tube, tIdx);
         const sealed = sealedTubes.has(tIdx);
         const isHintFrom = hintPair && hintPair[0] === tIdx;
         const isHintTo = hintPair && hintPair[1] === tIdx;
+        const isSelected = selectedTube === tIdx && !isAnimating;
 
         const slot = document.createElement('div');
         slot.style.setProperty('--t-idx', String(tIdx));
         slot.className =
           'tube-slot' +
           (animateLevelEntrance ? ' level-enter' : '') +
-          (selectedTube === tIdx && !isAnimating ? ' selected' : '') +
+          (isSelected ? ' selected' : '') +
           (isHintFrom ? ' hint-from' : '') +
           (isHintTo ? ' hint-to' : '');
 
@@ -3841,8 +4074,22 @@
           slot.appendChild(badge);
         }
 
+        if (isSelected) {
+          const batchCount = getMovableBatchCount(tIdx);
+          if (batchCount >= 2) {
+            const chip = document.createElement('span');
+            chip.className = 'batch-chip';
+            chip.textContent = `×${batchCount}`;
+            slot.appendChild(chip);
+          }
+        }
+
         const tubeEl = document.createElement('div');
-        tubeEl.className = 'tube' + (completed ? ' completed' : '') + (sealed ? ' boss-sealed' : '');
+        tubeEl.className =
+          'tube' +
+          (completed ? ' completed' : '') +
+          (nearlyDone ? ' nearly-done' : '') +
+          (sealed ? ' boss-sealed' : '');
 
         tube.forEach((color, bIdx) => {
           const ball = document.createElement('div');
@@ -3880,6 +4127,7 @@
     }
 
     function undoLastMove() {
+      disarmResetConfirm();
       if (won || timedOut || isAnimating || history.length === 0) return;
       const prev = history.pop();
       tubes = cloneTubes(prev.tubes);
@@ -3903,8 +4151,15 @@
       refreshStatusBanners();
     }
 
-    function restartCurrentLevel() {
+    function restartCurrentLevel(force = false) {
       if (isAnimating) return;
+      if (!force && !won && !timedOut && moves >= 12 && !resetConfirmArmed) {
+        resetConfirmArmed = true;
+        resetBtn.classList.add('confirm-armed');
+        resetBtn.textContent = '⚠️ ¿Seguro?';
+        sound.select();
+        return;
+      }
       sound.deselect();
       loadLevel(levelIndex);
     }
@@ -3916,6 +4171,7 @@
     }
 
     function buyExtraTube() {
+      disarmResetConfirm();
       if (won || timedOut || isAnimating || extraTubeBoughtThisLevel || money < COST_EXTRA_TUBE) {
         sound.deny();
         return;
@@ -3933,6 +4189,7 @@
     }
 
     function buyHint() {
+      disarmResetConfirm();
       if (won || timedOut || isAnimating || money < COST_HINT) {
         sound.deny();
         return;
@@ -3951,6 +4208,7 @@
     }
 
     function buyThaw() {
+      disarmResetConfirm();
       if (won || timedOut || isAnimating || !hasAnyFrozenBall() || money < COST_THAW) {
         sound.deny();
         return;
@@ -4351,6 +4609,7 @@
     });
 
     homeBtn.addEventListener('click', () => {
+      disarmResetConfirm();
       stopTimer();
       populateLevelSelect();
       startModeSelect.value = gameMode;
@@ -4360,12 +4619,13 @@
     });
 
     document.getElementById('undoBtn').addEventListener('click', undoLastMove);
-    document.getElementById('resetBtn').addEventListener('click', restartCurrentLevel);
+    resetBtn.addEventListener('click', () => restartCurrentLevel(false));
     document.getElementById('deadlockUndoBtn').addEventListener('click', undoLastMove);
-    document.getElementById('deadlockNewBtn').addEventListener('click', restartCurrentLevel);
+    document.getElementById('deadlockNewBtn').addEventListener('click', () => restartCurrentLevel(true));
     nextBtn.addEventListener('click', goNextLevel);
 
     document.getElementById('helpBtn').addEventListener('click', () => {
+      disarmResetConfirm();
       helpBox.classList.toggle('active');
       sound.select();
     });
@@ -4390,7 +4650,7 @@
         return;
       }
       if (key === 'z') undoLastMove();
-      else if (key === 'r') restartCurrentLevel();
+      else if (key === 'r') restartCurrentLevel(false);
       else if (key === 'n' && won && levelIndex + 1 <= getEffectiveMaxLevelIndex()) goNextLevel();
       else if (key === 'd') toggleDeusMode(); // [MODO DEUS - QUITAR ANTES DE LANZAR]
       else if (key === 'm') {
