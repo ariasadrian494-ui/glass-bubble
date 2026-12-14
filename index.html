@@ -81,6 +81,10 @@
       touch-action: manipulation;
     }
 
+    button, select, .mat-tile, .tube-slot, .puzzle-piece {
+      touch-action: manipulation;
+    }
+
     html, body {
       width: 100%;
       height: 100dvh;
@@ -156,27 +160,6 @@
       100% { transform: translate3d(0, 0, 0); }
     }
 
-    /* [MODO DEUS - QUITAR ANTES DE LANZAR] */
-    .deus-tag {
-      font-size: 0.62rem;
-      font-weight: 900;
-      color: #fde047;
-      background: rgba(147, 51, 234, 0.38);
-      border: 1px solid rgba(250, 204, 21, 0.85);
-      border-radius: 999px;
-      padding: 1px 6px;
-      letter-spacing: 0.4px;
-      display: none;
-    }
-
-    body.deus-active .deus-tag { display: inline-block; }
-
-    button.deus-on {
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.58), rgba(88, 28, 135, 0.85));
-      border-color: rgba(250, 204, 21, 0.92);
-      color: #fef08a;
-    }
-
     .start-screen {
       position: fixed;
       inset: 0;
@@ -189,7 +172,7 @@
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.032)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 24h20v16H30v-8h6'/%3E%3Cpath d='M72 72H52V56h14v8h-6'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 96px 96px;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(4px);
       transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
@@ -415,7 +398,7 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(4px);
       flex-shrink: 0;
     }
 
@@ -1070,7 +1053,7 @@
       justify-content: center;
       padding: 12px;
       background: rgba(5, 7, 15, 0.86);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(4px);
       opacity: 0;
       transition: opacity 0.18s ease;
     }
@@ -1380,7 +1363,6 @@
 
       <h1 class="hero-title">
         <span>Ball Sort</span>
-        <span class="deus-tag">🛠️ DEUS</span>
       </h1>
 
       <div class="start-progress-strip">
@@ -1411,11 +1393,9 @@
         </select>
       </div>
 
-      <div class="start-extras">
+      <div class="start-extras" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
         <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/15)</button>
         <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/7)</button>
-        <!-- [MODO DEUS - QUITAR ANTES DE LANZAR] -->
-        <button id="deusBtn" type="button">🛠️ Deus</button>
       </div>
 
       <button id="playStartBtn" type="button" class="play-cta">▶ Jugar</button>
@@ -1427,7 +1407,6 @@
     <div id="topBar" class="top-bar">
       <div class="brand">
         <span>Ball Sort</span>
-        <span class="deus-tag">🛠️ DEUS</span>
         <span id="bossTag" class="boss-tag" style="display:none;">👑 JEFE</span>
         <span id="comboTag" class="combo-tag">🔥 x2</span>
         <span id="cascadeTag" class="cascade-tag">⚡ Cascada x2</span>
@@ -1805,13 +1784,11 @@
     }
 
     function saveProgressState() {
-      // [MODO DEUS - QUITAR ANTES DE LANZAR]
-      const moneyToSave = deusMode && savedRealMoney !== null ? savedRealMoney : money;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           unlockedIndex,
           records,
-          money: moneyToSave,
+          money,
           puzzles,
           theme: activeTheme,
           badges: unlockedBadges,
@@ -3125,8 +3102,6 @@
     }
 
     function getUnlockedPuzzleCount() {
-      // [MODO DEUS - QUITAR ANTES DE LANZAR]
-      if (deusMode) return TOTAL_PUZZLES;
       return Math.min(TOTAL_PUZZLES, Math.floor(Object.keys(records).length / 5));
     }
 
@@ -3310,10 +3285,10 @@
       }
       sealBreak() {
         this.vibrate([12, 24, 16]);
-        [3, 6, 9].forEach((n, i) => setTimeout(() => this.hit(n, 1.05, 2), i * 65));
+        [3, 6, 9].forEach((n, i) => scheduleTrackedTimeout(() => this.hit(n, 1.05, 2), i * 65));
       }
       win() {
-        [2, 4, 6, 8].forEach((n, i) => setTimeout(() => this.hit(n, 0.95, 2), i * 85));
+        [2, 4, 6, 8].forEach((n, i) => scheduleTrackedTimeout(() => this.hit(n, 0.95, 2), i * 85));
       }
     }
 
@@ -3327,10 +3302,6 @@
     let activeTheme = initialState.theme;
     let unlockedBadges = initialState.badges;
     let bestStreakEver = initialState.bestStreakEver;
-
-    // [MODO DEUS - QUITAR ANTES DE LANZAR]
-    let deusMode = false;
-    let savedRealMoney = null;
 
     let levelIndex = Math.min(unlockedIndex, TOTAL_LEVELS - 1);
     let gameMode = 'normal';
@@ -3396,7 +3367,6 @@
     const buyThawBtn = document.getElementById('buyThawBtn');
     const albumCountLabel = document.getElementById('albumCountLabel');
     const badgesCountLabel = document.getElementById('badgesCountLabel');
-    const deusBtn = document.getElementById('deusBtn');
 
     function disarmResetConfirm() {
       resetConfirmArmed = false;
@@ -3426,32 +3396,24 @@
     }
 
     function getEffectiveMaxLevelIndex() {
-      // [MODO DEUS - QUITAR ANTES DE LANZAR]
-      return deusMode ? TOTAL_LEVELS - 1 : unlockedIndex;
+      return unlockedIndex;
     }
 
-    function toggleDeusMode() {
-      // [MODO DEUS - QUITAR ANTES DE LANZAR]
-      deusMode = !deusMode;
-      document.body.classList.toggle('deus-active', deusMode);
-      deusBtn.classList.toggle('deus-on', deusMode);
-      deusBtn.textContent = deusMode ? '🛠️ Deus: ON' : '🛠️ Deus';
+    const pendingTimers = new Set();
+    function scheduleTrackedTimeout(fn, delayMs) {
+      const id = setTimeout(() => {
+        pendingTimers.delete(id);
+        fn();
+      }, delayMs);
+      pendingTimers.add(id);
+      return id;
+    }
 
-      if (deusMode) {
-        savedRealMoney = money;
-        money = 9999;
-      } else {
-        if (savedRealMoney !== null) {
-          money = savedRealMoney;
-          savedRealMoney = null;
-        }
-        if (levelIndex > unlockedIndex) loadLevel(unlockedIndex);
+    function clearTrackedTimeouts() {
+      for (const id of pendingTimers) {
+        clearTimeout(id);
       }
-
-      populateLevelSelect();
-      updateHudCounters();
-      if (document.getElementById('albumModal').classList.contains('active')) renderPuzzleBoard();
-      sound.completeTube();
+      pendingTimers.clear();
     }
 
     let cascadeTimeout = null;
@@ -3467,7 +3429,7 @@
       document.body.classList.remove('screen-shake');
       void document.body.offsetWidth;
       document.body.classList.add('screen-shake');
-      setTimeout(() => document.body.classList.remove('screen-shake'), 350);
+      scheduleTrackedTimeout(() => document.body.classList.remove('screen-shake'), 350);
     }
 
     function spawnSlotBurst(tubeIdx, slotIdx, kind = 'ice') {
@@ -3495,7 +3457,7 @@
         document.body.appendChild(spark);
 
         requestAnimationFrame(() => requestAnimationFrame(() => spark.classList.add('burst')));
-        setTimeout(() => spark.remove(), 450);
+        scheduleTrackedTimeout(() => spark.remove(), 450);
       }
     }
 
@@ -3756,6 +3718,7 @@
     }
 
     function loadLevel(idx) {
+      clearTrackedTimeouts();
       disarmResetConfirm();
       const maxAllowed = getEffectiveMaxLevelIndex();
       levelIndex = Math.max(0, Math.min(maxAllowed, Number(idx) || 0));
@@ -3836,7 +3799,7 @@
           document.body.appendChild(particle);
 
           requestAnimationFrame(() => requestAnimationFrame(() => particle.classList.add('go')));
-          setTimeout(() => particle.remove(), 780);
+          scheduleTrackedTimeout(() => particle.remove(), 780);
         }, i * 20);
       }
     }
@@ -3861,12 +3824,7 @@
         const bestStars = Math.max(stars, prevRec?.stars || 0);
         const earnedCash = firstClear ? getRewardForStars(stars, spec.boss) : 5;
 
-        if (deusMode && savedRealMoney !== null) {
-          savedRealMoney += earnedCash;
-          money = 9999;
-        } else {
-          money += earnedCash;
-        }
+        money += earnedCash;
 
         records[levelIndex] = { bestMoves, stars: bestStars };
         const hasNextLevel = levelIndex + 1 < TOTAL_LEVELS;
@@ -3931,9 +3889,7 @@
 
       requestAnimationFrame(() => requestAnimationFrame(() => mover.classList.add('active')));
       setTimeout(() => {
-        mover.remove();
-        onArrive();
-      }, 275);
+
     }
 
     function performMove(fromIdx, toIdx) {
@@ -4450,7 +4406,7 @@
       const completedPuzzlesCount = getSolvedPuzzleCount();
       themeSelector.innerHTML = '';
       THEMES.forEach(t => {
-        const unlocked = deusMode || completedPuzzlesCount >= t.unlockCount;
+        const unlocked = completedPuzzlesCount >= t.unlockCount;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'theme-chip' + (activeTheme === t.id ? ' active' : '');
@@ -4506,12 +4462,7 @@
         entry.pieces[wrongSlot] = wrongSlot;
       }
 
-      if (deusMode && savedRealMoney !== null) {
-        savedRealMoney = Math.max(0, savedRealMoney - COST_AUTO_PIECE);
-        money = 9999;
-      } else {
-        money = Math.max(0, money - COST_AUTO_PIECE);
-      }
+      money = Math.max(0, money - COST_AUTO_PIECE);
 
       selectedPuzzlePiece = null;
       snappedPuzzleSlots.clear();
@@ -4545,12 +4496,7 @@
       const entry = ensurePuzzleEntry(currentPuzzleIdx);
       if (!entry.solved || entry.claimed) return;
       entry.claimed = true;
-      if (deusMode && savedRealMoney !== null) {
-        savedRealMoney += PUZZLE_CASH_REWARD;
-        money = 9999;
-      } else {
-        money += PUZZLE_CASH_REWARD;
-      }
+      money += PUZZLE_CASH_REWARD;
       evaluateBadges();
       saveProgressState();
       updateHudCounters();
@@ -4610,9 +4556,6 @@
       badgesModal.classList.remove('active');
       sound.deselect();
     });
-
-    // [MODO DEUS - QUITAR ANTES DE LANZAR]
-    deusBtn.addEventListener('click', toggleDeusMode);
 
     buyHintBtn.addEventListener('click', buyHint);
     buyExtraTubeBtn.addEventListener('click', buyExtraTube);
@@ -4686,6 +4629,19 @@
       if (sound.enabled) sound.select();
     });
 
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopTimer();
+      } else if (
+        gameMode === 'timed' &&
+        !won &&
+        !timedOut &&
+        startScreen.classList.contains('hidden')
+      ) {
+        startTimerForLevel();
+      }
+    });
+
     window.addEventListener('resize', () => {
       if (!isAnimating) render();
       else applyAutoViewportScale();
@@ -4701,7 +4657,6 @@
       if (key === 'z') undoLastMove();
       else if (key === 'r') restartCurrentLevel(false);
       else if (key === 'n' && won && levelIndex + 1 <= getEffectiveMaxLevelIndex()) goNextLevel();
-      else if (key === 'd') toggleDeusMode(); // [MODO DEUS - QUITAR ANTES DE LANZAR]
       else if (key === 'm') {
         gameMode = gameMode === 'normal' ? 'timed' : 'normal';
         startModeSelect.value = gameMode;
@@ -4723,4 +4678,4 @@
     loadLevel(levelIndex);
   </script>
 </body>
-</html>
+  </html>
