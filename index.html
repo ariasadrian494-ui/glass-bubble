@@ -3888,8 +3888,10 @@
       document.body.appendChild(mover);
 
       requestAnimationFrame(() => requestAnimationFrame(() => mover.classList.add('active')));
-      setTimeout(() => {
-
+      scheduleTrackedTimeout(() => {
+        mover.remove();
+        onArrive();
+      }, 275);
     }
 
     function performMove(fromIdx, toIdx) {
@@ -4678,4 +4680,4 @@
     loadLevel(levelIndex);
   </script>
 </body>
-  </html>
+</html>
