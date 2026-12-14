@@ -345,6 +345,14 @@
     .mat-tile span {
       font-size: clamp(0.68rem, 2.2vw, 0.75rem);
       font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .mat-unlock-hint {
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.05;
     }
 
     .start-options {
@@ -1374,14 +1382,17 @@
         <button type="button" class="mat-tile active" data-mat-choice="glass">
           <div class="sample-ball glass-sample"></div>
           <span>Vidrio</span>
+          <small class="mat-unlock-hint">Nv 1</small>
         </button>
         <button type="button" class="mat-tile" data-mat-choice="rubber">
           <div class="sample-ball rubber-sample"></div>
           <span>Goma</span>
+          <small class="mat-unlock-hint">Nv 5</small>
         </button>
         <button type="button" class="mat-tile" data-mat-choice="jelly">
           <div class="sample-ball jelly-sample"></div>
           <span>Gelatina</span>
+          <small class="mat-unlock-hint">Nv 10</small>
         </button>
       </div>
 
