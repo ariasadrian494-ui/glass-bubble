@@ -1,8 +1,14 @@
-<!DOCTYPE html>
+¿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1318" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ball Sort" />
+  <link id="appManifestLink" rel="manifest" href="" />
   <title>Ball Sort · GASTER STUDIO BY AEAT</title>
   <style>
     :root {
@@ -1353,6 +1359,50 @@
     .badge-item.locked { opacity: 0.52; }
     .badge-name { font-size: 0.72rem; font-weight: 800; }
     .badge-desc { font-size: 0.64rem; color: #cbd5e1; }
+    .mat-tile.locked-mat {
+      opacity: 0.56;
+      filter: grayscale(0.45);
+    }
+
+    .mat-lock-banner {
+      width: 100%;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(180, 83, 9, 0.28);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 10px;
+      padding: 5px 8px;
+      display: none;
+    }
+    .mat-lock-banner.active { display: block; }
+
+    .settings-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .privacy-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.7rem;
+      line-height: 1.45;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .privacy-box strong { color: #f8fafc; }
+
+    .danger-btn {
+      background: rgba(185, 28, 28, 0.35);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+    }
   </style>
 </head>
 <body data-mat="glass" data-theme="slate">
@@ -1379,22 +1429,23 @@
       </div>
 
       <div class="mat-showcase" role="group" aria-label="Elegir material">
-        <button type="button" class="mat-tile active" data-mat-choice="glass">
+        <button type="button" class="mat-tile active" data-mat-choice="glass" data-req-level="1">
           <div class="sample-ball glass-sample"></div>
           <span>Vidrio</span>
-          <small class="mat-unlock-hint">Nv 1</small>
+          <small class="mat-unlock-hint" id="matHintGlass">Nv 1</small>
         </button>
-        <button type="button" class="mat-tile" data-mat-choice="rubber">
+        <button type="button" class="mat-tile" data-mat-choice="rubber" data-req-level="5">
           <div class="sample-ball rubber-sample"></div>
           <span>Goma</span>
-          <small class="mat-unlock-hint">Nv 5</small>
+          <small class="mat-unlock-hint" id="matHintRubber">🔒 Nv 5</small>
         </button>
-        <button type="button" class="mat-tile" data-mat-choice="jelly">
+        <button type="button" class="mat-tile" data-mat-choice="jelly" data-req-level="10">
           <div class="sample-ball jelly-sample"></div>
           <span>Gelatina</span>
-          <small class="mat-unlock-hint">Nv 10</small>
+          <small class="mat-unlock-hint" id="matHintJelly">🔒 Nv 10</small>
         </button>
       </div>
+      <div id="matLockBanner" class="mat-lock-banner"></div>
 
       <div class="start-options">
         <select id="startLevelSelect" aria-label="Nivel inicial"></select>
@@ -1404,9 +1455,10 @@
         </select>
       </div>
 
-      <div class="start-extras" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+      <div class="start-extras">
         <button id="albumBtn" type="button">🧩 Álbum (<span id="albumCountLabel">0</span>/15)</button>
         <button id="badgesBtn" type="button">🏅 Logros (<span id="badgesCountLabel">0</span>/7)</button>
+        <button id="settingsBtn" type="button">⚙️ Ajustes</button>
       </div>
 
       <button id="playStartBtn" type="button" class="play-cta">▶ Jugar</button>
@@ -1525,6 +1577,36 @@
       </div>
       <div id="badgesSummary" class="badges-summary"></div>
       <div id="badgesList" class="badges-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL AJUSTES, RESPALDO Y PRIVACIDAD -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Ajustes y privacidad">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">⚙️ Ajustes y Privacidad</div>
+        <button id="closeSettingsBtn" type="button" style="min-height:30px; padding:2px 8px;">✕</button>
+      </div>
+
+      <div class="settings-row">
+        <button id="toggleSoundSettingBtn" type="button">🔊 Sonido: Activado</button>
+        <button id="toggleVibSettingBtn" type="button">📳 Vibración: Activada</button>
+      </div>
+
+      <div class="settings-row">
+        <button id="exportProgressBtn" type="button">📤 Exportar respaldo</button>
+        <button id="importProgressBtn" type="button">📥 Importar respaldo</button>
+      </div>
+      <input id="importFileInput" type="file" accept="application/json" style="display:none;" />
+
+      <button id="resetAllDataBtn" type="button" class="danger-btn">🗑️ Restablecer todo el progreso</button>
+      <div id="settingsFeedback" style="font-size:0.68rem; font-weight:700; color:#86efac; text-align:center; display:none;"></div>
+
+      <div class="privacy-box">
+        <div><strong>🔒 Política de Privacidad · Ball Sort</strong></div>
+        <div>Esta aplicación funciona de manera local y sin conexión. Todo tu avance, monedas, récords, láminas y preferencias se guardan exclusivamente en tu dispositivo (almacenamiento local) y nunca se envían a servidores externos ni a terceros.</div>
+        <div><strong>Desarrollador:</strong> GASTER STUDIO BY AEAT · Contacto: gasterstudio.aeat@gmail.com</div>
+      </div>
     </div>
   </div>
 
@@ -1779,7 +1861,10 @@
             puzzles: parsed.puzzles && typeof parsed.puzzles === 'object' ? parsed.puzzles : {},
             theme: typeof parsed.theme === 'string' ? parsed.theme : 'slate',
             badges: Array.isArray(parsed.badges) ? parsed.badges : [],
-            bestStreakEver: typeof parsed.bestStreakEver === 'number' ? Math.max(0, parsed.bestStreakEver) : 0
+            bestStreakEver: typeof parsed.bestStreakEver === 'number' ? Math.max(0, parsed.bestStreakEver) : 0,
+            material: typeof parsed.material === 'string' ? parsed.material : 'glass',
+            soundEnabled: parsed.soundEnabled !== false,
+            vibrationEnabled: parsed.vibrationEnabled !== false
           };
         }
       } catch {}
@@ -1790,7 +1875,10 @@
         puzzles: {},
         theme: 'slate',
         badges: [],
-        bestStreakEver: 0
+        bestStreakEver: 0,
+        material: 'glass',
+        soundEnabled: true,
+        vibrationEnabled: true
       };
     }
 
@@ -1803,7 +1891,10 @@
           puzzles,
           theme: activeTheme,
           badges: unlockedBadges,
-          bestStreakEver
+          bestStreakEver,
+          material: sound.material,
+          soundEnabled: sound.enabled,
+          vibrationEnabled: sound.vibrationEnabled
         }));
       } catch {}
     }
@@ -3145,6 +3236,7 @@
       constructor() {
         this.ctx = null;
         this.enabled = true;
+        this.vibrationEnabled = true;
         this.material = 'glass';
         this.lastHitAt = 0;
       }
@@ -3160,7 +3252,7 @@
       }
 
       vibrate(pattern) {
-        if (!this.enabled) return;
+        if (!this.vibrationEnabled) return;
         if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
           try { navigator.vibrate(pattern); } catch {}
         }
@@ -3501,6 +3593,7 @@
       buyThawBtn.disabled = won || timedOut || isAnimating || !hasAnyFrozenBall() || money < COST_THAW;
       albumCountLabel.textContent = String(getUnlockedPuzzleCount());
       badgesCountLabel.textContent = String(unlockedBadges.length);
+      refreshMaterialTiles();
     }
 
     function updateStreakUi() {
@@ -3519,12 +3612,49 @@
       renderThemeSelector();
     }
 
-    function syncMaterial(mat) {
+    const MATERIAL_REQ_LEVEL = { glass: 1, rubber: 5, jelly: 10 };
+
+    function isMaterialUnlocked(mat) {
+      const req = MATERIAL_REQ_LEVEL[mat] || 1;
+      return (unlockedIndex + 1) >= req;
+    }
+
+    function refreshMaterialTiles() {
+      const matLockBanner = document.getElementById('matLockBanner');
+      document.querySelectorAll('.mat-tile').forEach(tile => {
+        const mat = tile.dataset.matChoice;
+        const req = MATERIAL_REQ_LEVEL[mat] || 1;
+        const unlocked = isMaterialUnlocked(mat);
+        tile.classList.toggle('locked-mat', !unlocked);
+        const hintEl = tile.querySelector('.mat-unlock-hint');
+        if (hintEl) hintEl.textContent = unlocked ? `Nv ${req}` : `🔒 Nv ${req}`;
+      });
+      if (matLockBanner && isMaterialUnlocked(sound.material)) {
+        matLockBanner.classList.remove('active');
+      }
+    }
+
+    function syncMaterial(mat, showNotice = false) {
+      const matLockBanner = document.getElementById('matLockBanner');
+      if (!isMaterialUnlocked(mat)) {
+        const req = MATERIAL_REQ_LEVEL[mat] || 1;
+        const label = mat === 'rubber' ? 'Goma' : 'Gelatina';
+        if (showNotice && matLockBanner) {
+          matLockBanner.textContent = `🔒 ${label} se desbloquea al llegar al Nivel ${req}.`;
+          matLockBanner.classList.add('active');
+        }
+        sound.deny();
+        return false;
+      }
+      if (matLockBanner) matLockBanner.classList.remove('active');
       sound.material = mat;
       document.body.setAttribute('data-mat', mat);
       document.querySelectorAll('.mat-tile').forEach(tile => {
         tile.classList.toggle('active', tile.dataset.matChoice === mat);
       });
+      refreshMaterialTiles();
+      saveProgressState();
+      return true;
     }
 
     function populateLevelSelect() {
@@ -4576,7 +4706,8 @@
 
     document.querySelectorAll('.mat-tile').forEach(tile => {
       tile.addEventListener('click', () => {
-        syncMaterial(tile.dataset.matChoice);
+        const ok = syncMaterial(tile.dataset.matChoice, true);
+        if (!ok) return;
         sound.select();
         if (!startScreen.classList.contains('hidden')) return;
         render();
@@ -4637,8 +4768,8 @@
 
     soundBtn.addEventListener('click', () => {
       sound.enabled = !sound.enabled;
-      soundBtn.textContent = sound.enabled ? '🔊 Audio' : '🔇 Silencio';
-      soundBtn.classList.toggle('sound-off', !sound.enabled);
+      syncAudioAndVibrationUi();
+      saveProgressState();
       if (sound.enabled) sound.select();
     });
 
@@ -4684,11 +4815,258 @@
     document.getElementById('autoPieceCostLabel').textContent = String(COST_AUTO_PIECE);
     buyExtraTubeBtn.textContent = `🧪 +1 Tubo · $${COST_EXTRA_TUBE}`;
 
-    syncMaterial('glass');
+    // --- PWA MANIFEST Y SERVICE WORKER OFFLINE ---
+    (function setupPwaSupport() {
+      try {
+        const svgIcon = encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+          '<rect width="512" height="512" rx="112" fill="#0f1318"/>' +
+          '<circle cx="256" cy="256" r="154" fill="#38bdf8"/>' +
+          '<ellipse cx="205" cy="185" rx="58" ry="30" transform="rotate(-24 205 185)" fill="rgba(255,255,255,0.75)"/>' +
+          '</svg>'
+        );
+        const manifestObj = {
+          name: 'Ball Sort · GASTER STUDIO BY AEAT',
+          short_name: 'Ball Sort',
+          description: 'Juego de lógica y clasificación de esferas por color.',
+          start_url: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0f1318',
+          theme_color: '#0f1318',
+          icons: [
+            { src: `data:image/svg+xml,${svgIcon}`, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('appManifestLink');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+          const swCode = `
+            const CACHE_NAME = 'ball-sort-aeat-v1';
+            self.addEventListener('install', (e) => {
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                caches.open(CACHE_NAME).then((cache) =>
+                  cache.match(e.request).then((cached) => {
+                    const fetched = fetch(e.request).then((resp) => {
+                      if (resp && resp.status === 200) cache.put(e.request, resp.clone());
+                      return resp;
+                    }).catch(() => cached);
+                    return cached || fetched;
+                  })
+                )
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch {}
+    })();
+
+    // --- BOTÓN ATRÁS FÍSICO / ANDROID / HISTORIAL ---
+    function handleNativeBackAction() {
+      const settingsModalEl = document.getElementById('settingsModal');
+      if (settingsModalEl && settingsModalEl.classList.contains('active')) {
+        settingsModalEl.classList.remove('active');
+        sound.deselect();
+        return true;
+      }
+      if (albumModal.classList.contains('active')) {
+        setPreviewVisible(false, false);
+        albumModal.classList.remove('active');
+        sound.deselect();
+        return true;
+      }
+      if (badgesModal.classList.contains('active')) {
+        badgesModal.classList.remove('active');
+        sound.deselect();
+        return true;
+      }
+      if (startScreen.classList.contains('hidden')) {
+        homeBtn.click();
+        return true;
+      }
+      return false;
+    }
+
+    try {
+      history.pushState({ appRoot: true }, '');
+      window.addEventListener('popstate', () => {
+        const handled = handleNativeBackAction();
+        if (handled) history.pushState({ appRoot: true }, '');
+      });
+    } catch {}
+    document.addEventListener('backbutton', (e) => {
+      if (handleNativeBackAction() && e && typeof e.preventDefault === 'function') {
+        e.preventDefault();
+      }
+    }, false);
+
+    // --- AJUSTES, AUDIO/VIBRACIÓN INDEPENDIENTES Y RESPALDO ---
+    const settingsModal = document.getElementById('settingsModal');
+    const toggleSoundSettingBtn = document.getElementById('toggleSoundSettingBtn');
+    const toggleVibSettingBtn = document.getElementById('toggleVibSettingBtn');
+    const settingsFeedback = document.getElementById('settingsFeedback');
+    let resetAllConfirmArmed = false;
+
+    function showSettingsFeedback(msg, isWarn = false) {
+      settingsFeedback.textContent = msg;
+      settingsFeedback.style.color = isWarn ? '#fde047' : '#86efac';
+      settingsFeedback.style.display = 'block';
+    }
+
+    function syncAudioAndVibrationUi() {
+      soundBtn.textContent = sound.enabled ? '🔊 Audio' : '🔇 Silencio';
+      soundBtn.classList.toggle('sound-off', !sound.enabled);
+      toggleSoundSettingBtn.textContent = sound.enabled ? '🔊 Sonido: Activado' : '🔇 Sonido: Silenciado';
+      toggleVibSettingBtn.textContent = sound.vibrationEnabled ? '📳 Vibración: Activada' : '📴 Vibración: Apagada';
+    }
+
+    document.getElementById('settingsBtn').addEventListener('click', () => {
+      resetAllConfirmArmed = false;
+      document.getElementById('resetAllDataBtn').textContent = '🗑️ Restablecer todo el progreso';
+      settingsFeedback.style.display = 'none';
+      syncAudioAndVibrationUi();
+      settingsModal.classList.add('active');
+      sound.select();
+    });
+
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+      settingsModal.classList.remove('active');
+      sound.deselect();
+    });
+
+    toggleSoundSettingBtn.addEventListener('click', () => {
+      sound.enabled = !sound.enabled;
+      syncAudioAndVibrationUi();
+      saveProgressState();
+      if (sound.enabled) sound.select();
+    });
+
+    toggleVibSettingBtn.addEventListener('click', () => {
+      sound.vibrationEnabled = !sound.vibrationEnabled;
+      syncAudioAndVibrationUi();
+      saveProgressState();
+      if (sound.vibrationEnabled) sound.vibrate(18);
+    });
+
+    document.getElementById('exportProgressBtn').addEventListener('click', () => {
+      const payload = {
+        app: 'Ball Sort · GASTER STUDIO BY AEAT',
+        exportedAt: new Date().toISOString(),
+        data: {
+          unlockedIndex,
+          records,
+          money,
+          puzzles,
+          theme: activeTheme,
+          badges: unlockedBadges,
+          bestStreakEver,
+          material: sound.material,
+          soundEnabled: sound.enabled,
+          vibrationEnabled: sound.vibrationEnabled
+        }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ball-sort-respaldo-nv${unlockedIndex + 1}.json`;
+      a.click();
+      showSettingsFeedback('✅ Respaldo descargado correctamente.');
+      sound.select();
+    });
+
+    const importFileInput = document.getElementById('importFileInput');
+    document.getElementById('importProgressBtn').addEventListener('click', () => {
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const d = parsed.data || parsed;
+          if (typeof d.unlockedIndex !== 'number' || typeof d.records !== 'object') {
+            throw new Error('Formato inválido');
+          }
+          unlockedIndex = Math.max(0, Math.min(TOTAL_LEVELS - 1, d.unlockedIndex));
+          records = d.records || {};
+          money = typeof d.money === 'number' ? Math.max(0, d.money) : 20;
+          puzzles = d.puzzles || {};
+          activeTheme = typeof d.theme === 'string' ? d.theme : 'slate';
+          unlockedBadges = Array.isArray(d.badges) ? d.badges : [];
+          bestStreakEver = typeof d.bestStreakEver === 'number' ? Math.max(0, d.bestStreakEver) : 0;
+          sound.enabled = d.soundEnabled !== false;
+          sound.vibrationEnabled = d.vibrationEnabled !== false;
+          const matToUse = isMaterialUnlocked(d.material) ? d.material : 'glass';
+
+          saveProgressState();
+          syncMaterial(matToUse);
+          applyTheme(activeTheme);
+          syncAudioAndVibrationUi();
+          populateLevelSelect();
+          updateHudCounters();
+          loadLevel(Math.min(unlockedIndex, levelIndex));
+          showSettingsFeedback('✅ Progreso restaurado con éxito.');
+          sound.completeTube();
+        } catch {
+          showSettingsFeedback('⚠️ El archivo seleccionado no es un respaldo válido.', true);
+          sound.deny();
+        } finally {
+          importFileInput.value = '';
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('resetAllDataBtn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (!resetAllConfirmArmed) {
+        resetAllConfirmArmed = true;
+        btn.textContent = '⚠️ Toca de nuevo para confirmar borrado';
+        showSettingsFeedback('⚠️ Esto borrará niveles, monedas y láminas guardadas.', true);
+        sound.select();
+        return;
+      }
+      resetAllConfirmArmed = false;
+      btn.textContent = '🗑️ Restablecer todo el progreso';
+      unlockedIndex = 0;
+      records = {};
+      money = 20;
+      puzzles = {};
+      activeTheme = 'slate';
+      unlockedBadges = [];
+      bestStreakEver = 0;
+      saveProgressState();
+      syncMaterial('glass');
+      applyTheme('slate');
+      populateLevelSelect();
+      updateHudCounters();
+      loadLevel(0);
+      showSettingsFeedback('🔄 Progreso restablecido a Nivel 1.');
+      sound.deselect();
+    });
+
+    sound.enabled = initialState.soundEnabled;
+    sound.vibrationEnabled = initialState.vibrationEnabled;
+    syncAudioAndVibrationUi();
+    syncMaterial(isMaterialUnlocked(initialState.material) ? initialState.material : 'glass');
     applyTheme(activeTheme);
     populateLevelSelect();
     updateHudCounters();
     loadLevel(levelIndex);
   </script>
 </body>
-  </html>
+</html>
