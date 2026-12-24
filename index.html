@@ -1399,26 +1399,40 @@
     .privacy-box strong { color: #f8fafc; }
 
 
-    .ad-status-pill {
-      font-size: 0.58rem;
-      font-weight: 800;
-      border-radius: 999px;
-      padding: 2px 7px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #cbd5e1;
+    .lang-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
       background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+    .lang-row label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e2e8f0;
       white-space: nowrap;
     }
-    .ad-status-pill.online { color: #86efac; border-color: rgba(134, 239, 172, 0.45); }
-    .ad-status-pill.offline { color: #fca5a5; border-color: rgba(252, 165, 165, 0.42); }
-    .ad-reward-btn {
+    .lang-row select {
+      min-height: 30px;
+      max-width: 160px;
+      font-size: 0.7rem;
+    }
+    .legal-toggle-btn {
       width: 100%;
-      min-height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.34), rgba(180, 83, 9, 0.55));
-      border: 1px solid rgba(251, 191, 36, 0.72);
-      color: #fef08a;
-      font-weight: 800;
+      min-height: 32px;
+      font-size: 0.68rem;
+      background: rgba(30, 41, 59, 0.65);
+    }
+    .version-tag {
+      font-size: 0.6rem;
+      color: #94a3b8;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.4px;
     }
 
     .danger-btn {
@@ -1439,7 +1453,6 @@
     <div class="start-card">
       <div class="start-top-row">
         <div class="studio-badge">GASTER STUDIO BY AEAT</div>
-        <span id="adStatusPill" class="ad-status-pill">Verificando red…</span>
         <span class="money-pill">🪙 $<span id="startMoneyLabel">20</span></span>
       </div>
 
@@ -1486,7 +1499,6 @@
       </div>
 
       <button id="playStartBtn" type="button" class="play-cta">▶ Jugar</button>
-      <button id="watchAdCoinsBtn" type="button" class="ad-reward-btn" disabled>🎬 +$120 (1 botella extra)</button>
     </div>
   </section>
 
@@ -1537,10 +1549,7 @@
         <span id="winTitle">✨ ¡Nivel completado!</span>
         <span id="winDetail" class="win-sub"></span>
       </div>
-      <div style="display:flex; gap:5px; flex-shrink:0;">
-        <button id="winAdBtn" type="button" class="ad-reward-btn" style="width:auto; min-height:30px; padding:4px 8px;" disabled>🎬 +$120</button>
-        <button id="nextBtn" type="button" class="win-btn">Siguiente →</button>
-      </div>
+      <button id="nextBtn" type="button" class="win-btn">Siguiente →</button>
     </div>
 
     <div id="tubesArea" class="tubes-area"></div>
@@ -1616,6 +1625,17 @@
         <button id="closeSettingsBtn" type="button" style="min-height:30px; padding:2px 8px;">✕</button>
       </div>
 
+      <div class="lang-row">
+        <label for="langSelect" id="langLabelText">🌐 Idioma</label>
+        <select id="langSelect" aria-label="Idioma">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="it">Italiano</option>
+          <option value="zh">中文</option>
+        </select>
+      </div>
+
       <div class="settings-row">
         <button id="toggleSoundSettingBtn" type="button">🔊 Sonido: Activado</button>
         <button id="toggleVibSettingBtn" type="button">📳 Vibración: Activada</button>
@@ -1630,11 +1650,13 @@
       <button id="resetAllDataBtn" type="button" class="danger-btn">🗑️ Restablecer todo el progreso</button>
       <div id="settingsFeedback" style="font-size:0.68rem; font-weight:700; color:#86efac; text-align:center; display:none;"></div>
 
-      <div class="privacy-box">
-        <div><strong>🔒 Política de Privacidad · Ball Sort</strong></div>
-        <div>Tu avance, monedas, récords, láminas y preferencias se guardan localmente en tu dispositivo. Cuando hay conexión a internet y SDK nativo habilitado, la app puede mostrar anuncios opcionales o intersticiales sin bloquear partidas si estás sin conexión.</div>
-        <div><strong>Desarrollador:</strong> GASTER STUDIO BY AEAT · Contacto: gasterstudio.aeat@gmail.com</div>
+      <div class="privacy-box" id="privacyBox">
+        <div><strong id="privacyTitle">🔒 Política de Privacidad · Ball Sort</strong></div>
+        <div id="privacyText">Esta aplicación funciona de manera local y sin conexión en su versión 1.0. Todo tu avance, monedas, récords, láminas y preferencias se guardan exclusivamente en tu dispositivo (almacenamiento local) y nunca se envían a servidores externos ni a terceros. No recopilamos datos personales, ubicación ni identificadores publicitarios.</div>
+        <div id="termsText"><strong>Términos de uso:</strong> El juego se ofrece tal cual para entretenimiento personal. El usuario puede exportar, importar o borrar su progreso local en cualquier momento desde Ajustes.</div>
+        <div id="devContactText"><strong>Desarrollador:</strong> GASTER STUDIO BY AEAT · Contacto: gasterstudio.aeat@gmail.com</div>
       </div>
+      <div class="version-tag">Ball Sort v1.0.0 · Pre-Release (Sin anuncios)</div>
     </div>
   </div>
 
@@ -1649,8 +1671,6 @@
     const COST_THAW = 50;
     const COST_AUTO_PIECE = 35;
     const PUZZLE_CASH_REWARD = 60;
-    const REWARD_AD_COINS = COST_EXTRA_TUBE; // 1 anuncio = 1 botella extra ($120)
-    const INTERSTITIAL_EVERY_N_LEVELS = 3;
     const TIMED_TUBE_BONUS_SEC = 4;
     const PUZZLE_IMAGE_BASE = './assets/puzzles';
     const STORAGE_KEY = 'aero_ball_sort_records_v19_curated_colors';
@@ -4017,9 +4037,6 @@
         triggerScreenShake();
         triggerWinParticles();
         sound.win();
-        if ((levelIndex + 1) % INTERSTITIAL_EVERY_N_LEVELS === 0) {
-          AdBridge.showInterstitial();
-        }
       }
     }
 
@@ -4342,7 +4359,8 @@
         return;
       }
       sound.deselect();
-      loadLevel(levelIndex);
+      applyLanguage(currentLang);
+    loadLevel(levelIndex);
     }
 
     function goNextLevel() {
@@ -4604,6 +4622,9 @@
       if (!posterModeActive) setPreviewVisible(false, false);
     });
     previewPuzzleBtn.addEventListener('pointerleave', () => {
+      if (!posterModeActive) setPreviewVisible(false, false);
+    });
+    window.addEventListener('pointercancel', () => {
       if (!posterModeActive) setPreviewVisible(false, false);
     });
 
@@ -4882,7 +4903,11 @@
               self.skipWaiting();
             });
             self.addEventListener('activate', (e) => {
-              e.waitUntil(self.clients.claim());
+              e.waitUntil(
+                caches.keys().then((keys) =>
+                  Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                ).then(() => self.clients.claim())
+              );
             });
             self.addEventListener('fetch', (e) => {
               if (e.request.method !== 'GET') return;
@@ -5036,8 +5061,8 @@
           }
           unlockedIndex = Math.max(0, Math.min(TOTAL_LEVELS - 1, d.unlockedIndex));
           records = d.records || {};
-          money = typeof d.money === 'number' ? Math.max(0, d.money) : 20;
-          puzzles = d.puzzles || {};
+          money = typeof d.money === 'number' && Number.isFinite(d.money) ? Math.max(0, Math.min(999999, Math.floor(d.money))) : 20;
+          puzzles = (d.puzzles && typeof d.puzzles === 'object' && !Array.isArray(d.puzzles)) ? d.puzzles : {};
           activeTheme = typeof d.theme === 'string' ? d.theme : 'slate';
           unlockedBadges = Array.isArray(d.badges) ? d.badges : [];
           bestStreakEver = typeof d.bestStreakEver === 'number' ? Math.max(0, d.bestStreakEver) : 0;
@@ -5092,132 +5117,204 @@
       sound.deselect();
     });
 
+
     /* ==========================================================
-       AdBridge: Detección real de red + degradación sin bloqueo
+       I18N: Traducción en 5 idiomas (es, en, fr, it, zh)
        ========================================================== */
-    const AdBridge = (() => {
-      let online = typeof navigator !== 'undefined' ? navigator.onLine : true;
-      let busy = false;
-
-      async function refreshConnectivity(timeoutMs = 2000) {
-        if (!navigator.onLine) {
-          online = false;
-          updateAdButtonsUi();
-          return false;
-        }
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-        try {
-          if (window.NativeAds?.isOnline) {
-            online = Boolean(await window.NativeAds.isOnline());
-          } else if (location.protocol === 'http:' || location.protocol === 'https:') {
-            await fetch(location.href, { method: 'HEAD', cache: 'no-store', signal: ctrl.signal });
-            online = true;
-          } else {
-            online = Boolean(navigator.onLine);
-          }
-        } catch {
-          online = false;
-        } finally {
-          clearTimeout(timer);
-          updateAdButtonsUi();
-        }
-        return online;
+    const LANG_STORAGE_KEY = 'ball_sort_lang_v1';
+    const I18N = {
+      es: {
+        langLabel: '🌐 Idioma',
+        play: '▶ Jugar',
+        home: '🏠 Inicio',
+        undo: '↩ Atrás',
+        reset: '↻ Reiniciar',
+        soundOn: '🔊 Audio',
+        soundOff: '🔇 Silencio',
+        settingsTitle: '⚙️ Ajustes y Privacidad',
+        soundSettingOn: '🔊 Sonido: Activado',
+        soundSettingOff: '🔇 Sonido: Silenciado',
+        vibSettingOn: '📳 Vibración: Activada',
+        vibSettingOff: '📴 Vibración: Apagada',
+        exportBtn: '📤 Exportar respaldo',
+        importBtn: '📥 Importar respaldo',
+        resetAllBtn: '🗑️ Restablecer todo el progreso',
+        modeNormal: '🧘 Modo Normal',
+        modeTimed: '⏱ Modo Reloj',
+        matGlass: 'Vidrio',
+        matRubber: 'Goma',
+        matJelly: 'Gelatina',
+        privacyTitle: '🔒 Política de Privacidad · Ball Sort',
+        privacyText: 'Esta aplicación funciona de manera local y sin conexión en su versión 1.0. Todo tu avance, monedas, récords, láminas y preferencias se guardan exclusivamente en tu dispositivo (almacenamiento local) y nunca se envían a servidores externos ni a terceros. No recopilamos datos personales, ubicación ni identificadores publicitarios.',
+        termsText: '<strong>Términos de uso:</strong> El juego se ofrece tal cual para entretenimiento personal. El usuario puede exportar, importar o borrar su progreso local en cualquier momento desde Ajustes.',
+        devContact: '<strong>Desarrollador:</strong> GASTER STUDIO BY AEAT · Contacto: gasterstudio.aeat@gmail.com'
+      },
+      en: {
+        langLabel: '🌐 Language',
+        play: '▶ Play',
+        home: '🏠 Home',
+        undo: '↩ Undo',
+        reset: '↻ Reset',
+        soundOn: '🔊 Audio',
+        soundOff: '🔇 Mute',
+        settingsTitle: '⚙️ Settings & Privacy',
+        soundSettingOn: '🔊 Sound: On',
+        soundSettingOff: '🔇 Sound: Off',
+        vibSettingOn: '📳 Vibration: On',
+        vibSettingOff: '📴 Vibration: Off',
+        exportBtn: '📤 Export backup',
+        importBtn: '📥 Import backup',
+        resetAllBtn: '🗑️ Reset all progress',
+        modeNormal: '🧘 Normal Mode',
+        modeTimed: '⏱ Timed Mode',
+        matGlass: 'Glass',
+        matRubber: 'Rubber',
+        matJelly: 'Jelly',
+        privacyTitle: '🔒 Privacy Policy · Ball Sort',
+        privacyText: 'This app works locally and offline in version 1.0. All your progress, coins, records, puzzles, and preferences are stored exclusively on your device (local storage) and are never sent to external servers or third parties. We do not collect personal data, location, or advertising IDs.',
+        termsText: '<strong>Terms of Use:</strong> This game is provided as-is for personal entertainment. You can export, import, or delete your local progress at any time in Settings.',
+        devContact: '<strong>Developer:</strong> GASTER STUDIO BY AEAT · Contact: gasterstudio.aeat@gmail.com'
+      },
+      fr: {
+        langLabel: '🌐 Langue',
+        play: '▶ Jouer',
+        home: '🏠 Accueil',
+        undo: '↩ Retour',
+        reset: '↻ Rejouer',
+        soundOn: '🔊 Audio',
+        soundOff: '🔇 Muet',
+        settingsTitle: '⚙️ Paramètres et Confidentialité',
+        soundSettingOn: '🔊 Son : Activé',
+        soundSettingOff: '🔇 Son : Désactivé',
+        vibSettingOn: '📳 Vibration : Activée',
+        vibSettingOff: '📴 Vibration : Désactivée',
+        exportBtn: '📤 Exporter sauvegarde',
+        importBtn: '📥 Importer sauvegarde',
+        resetAllBtn: '🗑️ Réinitialiser tout',
+        modeNormal: '🧘 Mode Normal',
+        modeTimed: '⏱ Mode Chrono',
+        matGlass: 'Verre',
+        matRubber: 'Gomme',
+        matJelly: 'Gelée',
+        privacyTitle: '🔒 Politique de confidentialité · Ball Sort',
+        privacyText: 'Cette application fonctionne localement et hors ligne en version 1.0. Votre progression, pièces, records, puzzles et préférences sont enregistrés uniquement sur votre appareil et ne sont jamais envoyés à des serveurs externes. Nous ne collectons aucune donnée personnelle.',
+        termsText: '<strong>Conditions d'utilisation :</strong> Jeu fourni en l'état pour un usage personnel. Vous pouvez exporter, importer ou effacer vos données locales depuis les Paramètres.',
+        devContact: '<strong>Développeur :</strong> GASTER STUDIO BY AEAT · Contact : gasterstudio.aeat@gmail.com'
+      },
+      it: {
+        langLabel: '🌐 Lingua',
+        play: '▶ Gioca',
+        home: '🏠 Home',
+        undo: '↩ Indietro',
+        reset: '↻ Riavvia',
+        soundOn: '🔊 Audio',
+        soundOff: '🔇 Muto',
+        settingsTitle: '⚙️ Impostazioni e Privacy',
+        soundSettingOn: '🔊 Audio: Attivo',
+        soundSettingOff: '🔇 Audio: Disattivo',
+        vibSettingOn: '📳 Vibrazione: Attiva',
+        vibSettingOff: '📴 Vibrazione: Spenta',
+        exportBtn: '📤 Esporta backup',
+        importBtn: '📥 Importa backup',
+        resetAllBtn: '🗑️ Ripristina progressi',
+        modeNormal: '🧘 Modalità Normale',
+        modeTimed: '⏱ Modalità Timer',
+        matGlass: 'Vetro',
+        matRubber: 'Gomma',
+        matJelly: 'Gelatina',
+        privacyTitle: '🔒 Informativa sulla Privacy · Ball Sort',
+        privacyText: 'Questa app funziona localmente e offline nella versione 1.0. Progressi, monete, record, puzzle e preferenze vengono salvati solo sul tuo dispositivo e mai inviati a server esterni o terze parti. Non raccogliamo dati personali né identificatori pubblicitari.',
+        termsText: '<strong>Termini di utilizzo:</strong> Gioco fornito così com'è per intrattenimento personale. Puoi esportare, importare o cancellare i tuoi dati locali in qualsiasi momento dalle Impostazioni.',
+        devContact: '<strong>Sviluppatore:</strong> GASTER STUDIO BY AEAT · Contatto: gasterstudio.aeat@gmail.com'
+      },
+      zh: {
+        langLabel: '🌐 语言',
+        play: '▶ 开始游戏',
+        home: '🏠 主页',
+        undo: '↩ 撤销',
+        reset: '↻ 重置',
+        soundOn: '🔊 音效',
+        soundOff: '🔇 静音',
+        settingsTitle: '⚙️ 设置与隐私',
+        soundSettingOn: '🔊 音效：开启',
+        soundSettingOff: '🔇 音效：关闭',
+        vibSettingOn: '📳 震动：开启',
+        vibSettingOff: '📴 震动：关闭',
+        exportBtn: '📤 导出存档',
+        importBtn: '📥 导入存档',
+        resetAllBtn: '🗑️ 重置所有进度',
+        modeNormal: '🧘 普通模式',
+        modeTimed: '⏱ 计时模式',
+        matGlass: '玻璃',
+        matRubber: '橡胶',
+        matJelly: '果冻',
+        privacyTitle: '🔒 隐私政策 · Ball Sort',
+        privacyText: '本应用 1.0 版本为本地离线运行。您的所有进度、金币、记录、拼图和偏好设置均仅保存在您的设备本地存储中，不会发送至任何外部服务器或第三方。我们不收集个人数据、位置或广告标识符。',
+        termsText: '<strong>使用条款：</strong>本游戏按原样提供，仅供个人娱乐。您可以随时在设置中导出、导入或删除本地进度。',
+        devContact: '<strong>开发者：</strong>GASTER STUDIO BY AEAT · 联系邮箱：gasterstudio.aeat@gmail.com'
       }
+    };
 
-      async function showInterstitial(onDone) {
-        if (busy) { onDone?.({ shown: false, reason: 'busy' }); return; }
-        busy = true;
-        const ok = await refreshConnectivity(1800);
-        if (!ok || !window.NativeAds?.showInterstitial) {
-          busy = false;
-          onDone?.({ shown: false, reason: ok ? 'no_sdk' : 'offline' });
-          return;
-        }
-        try {
-          await Promise.race([
-            window.NativeAds.showInterstitial(),
-            new Promise((_, reject) => setTimeout(() => reject(new Error('ad_timeout')), 4000))
-          ]);
-          onDone?.({ shown: true });
-        } catch {
-          onDone?.({ shown: false, reason: 'timeout_or_error' });
-        } finally {
-          busy = false;
-        }
+    let currentLang = (() => {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved && I18N[saved]) return saved;
+        const nav = (navigator.language || 'es').slice(0, 2).toLowerCase();
+        return I18N[nav] ? nav : 'es';
+      } catch {
+        return 'es';
       }
-
-      async function showRewarded({ onReward, onUnavailable }) {
-        if (busy) return;
-        busy = true;
-        const ok = await refreshConnectivity(2000);
-        if (!ok || !window.NativeAds?.showRewarded) {
-          busy = false;
-          onUnavailable?.(ok ? 'no_sdk' : 'offline');
-          return;
-        }
-        try {
-          const granted = await window.NativeAds.showRewarded();
-          if (granted) onReward?.();
-          else onUnavailable?.('not_completed');
-        } catch {
-          onUnavailable?.('error');
-        } finally {
-          busy = false;
-        }
-      }
-
-      window.addEventListener('online', () => { online = true; updateAdButtonsUi(); });
-      window.addEventListener('offline', () => { online = false; updateAdButtonsUi(); });
-
-      return { isOnline: () => online, refreshConnectivity, showInterstitial, showRewarded };
     })();
 
-    const adStatusPill = document.getElementById('adStatusPill');
-    const watchAdCoinsBtn = document.getElementById('watchAdCoinsBtn');
-    const winAdBtn = document.getElementById('winAdBtn');
+    function applyLanguage(lang) {
+      if (!I18N[lang]) lang = 'es';
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch {}
 
-    function updateAdButtonsUi() {
-      const online = AdBridge.isOnline();
-      const hasSdk = Boolean(window.NativeAds?.showRewarded);
-      if (adStatusPill) {
-        adStatusPill.textContent = online ? '● Red activa' : '○ Sin red';
-        adStatusPill.classList.toggle('online', online);
-        adStatusPill.classList.toggle('offline', !online);
-      }
-      const canReward = online && hasSdk;
-      if (watchAdCoinsBtn) {
-        watchAdCoinsBtn.disabled = !canReward;
-        watchAdCoinsBtn.textContent = !online
-          ? '📵 Sin conexión (sin anuncios)'
-          : hasSdk
-            ? `🎬 +$${REWARD_AD_COINS} (1 botella extra)`
-            : `🎬 +$${REWARD_AD_COINS} (SDK nativo)`;
-      }
-      if (winAdBtn) {
-        winAdBtn.disabled = !canReward;
-        winAdBtn.textContent = `🎬 +$${REWARD_AD_COINS}`;
-      }
+      const langSelectEl = document.getElementById('langSelect');
+      if (langSelectEl) langSelectEl.value = lang;
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      const setHtml = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+
+      setTxt('langLabelText', t.langLabel);
+      setTxt('playStartBtn', t.play);
+      setTxt('homeBtn', t.home);
+      setTxt('undoBtn', t.undo);
+      if (!resetConfirmArmed) setTxt('resetBtn', t.reset);
+      setTxt('exportProgressBtn', t.exportBtn);
+      setTxt('importProgressBtn', t.importBtn);
+      if (!resetAllConfirmArmed) setTxt('resetAllDataBtn', t.resetAllBtn);
+      setTxt('privacyTitle', t.privacyTitle);
+      setTxt('privacyText', t.privacyText);
+      setHtml('termsText', t.termsText);
+      setHtml('devContactText', t.devContact);
+
+      const settingsTitleEl = document.querySelector('#settingsModal .modal-title');
+      if (settingsTitleEl) settingsTitleEl.textContent = t.settingsTitle;
+
+      const normOpt = startModeSelect?.querySelector('option[value="normal"]');
+      const timedOpt = startModeSelect?.querySelector('option[value="timed"]');
+      if (normOpt) normOpt.textContent = t.modeNormal;
+      if (timedOpt) timedOpt.textContent = t.modeTimed;
+
+      const gSpan = document.querySelector('.mat-tile[data-mat-choice="glass"] span');
+      const rSpan = document.querySelector('.mat-tile[data-mat-choice="rubber"] span');
+      const jSpan = document.querySelector('.mat-tile[data-mat-choice="jelly"] span');
+      if (gSpan) gSpan.textContent = t.matGlass;
+      if (rSpan) rSpan.textContent = t.matRubber;
+      if (jSpan) jSpan.textContent = t.matJelly;
+
+      soundBtn.textContent = sound.enabled ? t.soundOn : t.soundOff;
+      toggleSoundSettingBtn.textContent = sound.enabled ? t.soundSettingOn : t.soundSettingOff;
+      toggleVibSettingBtn.textContent = sound.vibrationEnabled ? t.vibSettingOn : t.vibSettingOff;
     }
 
-    function onWatchRewardAd() {
-      AdBridge.showRewarded({
-        onReward: () => {
-          money += REWARD_AD_COINS;
-          saveProgressState();
-          updateHudCounters();
-          sound.completeTube();
-        },
-        onUnavailable: () => {
-          updateAdButtonsUi();
-          sound.deny();
-        }
-      });
-    }
-
-    watchAdCoinsBtn?.addEventListener('click', onWatchRewardAd);
-    winAdBtn?.addEventListener('click', onWatchRewardAd);
-    AdBridge.refreshConnectivity();
+    document.getElementById('langSelect')?.addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+      sound.select();
+    });
 
     sound.enabled = initialState.soundEnabled;
     sound.vibrationEnabled = initialState.vibrationEnabled;
